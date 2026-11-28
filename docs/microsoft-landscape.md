@@ -20,8 +20,9 @@ with ours. The weekly upstream watch keeps it current between deep-dives.
 | [microsoft/power-platform-skills](https://github.com/microsoft/power-platform-skills) | The official **build-focused** marketplace (11 plugins, ~120 skills, including `dataverse` and `pcf`) | Claude Code + Copilot CLI | Foundation layer — route to it |
 | [claude-plugins-official/dataverse](https://github.com/microsoft/Dataverse-skills) (`dv-*`, v1.6.0) | First-party Dataverse skills, agent-agnostic (Claude, Copilot, Cursor, Codex manifest present) | Multi-runtime | Foundation layer — route to it |
 | [microsoft/power-cat-skills](https://github.com/microsoft/power-cat-skills) | Power CAT's **advisory/review** marketplace (15 plugins, incl. a cross-repo skills router) that *explicitly layers on* power-platform-skills foundation plugins | Copilot CLI primarily (+ .claude-plugin) | The near-neighbour — watch closely |
-| [microsoft/skills-for-copilot-studio](https://github.com/microsoft/skills-for-copilot-studio) (`copilot-studio`) | Copilot Studio YAML authoring for **standard** agents | Claude Code + Copilot CLI + VS Code | Foundation layer — what setup-workstation installs for the Copilot Studio workload |
-| [microsoft/copilot-studio-plugin](https://github.com/microsoft/copilot-studio-plugin) (`mcs-assistant`) | Copilot Studio authoring for **GitHub Copilot harness** agents, plus classic→harness migration. Self-described successor to skills-for-copilot-studio; needs pac ≥ 2.9.3 | Claude Code + Copilot CLI | Foundation layer — setup-workstation installs it for the Copilot Studio workload's *harness* variant |
+| [microsoft/skills-for-copilot-studio](https://github.com/microsoft/skills-for-copilot-studio) (`copilot-studio`) | Copilot Studio YAML authoring for **standard** agents | Claude Code + Copilot CLI + VS Code | Superseded for our installs by msagent-assistant (2026-11-28); setup-workstation offers to remove it |
+| [microsoft/copilot-studio-plugin](https://github.com/microsoft/copilot-studio-plugin) (`mcs-assistant`) | Copilot Studio authoring for **GitHub Copilot harness** agents, plus classic→harness migration. Self-described successor to skills-for-copilot-studio; needs pac ≥ 2.9.3 | Claude Code + Copilot CLI | Superseded for our installs by msagent-assistant (2026-11-28); setup-workstation offers to remove it |
+| [microsoft/AgentHosting.Cli](https://github.com/microsoft/AgentHosting.Cli) (`msagent-assistant`, marketplace `copilot-studio-cli-plugin`) | The Copilot Studio CLI (`msagent`, preview .NET tool) and its plugin: create, edit, deploy, test and migrate agents to the new agentic loop. Pairs with the `@microsoft/copilot-studio-mcp` server | Claude Code + Copilot CLI (+ a chat pane in the GitHub Copilot app) | Foundation layer — what setup-workstation installs for the Copilot Studio workload |
 | [microsoft/cat-agent-skills](https://github.com/microsoft/cat-agent-skills) | PR-based community gallery (~106 submissions for Cowork, Copilot Studio and Scout agents), not a curated product suite or plugin marketplace | Mixed | Discovery surface, not a competitor — watched for submissions entering our lanes (9 at baseline, e.g. power-automate-documentation, wcag-power-platform; since October also sap-power-platform-integration-architect and power-platform-solution-compare — Copilot Studio / Cowork skills, not plugins, so complements rather than competitors) |
 
 **Strategic headline:** power-cat-skills declares foundation-plugin dependencies
@@ -102,7 +103,7 @@ hand-offs follow.
 | Power Pages lifecycle incl. promotion + security | power-pages plugin (native chains) | nothing — fully covered; hands off entirely |
 | Canvas build | canvas-apps | plan-canvas-app: shape, delegation, screens first |
 | Audit an existing canvas app | **powercat-canvas-apps** (`analyze-canvas-performance`) | plan-canvas-app for the design decision behind a finding |
-| Copilot Studio agent | copilot-studio-plugin (harness) / skills-for-copilot-studio (standard) | agent-design: agent or workflow, harness, cost, policies — before authoring |
+| Copilot Studio agent | msagent-assistant (Copilot Studio CLI) | agent-design: agent or workflow, harness, cost, policies — before authoring |
 | "What should I build?" across products | **powercat-architecture-advisor** | — |
 | "Which skill can do this?" | **powercat-skills-router** | — |
 | Flow-level review of a solution .zip | **powercat-overflow** | cross-workload synthesis on top |
@@ -125,8 +126,9 @@ history and the Power Platform dev blog are the tracking mechanisms.
 **The watch is automated (weekly).** `.github/workflows/upstream-watch.yml`
 runs `scripts/watch/upstream-watch.js` every Monday. It covers three things:
 
-- **Five plugin repos** — power-platform-skills, Dataverse-skills,
-  skills-for-copilot-studio, copilot-studio-plugin, power-cat-skills: plugin
+- **Six plugin repos** — power-platform-skills, Dataverse-skills,
+  AgentHosting.Cli, skills-for-copilot-studio, copilot-studio-plugin,
+  power-cat-skills: plugin
   lists, versions, MCP launchers, and the runtime versions they require
   (Node, .NET, Python, JDK, pac). If a plugin we install states a higher floor
   than the manifest's `check.min`, that's flagged too.

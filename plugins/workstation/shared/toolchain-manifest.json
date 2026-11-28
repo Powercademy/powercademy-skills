@@ -1,19 +1,20 @@
 {
   "schemaVersion": 1,
-  "lastVerified": "2026-11-17",
+  "lastVerified": "2026-11-28",
   "verifiedAgainst": {
     "power-platform-skills": "7d6b845 (2026-10-09)",
-    "dataverse": "1.14.0",
-    "copilot-studio": "1.0.11",
-    "note": "Every winget id and VS Code extension id below was resolved live on the verification date."
+    "dataverse": "1.16.1 (awesome-copilot) / 1.14.0 (claude-plugins-official)",
+    "note": "Every winget id and VS Code extension id below was resolved live on the verification date.",
+    "msagent-assistant": "1.0.2",
+    "copilot-studio-mcp": "1.0.4"
   },
-  "comment": "Single source of truth for what a Power Platform agent workstation needs. Read by setup-workstation (installs), check-setup (diagnoses), plugins/workstation/scripts/workstation-report.js (health report), scripts/install.js (bootstrap minimums) and scripts/watch/upstream-watch.js (staleness, version floors, and a weekly existence check of every package ID and URL parsed from the install commands below). This file is the machine-readable companion to shared/microsoft-refs.md — vendor mechanics live here and there, nowhere else.",
+  "comment": "Single source of truth for what a Power Platform agent workstation needs. Read by setup-workstation (installs), check-setup (diagnoses), plugins/workstation/scripts/workstation-report.js (health report), scripts/install.js (bootstrap minimums) and scripts/watch/upstream-watch.js (staleness, version floors, and a weekly existence check of every package ID and URL parsed from the install commands below). `avoid` lists things never to install and to remove when found; `superseded` lists plugins to offer to remove. This file is the machine-readable companion to shared/microsoft-refs.md — vendor mechanics live here and there, nowhere else.",
   "items": [
     {
       "id": "node",
       "name": "Node.js LTS",
       "tier": "bootstrap",
-      "why": "Runs the agent CLIs and most Microsoft plugin MCP servers. Several Microsoft plugins require 22+; mobile-apps requires 24 LTS.",
+      "why": "Runs the agent CLIs, the plugins and most MCP servers. Several Microsoft plugins require 22+; mobile-app requires 24 LTS, the current LTS.",
       "check": {
         "cmd": "node --version",
         "min": "24.0.0"
@@ -48,11 +49,30 @@
       "docs": "https://git-scm.com/downloads"
     },
     {
+      "id": "pwsh7",
+      "name": "PowerShell 7",
+      "tier": "bootstrap",
+      "platforms": [
+        "win"
+      ],
+      "check": {
+        "cmd": "pwsh --version"
+      },
+      "install": {
+        "win": "winget install -e --id Microsoft.PowerShell --accept-source-agreements --accept-package-agreements"
+      },
+      "scope": {
+        "win": "admin"
+      },
+      "docs": "https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows",
+      "why": "The terminal everything runs in on Windows. GitHub Copilot CLI won't run in the older Windows PowerShell 5.1."
+    },
+    {
       "id": "copilot-cli",
       "name": "GitHub Copilot CLI",
       "tier": "bootstrap",
       "runtimeAlternative": "claude-code",
-      "why": "Agent runtime. Plugin marketplace commands need 1.0.71+.",
+      "why": "Agent runtime. Plugin marketplace commands need 1.0.71+. On Windows it needs PowerShell 7 — the older Windows PowerShell can't run it.",
       "check": {
         "cmd": "copilot --version",
         "min": "1.0.71"
@@ -64,7 +84,10 @@
         "win": "user"
       },
       "update": "copilot update",
-      "docs": "https://github.com/github/copilot-cli"
+      "docs": "https://github.com/github/copilot-cli",
+      "dependsOn": [
+        "pwsh7"
+      ]
     },
     {
       "id": "claude-code",
@@ -82,6 +105,62 @@
         "win": "user"
       },
       "docs": "https://docs.anthropic.com/en/docs/claude-code"
+    },
+    {
+      "id": "claude-desktop",
+      "name": "Claude desktop app",
+      "tier": "bootstrap",
+      "runtimes": [
+        "claude"
+      ],
+      "platforms": [
+        "win",
+        "mac"
+      ],
+      "why": "Where most of the work happens on the Claude Code route (the Code tab). It reads the same plugins and MCP servers the claude CLI installs. A paid plan is needed: the free plan doesn't include Claude Code.",
+      "check": {
+        "cmd": {
+          "win": "winget list -e --id Anthropic.Claude --accept-source-agreements",
+          "mac": "test -d /Applications/Claude.app && echo installed"
+        }
+      },
+      "install": {
+        "win": "winget install -e --id Anthropic.Claude --accept-source-agreements --accept-package-agreements",
+        "mac": "brew install --cask claude"
+      },
+      "scope": {
+        "win": "user"
+      },
+      "after": "Open it, sign in, and select the Code tab.",
+      "docs": "https://claude.ai/download"
+    },
+    {
+      "id": "copilot-app",
+      "name": "GitHub Copilot app",
+      "tier": "bootstrap",
+      "runtimes": [
+        "copilot"
+      ],
+      "platforms": [
+        "win",
+        "mac"
+      ],
+      "why": "Where most of the work happens on the GitHub Copilot route. It picks up the plugins and MCP servers the copilot CLI installs (check under Customize in its sidebar).",
+      "check": {
+        "cmd": {
+          "win": "winget list -e --id GitHub.CopilotApp --accept-source-agreements",
+          "mac": "test -d \"/Applications/GitHub Copilot.app\" && echo installed"
+        }
+      },
+      "install": {
+        "win": "winget install -e --id GitHub.CopilotApp --accept-source-agreements --accept-package-agreements",
+        "mac": "brew install --cask github-copilot-app"
+      },
+      "scope": {
+        "win": "user"
+      },
+      "after": "Open it and select Sign in to GitHub.",
+      "docs": "https://docs.github.com/copilot"
     },
     {
       "id": "dotnet-sdk",
@@ -161,7 +240,7 @@
       "id": "python",
       "name": "Python 3.12+",
       "tier": "required",
-      "why": "Microsoft's Dataverse skills run on the Dataverse Python SDK.",
+      "why": "Microsoft's Dataverse skills (the dataverse plugin) run Python scripts on the Dataverse Python SDK for queries, bulk data and schema work. Nothing else needs it.",
       "check": {
         "cmd": {
           "win": "py --version",
@@ -209,7 +288,7 @@
       "type": "marketplace",
       "marketplace": "power-platform-skills",
       "repo": "microsoft/power-platform-skills",
-      "why": "The capability layer everything else sits on. Also distributes the Dataverse plugin."
+      "why": "The capability layer everything else sits on."
     },
     {
       "id": "plugin-dataverse",
@@ -219,16 +298,39 @@
       "plugin": "dataverse",
       "marketplace": "power-platform-skills",
       "marketplaceByRuntime": {
-        "claude": "claude-plugins-official"
+        "claude": "claude-plugins-official",
+        "copilot": "awesome-copilot"
       },
-      "runtimeNote": "Claude Code fails to clone the shorthand git-subdir source in Microsoft's marketplace entry on machines without a GitHub SSH key; Anthropic's official marketplace lists the same Microsoft plugin with a full HTTPS URL.",
+      "runtimeNote": "Install it from one marketplace per runtime, as Microsoft's Dataverse-skills README says: Claude Code from Anthropic's official marketplace (Microsoft's own power-platform-skills entry uses a shorthand git-subdir source that Claude Code can't clone without a GitHub SSH key), Copilot CLI from awesome-copilot, which Copilot CLI ships with. Microsoft's installer leaves dataverse out by default so it isn't loaded twice.",
       "dependsOn": [
         "mkt-microsoft",
         "mkt-claude-official",
         "dataverse-python-sdk",
         "pac"
       ],
-      "why": "Schema, data, query, solution and security operations for Dataverse — used by nearly every build."
+      "why": "Microsoft's Dataverse skills (dv-*): schema, data, queries, solutions and security. Many of them run short Python scripts on the Dataverse Python SDK, which is why Python is required.",
+      "docs": "https://github.com/microsoft/Dataverse-skills"
+    },
+    {
+      "id": "mcp-dataverse",
+      "name": "Dataverse MCP server",
+      "tier": "required",
+      "type": "mcp",
+      "needs": [
+        "environmentUrl"
+      ],
+      "dependsOn": [
+        "node"
+      ],
+      "why": "Lets the agent read and write Dataverse tables and records in the user's own environment.",
+      "install": {
+        "claude": "claude mcp add --scope user dataverse -t stdio -- npx -y @microsoft/dataverse mcp {environmentUrl}",
+        "copilot": "copilot mcp add --transport http dataverse {environmentUrl}/api/mcp"
+      },
+      "runtimeNote": "Microsoft documents a different connection per runtime. Copilot CLI connects straight to the environment's /api/mcp endpoint; Claude Code connects through Microsoft's local proxy (@microsoft/dataverse), because the remote endpoint needs a custom Entra app for non-Microsoft clients. Either way an admin must allow the client in the environment first (see microsoft-refs, 'Admin prerequisites').",
+      "note": "Any registered server whose name or URL mentions dataverse counts — the dataverse plugin's dv-connect may already have registered one (dataverse-<org>). What matters is that it connects: the final check lists tables through it.",
+      "docs": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp",
+      "mcpMatch": "dataverse"
     },
     {
       "id": "mkt-claude-official",
@@ -364,48 +466,6 @@
       ]
     },
     {
-      "id": "mkt-copilot-studio",
-      "name": "Copilot Studio skills marketplace",
-      "tier": "workload",
-      "type": "marketplace",
-      "marketplace": "skills-for-copilot-studio",
-      "repo": "microsoft/skills-for-copilot-studio"
-    },
-    {
-      "id": "plugin-copilot-studio",
-      "name": "Copilot Studio skills (standard agents)",
-      "tier": "workload",
-      "type": "plugin",
-      "plugin": "copilot-studio",
-      "marketplace": "skills-for-copilot-studio",
-      "dependsOn": [
-        "mkt-copilot-studio",
-        "vscode",
-        "vscode-copilot-studio"
-      ]
-    },
-    {
-      "id": "mkt-copilot-studio-harness",
-      "name": "Copilot Studio harness plugin marketplace",
-      "tier": "workload",
-      "type": "marketplace",
-      "marketplace": "copilot-studio-plugin",
-      "repo": "microsoft/copilot-studio-plugin"
-    },
-    {
-      "id": "plugin-copilot-studio-harness",
-      "name": "Copilot Studio authoring (GitHub Copilot harness agents)",
-      "tier": "workload",
-      "type": "plugin",
-      "plugin": "mcs-assistant",
-      "marketplace": "copilot-studio-plugin",
-      "why": "Create, edit, validate and test harness agents, and migrate classic agents to the harness. Needs pac 2.9.3+ (the manifest's pac floor already covers it).",
-      "dependsOn": [
-        "mkt-copilot-studio-harness",
-        "pac"
-      ]
-    },
-    {
       "id": "vscode",
       "name": "Visual Studio Code",
       "tier": "workload",
@@ -441,6 +501,88 @@
         "win": "user"
       },
       "docs": "https://marketplace.visualstudio.com/items?itemName=ms-CopilotStudio.vscode-copilotstudio"
+    },
+    {
+      "id": "msagent",
+      "name": "Copilot Studio CLI (msagent)",
+      "tier": "workload",
+      "dependsOn": [
+        "dotnet-sdk"
+      ],
+      "why": "Creates, deploys and tests Copilot Studio agents from the command line; the msagent-assistant plugin drives it. Preview — it changes often.",
+      "check": {
+        "cmd": "msagent --version"
+      },
+      "install": {
+        "all": "dotnet tool install microsoft.agents.hosting.cli --prerelease -g"
+      },
+      "update": "dotnet tool update microsoft.agents.hosting.cli --prerelease -g",
+      "scope": {
+        "win": "user"
+      },
+      "after": "Open a new terminal so PATH refreshes.",
+      "docs": "https://github.com/microsoft/AgentHosting.Cli"
+    },
+    {
+      "id": "mkt-copilot-studio-cli",
+      "name": "Copilot Studio CLI plugin marketplace",
+      "tier": "workload",
+      "type": "marketplace",
+      "marketplace": "copilot-studio-cli-plugin",
+      "repo": "microsoft/AgentHosting.Cli"
+    },
+    {
+      "id": "plugin-msagent-assistant",
+      "name": "Copilot Studio authoring (msagent-assistant)",
+      "tier": "workload",
+      "type": "plugin",
+      "plugin": "msagent-assistant",
+      "marketplace": "copilot-studio-cli-plugin",
+      "dependsOn": [
+        "mkt-copilot-studio-cli",
+        "msagent",
+        "node"
+      ],
+      "why": "Create, edit, deploy, test and migrate Copilot Studio agents through the Copilot Studio CLI. Preview: review the YAML it writes before deploying."
+    },
+    {
+      "id": "mcp-copilot-studio",
+      "name": "Copilot Studio MCP server",
+      "tier": "workload",
+      "type": "mcp",
+      "dependsOn": [
+        "node"
+      ],
+      "why": "Sign-in, environment selection, connector setup and cloud-hosted tools for building and testing Copilot Studio agents.",
+      "install": {
+        "claude": "claude mcp add --scope user copilot-studio-mcp -- npx -y @microsoft/copilot-studio-mcp@latest",
+        "copilot": "copilot mcp add copilot-studio-mcp -- npx -y @microsoft/copilot-studio-mcp@latest"
+      },
+      "docs": "https://www.npmjs.com/package/@microsoft/copilot-studio-mcp",
+      "mcpMatch": "copilot-studio-mcp"
+    },
+    {
+      "id": "vscode-claude-code",
+      "name": "Claude Code VS Code extension",
+      "tier": "workload",
+      "runtimes": [
+        "claude"
+      ],
+      "dependsOn": [
+        "vscode"
+      ],
+      "why": "For editing Copilot Studio agents as files with the agent beside them. (On the GitHub Copilot route, Copilot is built into VS Code: sign in from the Copilot icon in the status bar.)",
+      "check": {
+        "cmd": "code --list-extensions",
+        "expectOutputMatches": "(?i)anthropic\\.claude-code"
+      },
+      "install": {
+        "all": "code --install-extension anthropic.claude-code"
+      },
+      "scope": {
+        "win": "user"
+      },
+      "docs": "https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code"
     },
     {
       "id": "plugin-mobile-app",
@@ -542,7 +684,7 @@
       "endpoint": "https://learn.microsoft.com/api/mcp",
       "install": {
         "claude": "claude mcp add --scope user --transport http microsoft-learn https://learn.microsoft.com/api/mcp",
-        "copilot": "/mcp add  →  HTTP  →  https://learn.microsoft.com/api/mcp"
+        "copilot": "copilot mcp add --transport http microsoft-learn https://learn.microsoft.com/api/mcp"
       },
       "note": "Remote, no auth. A plain browser fetch returns 405 — that means alive. Skip registering if any installed plugin already bundles it.",
       "docs": "https://learn.microsoft.com/training/support/mcp",
@@ -559,31 +701,13 @@
         "power-pages"
       ],
       "install": {
-        "claude": "claude mcp add --scope user playwright -- npx @playwright/mcp@latest",
-        "copilot": "/mcp add  →  stdio  →  npx @playwright/mcp@latest",
+        "claude": "claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest",
+        "copilot": "copilot mcp add playwright -- npx -y @playwright/mcp@latest",
         "browsers": "npx playwright install chromium"
       },
       "note": "Skip registering if model-apps or power-pages is installed — they bundle it.",
       "docs": "https://github.com/microsoft/playwright-mcp",
       "mcpMatch": "playwright"
-    },
-    {
-      "id": "mcp-pac",
-      "name": "pac CLI built-in MCP server",
-      "tier": "recommended",
-      "type": "mcp",
-      "dependsOn": [
-        "pac",
-        "dotnet-sdk"
-      ],
-      "why": "Natural-language pac operations (environments, solutions, auth).",
-      "install": {
-        "run": "pac copilot mcp --run   (zero-install alt: dnx Microsoft.PowerApps.CLI.Tool --yes copilot mcp --run)",
-        "claude": "Use the `claude mcp add-json pac-cli …` registration Microsoft publishes: https://learn.microsoft.com/en-us/power-platform/developer/howto/use-mcp"
-      },
-      "note": "Microsoft frames it as for local development and testing.",
-      "docs": "https://learn.microsoft.com/power-platform/developer/howto/use-mcp",
-      "mcpMatch": "copilot mcp|pac-cli"
     },
     {
       "id": "mcp-azure-devops",
@@ -599,7 +723,7 @@
       ],
       "install": {
         "claude": "claude mcp add --scope user --transport stdio azure-devops -- npx -y @azure-devops/mcp {organization}",
-        "copilot": "/mcp add  →  HTTP  →  https://mcp.dev.azure.com/{organization}   (remote server; Microsoft Entra sign-in)"
+        "copilot": "copilot mcp add --transport http azure-devops https://mcp.dev.azure.com/{organization}   (remote server; Microsoft Entra sign-in)"
       },
       "runtimeNote": "Microsoft recommends the hosted remote server, which Copilot CLI connects to directly. Claude Code can only use the remote server with a custom Entra app registration and admin consent, so for Claude Code use Microsoft's local server (Node 20+), which signs in interactively. The remote server needs an Entra-backed organisation; for a standalone Microsoft-account organisation use the local server in both runtimes.",
       "mcpMatch": "azure-devops|mcp\\.dev\\.azure\\.com",
@@ -632,24 +756,6 @@
       "marketplace": "power-cat-skills",
       "repo": "microsoft/power-cat-skills",
       "why": "Architecture advisor, flow and Pages review, governance — advisory layer from Microsoft's Customer Advisory Team."
-    },
-    {
-      "id": "pwsh7",
-      "name": "PowerShell 7",
-      "tier": "recommended",
-      "platforms": [
-        "win"
-      ],
-      "check": {
-        "cmd": "pwsh --version"
-      },
-      "install": {
-        "win": "winget install -e --id Microsoft.PowerShell --accept-source-agreements --accept-package-agreements"
-      },
-      "scope": {
-        "win": "admin"
-      },
-      "docs": "https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows"
     }
   ],
   "retired": [
@@ -731,33 +837,16 @@
     {
       "id": "copilot-studio",
       "label": "Copilot Studio agents",
-      "items": [],
-      "variants": {
-        "question": "Which kind of Copilot Studio agents — standard, GitHub Copilot harness, or both?",
-        "default": [
-          "standard",
-          "harness"
-        ],
-        "options": {
-          "standard": {
-            "label": "Standard agents (classic orchestration)",
-            "items": [
-              "mkt-copilot-studio",
-              "vscode",
-              "vscode-copilot-studio",
-              "plugin-copilot-studio"
-            ]
-          },
-          "harness": {
-            "label": "GitHub Copilot harness agents (and migrating classic agents to them)",
-            "items": [
-              "mkt-copilot-studio-harness",
-              "plugin-copilot-studio-harness"
-            ]
-          }
-        }
-      },
-      "unlocks": "Author, test and publish Copilot Studio agents as files, standard or harness.",
+      "items": [
+        "vscode",
+        "vscode-copilot-studio",
+        "msagent",
+        "mkt-copilot-studio-cli",
+        "plugin-msagent-assistant",
+        "mcp-copilot-studio",
+        "vscode-claude-code"
+      ],
+      "unlocks": "Create, edit, deploy and test Copilot Studio agents as files, through the Copilot Studio CLI.",
       "tryFirst": "build a Copilot Studio agent that answers HR policy questions"
     },
     {
@@ -828,5 +917,42 @@
         }
       }
     }
-  ]
+  ],
+  "avoid": [
+    {
+      "id": "mcp-pac",
+      "name": "pac CLI built-in MCP server",
+      "type": "mcp",
+      "mcpMatch": "pac-cli|copilot mcp --run",
+      "reason": "Its tool names break requests to Claude models (microsoft/powerplatform-build-tools#1483), and the agent runs the pac CLI directly anyway.",
+      "remove": {
+        "claude": "claude mcp remove pac-cli --scope user",
+        "copilot": "copilot mcp remove pac-cli"
+      },
+      "docs": "https://learn.microsoft.com/power-platform/developer/howto/use-mcp"
+    }
+  ],
+  "superseded": [
+    {
+      "plugin": "copilot-studio",
+      "marketplace": "skills-for-copilot-studio",
+      "replacedBy": "msagent-assistant (the Copilot Studio CLI route) now covers authoring, testing and deployment.",
+      "action": "Offer to uninstall it from every runtime; keep it only if the user still relies on it."
+    },
+    {
+      "plugin": "mcs-assistant",
+      "marketplace": "copilot-studio-plugin",
+      "replacedBy": "msagent-assistant covers the same authoring and migration work through the Copilot Studio CLI.",
+      "action": "Offer to uninstall it from every runtime; keep it only if the user still relies on it."
+    }
+  ],
+  "autoUpdate": {
+    "marketplaces": [
+      "power-platform-skills",
+      "powercademy-skills",
+      "copilot-studio-cli-plugin",
+      "power-cat-skills"
+    ],
+    "how": "node ${PLUGIN_ROOT}/scripts/marketplace-auto-update.js --enable   (sets autoUpdate on each registered marketplace above, in every runtime present)"
+  }
 }

@@ -11,7 +11,7 @@ read them.
 - **How to operate** — marketplace and plugin commands per runtime, PATH
   refresh, the auth ladder, tenant switching, MCP wiring — lives below.
 
-**Verified 2026-10-12.**
+**Verified 2026-11-28.**
 
 ---
 
@@ -37,17 +37,33 @@ Marketplaces used by the manifest:
 
 | Marketplace name | Repo | Carries |
 |---|---|---|
-| `power-platform-skills` | `microsoft/power-platform-skills` | Microsoft's build plugins — **including `dataverse`**, which it sources from `microsoft/Dataverse-skills` |
+| `power-platform-skills` | `microsoft/power-platform-skills` | Microsoft's build plugins. Also lists `dataverse`, but Microsoft's own installer leaves it out by default so it isn't loaded twice — we install it from one marketplace per runtime (below) |
 | `powercademy-skills` | `Powercademy/powercademy-skills` | Our methodology plugins |
-| `skills-for-copilot-studio` | `microsoft/skills-for-copilot-studio` | Copilot Studio skills for **standard** agents (`copilot-studio`) |
-| `copilot-studio-plugin` | `microsoft/copilot-studio-plugin` | Copilot Studio authoring for **GitHub Copilot harness** agents (`mcs-assistant`) |
+| `copilot-studio-cli-plugin` | `microsoft/AgentHosting.Cli` | `msagent-assistant` — Copilot Studio authoring through the Copilot Studio CLI (`msagent`) |
 | `claude-plugins-official` | `anthropics/claude-plugins-official` | Claude Code only. Source of `dataverse` for Claude Code — the same Microsoft plugin, listed with a full HTTPS URL. Microsoft's own entry uses a shorthand `git-subdir` source that Claude Code fails to clone without a GitHub SSH key |
+| `awesome-copilot` | `github/awesome-copilot` | Copilot CLI only, **built in** — no `marketplace add` needed. Source of `dataverse` for Copilot CLI, as Microsoft's Dataverse-skills README directs |
+| `power-cat-skills` | `microsoft/power-cat-skills` | Power CAT advisory plugins |
+
+**Superseded Copilot Studio plugins** (manifest `superseded`): `copilot-studio`
+(`microsoft/skills-for-copilot-studio`) and `mcs-assistant`
+(`microsoft/copilot-studio-plugin`). `msagent-assistant` covers authoring,
+testing, deployment and migration through the Copilot Studio CLI. Offer to
+remove them; loaded together they compete for the same requests.
 
 **winget, non-interactively:** the first winget call on a machine asks the user
 to accept source agreements and fails without a terminal to answer it. Every
 winget command in the manifest therefore carries
 `--accept-source-agreements --accept-package-agreements` — keep them.
-| `power-cat-skills` | `microsoft/power-cat-skills` | Power CAT advisory plugins |
+
+**Auto-update.** `marketplace add` doesn't turn it on in either runtime (only
+for marketplaces the runtime ships with). The fields, which
+`scripts/marketplace-auto-update.js` sets:
+
+- *Claude Code* — `~/.claude/plugins/known_marketplaces.json`, `<name>.autoUpdate: true`
+  (what Microsoft's installer sets; the `/plugin` → Marketplaces screen toggles the same).
+- *Copilot CLI* — `~/.copilot/settings.json`, `extraKnownMarketplaces.<name>.autoUpdate: true`
+  (`copilot help config` → `autoUpdate`). Updates apply when a session starts;
+  the global `autoUpdate` setting defaults to off in CI.
 
 List and compare: `claude plugin list` / `copilot plugin list` — flag version
 drift between runtimes.
@@ -109,7 +125,25 @@ pac auth delete --index <n>                    # remove one stale profile
 pac auth clear                                 # remove ALL profiles (confirm with user first)
 az account show                                # Azure CLI identity
 az login --allow-no-subscriptions              # interactive — preferred on managed tenants
+pac env who                                    # the environment pac points at — must be the user's own
+pac env select --environment <env-url>         # point it at the right one
 ```
+
+**Copilot Studio CLI** (`msagent`, preview — `msagent auth login` is switched
+off in current versions):
+
+```bash
+msagent auth create --name Dev          # sign in and save the profile as "Dev"
+msagent env list                        # environments and their IDs
+msagent env select <environment-id>     # the user's own environment
+msagent auth who                        # who, and which environment
+```
+
+**VS Code.** The Copilot Studio extension signs in from its side-bar panel. The
+Claude Code extension signs in from its panel (Spark icon in the editor
+toolbar). GitHub Copilot is built into VS Code: hover the Copilot icon in the
+status bar → *Use AI Features* → sign in, and set the chat's agent picker to
+*Agent*.
 
 **Auth ladder — enterprises frequently block rung 1:**
 
@@ -144,22 +178,59 @@ connected. Already bundled by several plugins (see the manifest's
 **Playwright MCP** — bundled by `model-apps` and `power-pages`. Standalone
 registration and browser install commands are in the manifest.
 
-**pac CLI built-in MCP server** — *"designed for local development and testing
-purposes"* (Microsoft's framing):
+**Dataverse MCP server** — verified 2026-11-28 against Microsoft Learn
+(*Connect to Dataverse with Model Context Protocol*; *…with GitHub Copilot in
+Visual Studio Code and Copilot CLI*; *…in non-Microsoft clients*). One server,
+a different connection per runtime:
 
-```bash
-pac copilot mcp --run
-dnx Microsoft.PowerApps.CLI.Tool --yes copilot mcp --run   # zero-install, .NET 10+
-```
+| | Copilot CLI | Claude Code |
+|---|---|---|
+| Connects | Straight to `<env-url>/api/mcp` | Through Microsoft's local proxy, `@microsoft/dataverse` (Node 18+) |
+| Why | Copilot is a Microsoft client the environment can allow | The remote endpoint needs a custom Entra app for non-Microsoft clients |
+| Client to allow in the environment | **Microsoft GitHub Copilot** | **Dataverse CLI** (plus tenant consent, below) |
 
-Register via the `claude mcp add-json pac-cli …` command Microsoft publishes:
-https://learn.microsoft.com/en-us/power-platform/developer/howto/use-mcp
+The `dataverse` plugin's own setup skill can register it too (as
+`dataverse-<org>`); either is fine — one working server is the goal, proven by
+listing tables. A preview endpoint (`/api/mcp_preview`) exists; use the GA one.
+
+**Copilot Studio MCP server** — `@microsoft/copilot-studio-mcp` (npm), a local
+stdio server for sign-in, environment selection, connector setup and
+cloud-hosted authoring tools. Asks for sign-in on first use.
+
+**pac CLI built-in MCP server — don't install it** (manifest `avoid`). Its tool
+names break requests to Claude models (`microsoft/powerplatform-build-tools`
+issue 1483), and the agent runs `pac` directly in the terminal anyway. Remove
+it where found: `claude mcp remove pac-cli --scope user` / `copilot mcp remove
+pac-cli`.
+
+**Registering MCP servers non-interactively.** Both runtimes have a CLI:
+`claude mcp add --scope user <name> …` and `copilot mcp add <name> …`
+(`--transport http <url>` for remote servers, `-- <command> <args>` for local
+ones). Check with `claude mcp list` / `copilot mcp list`.
 
 **MCP scope (Claude Code).** `claude mcp add` without a scope registers the
 server for the current folder only. Use `--scope user` (the manifest's commands
 do) so the server is there in every project. Copilot CLI's MCP servers live in
-the user-level `~/.copilot/mcp-config.json`. Servers bundled by plugins are
+the user-level `~/.copilot/mcp-config.json`; the GitHub Copilot app lists them
+under *Customize* — add any it's missing there. Servers bundled by plugins are
 machine-wide in both runtimes.
+
+## Admin prerequisites (raise only when one is blocking)
+
+Things a learner can't switch on themselves. Write them into `admin-request.md`
+only for the runtime they use and only when one is actually in the way.
+
+| Symptom | Who | What to switch on |
+|---|---|---|
+| Dataverse MCP refuses to connect, or says the client isn't allowed | Power Platform admin | Admin center → Manage → Environments → *env* → Settings → Product → Features → **Dataverse Model Context Protocol**: *Allow MCP clients…* on; then **Advanced Settings** → enable the client for the route: **Microsoft GitHub Copilot** (Copilot) or **Dataverse CLI** (Claude Code; if missing, add app ID `0c412cc3-0dd6-449b-987f-05b053db9457`). Only the Copilot Studio client is allowed out of the box |
+| Claude Code: Dataverse sign-in asks for admin approval / consent error | Tenant admin | Admin consent for Microsoft's Dataverse CLI app, once per tenant: `https://login.microsoftonline.com/{tenant-id}/adminconsent` |
+| Copilot CLI says it's disabled, or MCP servers won't load | GitHub org/enterprise admin | Copilot policies: **Copilot CLI** enabled (enterprise: AI controls → Copilot → Configure features & clients → Clients, then the org policy too) and **MCP servers in Copilot** enabled (enterprise: AI controls → MCP). The Copilot app policy is separate and on by default |
+| Can't create tables, apps or flows | Power Platform admin | **System Customizer** or higher in the user's own environment (Environment Maker can't create Dataverse tables) |
+| Flows using Dataverse, Approvals and Office 365 Outlook are blocked | Power Platform admin | Data policy keeping those connectors in the same group for the environment |
+| Installs fail on a locked-down machine | IT | The IT request (`it-request.md`) |
+
+Microsoft Learn: *Configure and manage the Dataverse MCP server for an
+environment*; GitHub Docs: *Administer Copilot CLI*, *Configure MCP server access*.
 
 ## Azure DevOps MCP server (integration — ask first)
 
@@ -171,7 +242,7 @@ DevOps MCP Server*; *Set up the remote Azure DevOps MCP Server*) and the
 |---|---|---|
 | Server | **Remote** (Microsoft-hosted, recommended) | **Local** (`@azure-devops/mcp`, Node 20+) |
 | Why | Copilot CLI is a supported remote client | Remote needs a custom Entra app registration with admin consent |
-| Add | `/mcp add` → HTTP → `https://mcp.dev.azure.com/{organization}` | `claude mcp add --scope user --transport stdio azure-devops -- npx -y @azure-devops/mcp {organization}` |
+| Add | `copilot mcp add --transport http azure-devops https://mcp.dev.azure.com/{organization}` | `claude mcp add --scope user --transport stdio azure-devops -- npx -y @azure-devops/mcp {organization}` |
 | Sign-in | Microsoft Entra, prompted on first use | Interactive browser sign-in on first use |
 
 - `{organization}` is the organisation **name** (`contoso`), not the URL.

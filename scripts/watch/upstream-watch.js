@@ -53,9 +53,10 @@ const UPSTREAMS = [
   "microsoft/Dataverse-skills",
   "microsoft/skills-for-copilot-studio",
   "microsoft/power-cat-skills",
-  // Plugin for GitHub Copilot harness agents (successor to skills-for-copilot-studio,
-  // which remains the plugin for standard agents).
+  // Older Copilot Studio plugins — superseded for our installs, still watched.
   "microsoft/copilot-studio-plugin",
+  // The Copilot Studio CLI and msagent-assistant: what the Copilot Studio workload installs.
+  "microsoft/AgentHosting.Cli",
 ];
 
 const GALLERIES = [

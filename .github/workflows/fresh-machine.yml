@@ -5,8 +5,13 @@ name: fresh-machine
 # with the manifest's own commands, and re-verified — on Windows, macOS and
 # Linux. No model in the loop; see scripts/test/workstation-smoke.js.
 #
-# The optional `agent` job runs the real setup-workstation skill end to end on
-# a fresh Windows VM. It only runs when the repo has an ANTHROPIC_API_KEY secret.
+# The `agent` jobs run the real setup-workstation skill end to end on a fresh
+# Windows VM — once in Claude Code, once in GitHub Copilot CLI, each with only
+# its own runtime installed. Each needs a repo secret: ANTHROPIC_API_KEY, or
+# COPILOT_GITHUB_TOKEN (a fine-grained token with the Copilot Requests
+# permission). Without it the job is SKIPPED and says so in a warning — a green
+# tick on a skipped agent job proves nothing. They spend credits, so they run
+# on the weekly schedule and on demand, not on every push.
 
 on:
   workflow_dispatch:
@@ -62,39 +67,69 @@ jobs:
           cat health/workstation-report.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "no health report" >> "$GITHUB_STEP_SUMMARY"
 
   agent:
-    name: agent (setup-workstation, windows)
+    name: agent (${{ matrix.runtime }}, windows)
+    if: github.event_name != 'push'
     runs-on: windows-latest
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runtime: claude
+            package: "@anthropic-ai/claude-code"
+            secret: ANTHROPIC_API_KEY
+          - runtime: copilot
+            package: "@github/copilot"
+            secret: COPILOT_GITHUB_TOKEN
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+      PROMPT: >-
+        Set up my workstation for Power Platform development. Workloads: flows
+        and Copilot Studio. Recommended tier: Microsoft Learn MCP only. This is
+        a throwaway CI machine with no Microsoft account and no Power Platform
+        environment: I approve your plan in advance, so don't wait for
+        confirmation, and skip the environment URL and every sign-in step.
+        Finish with the readiness card.
     defaults:
       run:
         shell: bash
     steps:
-      - name: Skip unless an API key is configured
-        if: env.ANTHROPIC_API_KEY == ''
-        run: echo "No ANTHROPIC_API_KEY secret — agent run skipped." >> "$GITHUB_STEP_SUMMARY"
+      - name: Skip unless the runtime's secret is configured
+        id: gate
+        env:
+          SECRET_NAME: ${{ matrix.secret }}
+        run: |
+          if [ -z "${!SECRET_NAME}" ]; then
+            echo "::warning title=Agent run skipped (${{ matrix.runtime }})::No $SECRET_NAME secret, so setup-workstation was NOT run in ${{ matrix.runtime }}."
+            echo "### ⚠️ ${{ matrix.runtime }}: SKIPPED — no $SECRET_NAME secret. The skill was not run." >> "$GITHUB_STEP_SUMMARY"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/checkout@v4
-        if: env.ANTHROPIC_API_KEY != ''
+        if: steps.gate.outputs.run == 'true'
 
       - name: Runtime + bootstrap
-        if: env.ANTHROPIC_API_KEY != ''
+        if: steps.gate.outputs.run == 'true'
         run: |
-          npm install -g @anthropic-ai/claude-code
+          npm install -g ${{ matrix.package }}
           node scripts/install.js
 
-      - name: Run setup-workstation headless
-        if: env.ANTHROPIC_API_KEY != ''
-        run: |
-          claude -p "Set up my workstation for Power Platform development. Workloads: flows and Copilot Studio (both standard and harness agents). Recommended tier: Microsoft Learn MCP only. This is a throwaway CI machine with no Microsoft account: I approve your plan in advance, so don't wait for confirmation, and skip the sign-in step. Finish with the readiness card." \
-            --permission-mode bypassPermissions --max-turns 150 --output-format text | tee agent.md
+      - name: Run setup-workstation headless (Claude Code)
+        if: steps.gate.outputs.run == 'true' && matrix.runtime == 'claude'
+        run: claude -p "$PROMPT" --permission-mode bypassPermissions --max-turns 150 --output-format text | tee agent.md
+
+      - name: Run setup-workstation headless (GitHub Copilot CLI)
+        if: steps.gate.outputs.run == 'true' && matrix.runtime == 'copilot'
+        run: copilot -p "$PROMPT" --allow-all --no-ask-user | tee agent.md
 
       - name: Verify independently
-        if: env.ANTHROPIC_API_KEY != ''
+        if: steps.gate.outputs.run == 'true'
         run: node scripts/test/workstation-smoke.js --no-install --workloads flows,copilot-studio --report verify.md
 
       - name: Report
-        if: always() && env.ANTHROPIC_API_KEY != ''
+        if: always() && steps.gate.outputs.run == 'true'
         run: |
-          { echo "## Agent transcript (tail)"; echo '```'; tail -60 agent.md; echo '```'; cat verify.md; } >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          { echo "## Agent transcript — ${{ matrix.runtime }} (tail)"; echo '```'; tail -60 agent.md; echo '```'; cat verify.md; } >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true

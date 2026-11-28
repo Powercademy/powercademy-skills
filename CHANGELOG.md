@@ -3,6 +3,61 @@
 All notable changes to this marketplace are documented here.
 Versioning follows [semver](https://semver.org/).
 
+## [0.19.0] — 2026-11-28
+
+The workstation now sets up what the AI-Accelerated Power Platform Masterclass
+install guides set up, in both runtimes, and proves the connections work.
+
+### Changed
+
+- **workstation 0.8.0 — Copilot Studio through the Copilot Studio CLI.** The
+  Copilot Studio workload now installs the Copilot Studio CLI (`msagent`),
+  Microsoft's `msagent-assistant` plugin (`microsoft/AgentHosting.Cli`) and
+  the Copilot Studio MCP server. The older `copilot-studio` and `mcs-assistant`
+  plugins are listed as superseded: setup and check-setup offer to remove them,
+  never force it. The standard/harness question is gone.
+- **Dataverse MCP server** registered per runtime from the user's own
+  environment URL — straight to `/api/mcp` in Copilot CLI, through Microsoft's
+  local proxy in Claude Code, as Microsoft Learn documents.
+- **Dataverse plugin from one marketplace per runtime**: Anthropic's official
+  marketplace for Claude Code, awesome-copilot (built into Copilot CLI) for
+  Copilot, as the Dataverse-skills README directs. Previously Copilot CLI
+  pointed at power-platform-skills, which Microsoft's own installer leaves
+  Dataverse out of.
+- **Sign-ins** add the Copilot Studio CLI profile and environment, the VS Code
+  extensions, and a check that `pac env who` names the user's own environment
+  — never a shared or production one.
+- **Connections are tested, not assumed.** check-setup lists Dataverse tables,
+  queries Learn and lists Copilot Studio environments; setup-workstation ends
+  by sending the user there after the restart, since new MCP servers can't be
+  tested before it.
+- **Admin request.** Blocks only an admin can lift — the Dataverse MCP client
+  per runtime, tenant consent for Microsoft's Dataverse CLI app, Copilot CLI
+  and MCP policies — are written to `admin-request.md`, only when one is
+  actually blocking.
+- **Desktop apps and VS Code agents.** The Claude desktop app and the GitHub
+  Copilot app (winget / Homebrew) for whichever runtime is present, and the
+  Claude Code VS Code extension with the Copilot Studio workload. PowerShell 7
+  is now a bootstrap item on Windows: Copilot CLI won't run in Windows
+  PowerShell 5.1.
+- **Marketplace auto-update** turned on for every marketplace we install from,
+  in both runtimes (`scripts/marketplace-auto-update.js`); the health report
+  flags any that aren't.
+- **The pac CLI's MCP server is removed, not recommended** (manifest `avoid`):
+  its tool names break requests to Claude models.
+- Copilot CLI MCP servers are registered with `copilot mcp add` rather than
+  the interactive `/mcp add`, so the smoke test registers them in both
+  runtimes.
+- **design 0.1.1, conventions 0.7.1** — the Copilot Studio hand-off points at
+  `msagent-assistant`.
+
+### Testing
+
+- The fresh-machine agent job now runs the real skill in **both** runtimes
+  (Claude Code and GitHub Copilot CLI), on the weekly schedule and on demand.
+  A runtime without its secret is reported as **skipped**, with a warning —
+  until now the Claude job skipped silently and showed green.
+
 ## [0.18.0] — 2026-11-17
 
 Plugins regrouped so each name says what kind of help is inside. **Skill names

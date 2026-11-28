@@ -73,8 +73,13 @@ their mistake — route it to an IT request.
 This is where real users lose the most time. Surface it unprompted:
 
 - **Who are you signed in as, everywhere?** pac auth profiles (active one
-  highlighted) and the Azure CLI account. Present a **connection card**: user,
+  highlighted), the Azure CLI account and, with the Copilot Studio workload, the
+  Copilot Studio CLI (`msagent auth who`). Present a **connection card**: user,
   tenant, environment, profile name.
+- **Is it the user's own environment?** `pac env who` must name an environment
+  only they build in — never a shared or production one. If the name doesn't
+  make that obvious, ask. An agent builds fast; pointed at a shared
+  environment it overwrites other people's work.
 - **Profile hygiene.** Multiple cached profiles from different customers are
   normal on consultant machines — and invisible until they bite. List them,
   offer to name unnamed ones per customer, delete stale ones, and select the
@@ -93,8 +98,11 @@ This is where real users lose the most time. Surface it unprompted:
 
 ### Layer 3 — agent runtimes
 
-Which runtimes are installed and are they current? The Copilot desktop app
-can't be detected from a terminal — ask.
+Which runtimes are installed and are they current — the CLIs and their desktop
+apps (the manifest checks both)? On Windows, Copilot CLI needs PowerShell 7: a
+session in the older Windows PowerShell fails in confusing ways. A CLI that says
+it's disabled is an organisation policy, not a broken install — see *Admin
+prerequisites* in `${PLUGIN_ROOT}/shared/microsoft-refs.md`.
 
 ### Layer 4 — plugins & marketplaces
 
@@ -108,6 +116,14 @@ installed is a finding: say what replaced it (`replacedBy`) and offer its
 `action` — usually uninstall from every runtime — with consent, like any other
 repair. A retired plugin left behind competes for triggers with its
 replacement.
+
+**Superseded plugins** (the manifest's `superseded` list) are Microsoft
+plugins a newer one now covers. Mention them and offer removal; keep them if
+the user still relies on them.
+
+**Auto-update.** Run `node ${PLUGIN_ROOT}/scripts/marketplace-auto-update.js`.
+A registered marketplace that isn't auto-updating is why plugins fall behind
+silently — offer to turn it on (`--enable`).
 
 ### Layer 5 — MCP wiring
 
@@ -123,6 +139,27 @@ is running, then re-register the server for the user (the manifest's commands
 do) or rely on the plugin that bundles it. A server stuck *pending approval*
 or needing sign-in shows as connected-but-toolless: approve it or sign in
 through the runtime's MCP panel, then restart.
+
+**Remove what the manifest's `avoid` list names** — today the pac CLI's MCP
+server, whose tool names break requests to Claude models. Its `remove`
+command per runtime is in the manifest; the agent runs pac directly instead.
+
+**Then prove each connection works — registered isn't connected.** In this
+session (servers registered since it started need a restart first):
+
+- **Dataverse** — list the tables in the user's environment through the
+  Dataverse MCP server.
+- **Microsoft Learn** — find the Learn page on the Dataverse MCP server.
+- **Copilot Studio** (if in use) — list the environments through the Copilot
+  Studio MCP server, and run `msagent env list`. Read-only: create, publish
+  or repair nothing.
+
+A connection refused for a reason the user can't fix — the Dataverse MCP client
+not allowed in the environment, tenant consent missing, Copilot CLI or MCP
+turned off by policy — goes into `admin-request.md` in the working
+directory, using *Admin prerequisites* in `${PLUGIN_ROOT}/shared/microsoft-refs.md`:
+what to switch on, where, and the error the user saw. Raise it only when it's
+actually blocking them.
 
 ---
 
@@ -143,10 +180,10 @@ Quote its score and top fix in the chat, and give both paths
 > | Layer | Status |
 > |---|---|
 > | Tools | ✅ git · node 24 · .NET 10 · Python 3.12 · ⬆ pac 2.10 → upgrade |
-> | Identity | ✅ user@contoso.com · Contoso Dev (profile "ContosoDev", 1 of 3) |
-> | Agent runtimes | ✅ Copilot CLI 1.0.80 · ⚠️ Claude Code not installed |
-> | Plugins | ✅ dataverse · power-automate (both runtimes) · ⚠️ drift: design 0.1.0 vs 0.2.0 |
-> | MCP wiring | ✅ Learn (bundled) · ⚠️ pac MCP not registered |
+> | Identity | ✅ user@contoso.com · Contoso Dev — their own (profile "ContosoDev", 1 of 3) |
+> | Agent runtimes | ✅ Copilot CLI 1.0.80 + app · ⚠️ Claude Code not installed |
+> | Plugins | ✅ dataverse · power-automate (both runtimes) · ⚠️ drift: design 0.1.0 vs 0.2.0 · ⏸ powercademy-skills not auto-updating |
+> | Connections | ✅ Dataverse (42 tables) · ✅ Learn · ❌ Copilot Studio — client not enabled, see `admin-request.md` |
 >
 > **Repaired this session:** upgraded pac, named 2 auth profiles, removed 1 stale profile.
 > **Not installed (run setup-workstation to add):** Azure CLI.
@@ -159,7 +196,9 @@ useful as evidence for an IT request.
 
 ## Calibration
 
-**"Check my setup"** → Full five-layer check-up, then the card.
+**"Check my setup"** → Full five-layer check-up, connection tests included, then the card.
+
+**Just restarted after setup-workstation** → Layer 5's connection tests first — that's what setup couldn't prove before the restart.
 
 **"Set up my new laptop" / "add canvas to my setup"** → That's setup-workstation. Hand over.
 

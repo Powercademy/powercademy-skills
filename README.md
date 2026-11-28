@@ -72,18 +72,21 @@ Manual bootstrap, inside a Claude Code or Copilot CLI session:
 
 ## What's included
 
-### workstation (0.7.0) — start here
+### workstation (0.8.0) — start here
 
 The answer to "why is setting this up such a pain?" — the first thing you run,
 and the place you come back to when something breaks:
 
 - **`setup-workstation`** — takes a machine from nothing to fully equipped for
   end-to-end Power Platform work. Asks which workloads you'll build (flows,
-  canvas, model-driven, Pages, code apps, Copilot Studio — standard or GitHub
-  Copilot harness agents — PCF, mobile, process mining, ALM), inventories
+  canvas, model-driven, Pages, code apps, Copilot Studio, PCF, mobile, process
+  mining, ALM) and your own environment's URL, inventories
   what's there, shows **one plan** for one approval, then installs — user-scoped first, with anything needing admin rights written
-  up as a paste-ready IT request. Signs you in, verifies every tool actually
-  runs, and hands over a **workstation health report**: a score out of 100 with
+  up as a paste-ready IT request. Installs the desktop app and CLI for your
+  agent, Microsoft's plugins (Dataverse included) and the Dataverse MCP server
+  in every runtime present, turns on marketplace auto-update, signs you in
+  (pac, Azure CLI, the Copilot Studio CLI) against **your own** environment,
+  verifies every tool actually runs, and hands over a **workstation health report**: a score out of 100 with
   a one-line summary, the top fixes, everything installed, and the workloads
   not set up yet with what each unlocks and links to its docs. Asks which
   project-management tool the team uses and, for Azure DevOps, offers its MCP
@@ -91,7 +94,10 @@ and the place you come back to when something breaks:
 - **`check-setup`** — diagnose and repair an existing toolchain: outdated or
   shimmed CLIs, **auth profiles** (who am I signed in as, where — the pain
   centre), the wrong tenant, plugins that won't load or drift between
-  runtimes, MCP wiring. Say "check my setup" or "my auth is a mess".
+  runtimes, MCP wiring — and **proves each connection works** (Dataverse lists
+  your tables, Learn answers, Copilot Studio lists your environments). Blocks
+  only an admin can lift become a paste-ready admin request. Say "check my
+  setup" or "my auth is a mess".
 
 Both read one versioned
 [toolchain manifest](plugins/workstation/shared/toolchain-manifest.json), and a
@@ -100,9 +106,10 @@ whenever Microsoft's plugins change what they need, a package in the manifest
 is renamed or pulled, or a community skill lands in our lanes — so the setup
 doesn't quietly rot. A [fresh-machine](.github/workflows/fresh-machine.yml)
 workflow proves it: clean Windows, macOS and Linux VMs run the bootstrap and
-the whole manifest, installing into both Claude Code and Copilot CLI.
+the whole manifest, installing into both Claude Code and Copilot CLI, and
+weekly agent runs drive the real skill headless in each runtime.
 
-### conventions (0.7.0) — the rules
+### conventions (0.7.1) — the rules
 
 Applied before and while you build, whichever tool does the building. Each
 rule carries its reasoning:
@@ -132,7 +139,7 @@ rule carries its reasoning:
   checked. Stops agents clicking through the maker portal for work one SDK
   call does — and stops them saying "can't be done" when the browser can.
 
-### design (0.1.0) — the consultants
+### design (0.1.1) — the consultants
 
 The decisions that are expensive to change later, made before anything is
 built. Each one interviews, decides, writes the design down, then hands the

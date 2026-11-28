@@ -22,6 +22,7 @@
 const fs = require("fs");
 const path = require("path");
 const tc = require("./toolchain");
+const { autoUpdate } = require("./marketplace-auto-update");
 
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf(n); return i === -1 ? d : args[i + 1]; };
@@ -51,6 +52,7 @@ function check(item) {
   if (results[item.id]) return results[item.id];
   let r;
   if (item.platforms && !item.platforms.includes(tc.OS)) r = { status: "na", detail: `not used on ${tc.OS}` };
+  else if (item.runtimes && !item.type && !forRuntimes(item).length) r = { status: "na", detail: `for ${item.runtimes.map((c) => (c === "claude" ? "Claude Code" : "Copilot CLI")).join(" / ")} only` };
   else if (item.type === "marketplace") r = perRuntime(item, (c) => tc.listMarketplaces(c).includes(item.marketplace));
   else if (item.type === "plugin") {
     const names = item.plugins || [item.plugin];
@@ -114,9 +116,9 @@ const totalWeight = sections.reduce((s, x) => s + x.weight, 0);
 const score = Math.round(sections.reduce((s, x) => s + x.score * x.weight, 0) / totalWeight * 100);
 const band = score >= 90 ? "Excellent" : score >= 75 ? "Good" : score >= 50 ? "Needs attention" : "Not ready";
 
-const ICON = { ready: "✅", bundled: "🔁", partial: "◐", outdated: "⬆", repair: "🧩", missing: "⬜", na: "➖" };
-const LABEL = { ready: "Ready", bundled: "Ready (bundled)", partial: "In one runtime only", outdated: "Outdated", repair: "Needs repair", missing: "Not installed", na: "Not applicable" };
-const FIXABLE = ["repair", "outdated", "partial", "missing"];
+const ICON = { remove: "🚫", off: "⏸", ready: "✅", bundled: "🔁", partial: "◐", outdated: "⬆", repair: "🧩", missing: "⬜", na: "➖" };
+const LABEL = { remove: "Remove it", off: "Not auto-updating", ready: "Ready", bundled: "Ready (bundled)", partial: "In one runtime only", outdated: "Outdated", repair: "Needs repair", missing: "Not installed", na: "Not applicable" };
+const FIXABLE = ["remove", "repair", "outdated", "partial", "missing", "off"];
 const phraseFor = (status) => (status === "missing" ? "set up my workstation" : "check my setup");
 
 // Core before workloads before recommended; within each, worst first.
@@ -124,7 +126,15 @@ const fixes = [core, myWorkloadItems, recommended]
   .flatMap((items, rank) => items.map((i) => ({ ...results[i.id], rank })))
   .filter((r) => FIXABLE.includes(r.status))
   .sort((a, b) => a.rank - b.rank || FIXABLE.indexOf(a.status) - FIXABLE.indexOf(b.status));
-const uniqueFixes = [...new Map(fixes.map((f) => [f.item.id, f])).values()];
+// Things the manifest says never to have (e.g. the pac MCP server) come first.
+const avoidFixes = (manifest.avoid || [])
+  .map((a) => ({ a, found: clis.filter((c) => new RegExp(a.mcpMatch, "i").test(tc.mcpText(c))) }))
+  .filter((x) => x.found.length)
+  .map(({ a, found }) => ({ item: a, status: "remove", detail: `${a.reason} Found in ${found.map((c) => (c === "claude" ? "Claude Code" : "Copilot CLI")).join(" and ")}.` }));
+// Registered marketplaces that won't pick up new plugin versions by themselves.
+const offMarkets = autoUpdate().filter((r) => r.state === "off");
+const autoFix = offMarkets.length ? [{ item: { id: "auto-update", name: "Marketplace auto-update" }, status: "off", detail: offMarkets.map((r) => `${r.marketplace} in ${(r.cli === "claude" ? "Claude Code" : "Copilot CLI")}`).join(", ") }] : [];
+const uniqueFixes = [...new Map([...avoidFixes, ...fixes, ...autoFix].map((f) => [f.item.id, f])).values()];
 
 const mine = workloads.filter((x) => x.mine);
 const toAdd = workloads.filter((x) => !x.mine);
@@ -179,7 +189,7 @@ const md = [
 
 // ── HTML (rendered view, per shared/artifact-style.md) ────────
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const cls = { ready: "pass", bundled: "pass", partial: "warn", outdated: "warn", repair: "fail", missing: "muted", na: "muted" };
+const cls = { remove: "fail", off: "warn", ready: "pass", bundled: "pass", partial: "warn", outdated: "warn", repair: "fail", missing: "muted", na: "muted" };
 const link = (i) => { const d = docsOf(i); return d ? `<a href="${esc(d)}" target="_blank" rel="noopener">${esc(i.name)}</a>` : esc(i.name); };
 const htable = (items) => `<table><thead><tr><th></th><th>Item</th><th>Status</th><th>Detail</th></tr></thead><tbody>${items.map((i) => {
   const r = results[i.id];

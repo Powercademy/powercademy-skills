@@ -38,9 +38,11 @@ old, say so up front: commands may have moved.
 Establish, and state back in one short block:
 
 - **OS** (Windows / macOS / Linux) — picks the install column in the manifest.
-- **Agent runtime(s) present** — Copilot CLI, Claude Code, or both. Plugins get
-  installed into every runtime present. The Copilot desktop app can't be
-  detected from a terminal — ask whether they use it.
+- **Agent runtime(s) present** — Copilot CLI, Claude Code, or both, and each
+  one's desktop app (the manifest checks for them). Plugins and MCP servers get
+  installed into every runtime present, and the desktop apps read the same
+  settings. If neither CLI is there, ask which one their organisation pays
+  for — a Copilot seat means Copilot CLI, a Claude plan means Claude Code.
 - **Admin rights** — can this user elevate? (Windows: check membership of the
   local Administrators group.) If not, every `admin`-scoped item becomes part of
   the IT request in Step 5.
@@ -60,6 +62,14 @@ say they can re-run this any time to add a workload.
 A workload with `variants` gets one follow-up question (its `question`, offering
 its `options`); use its `default` if they don't mind. Its items are the union of
 the chosen options' items.
+
+Ask for **their own environment's URL** (Power Apps → Settings → Session
+details → Instance url, e.g. `https://contoso.crm.dynamics.com`). It's the
+`{environmentUrl}` the Dataverse MCP server is registered with, and where pac
+and the Copilot Studio CLI sign in. It must be an environment only they build
+in — a managed developer environment, trial or development sandbox — never a
+shared or production one. No environment yet? Carry on; the Dataverse MCP
+server waits until they have one.
 
 Then offer the **recommended** tier as an opt-in, one line each with its *why*.
 Default answer: yes to Microsoft Learn MCP (it underpins "verify, never recall"),
@@ -81,10 +91,17 @@ installed by default (`askBeforeInstall`):
 ## Step 3: Inventory before installing
 
 Resolve the plan — required items + every chosen workload's items + opted-in
-recommended items, plus everything they `dependsOn`. If a plugin in the
-manifest's `retired` list is already installed, add its removal to the plan
-(with its `replacedBy` as the reason). Then run each item's **check** from the
-manifest and classify it:
+recommended items, plus everything they `dependsOn`. Three lists in the
+manifest add removals to the plan:
+
+- `retired` — our plugins that were replaced. Installed? Remove it, with its
+  `replacedBy` as the reason.
+- `avoid` — never install; remove if found (today: the pac CLI's MCP server,
+  which breaks requests to Claude models).
+- `superseded` — Microsoft plugins a newer one now covers. Offer removal as an
+  optional line; keep them if the user relies on them.
+
+Then run each item's **check** from the manifest and classify it:
 
 | State | Meaning |
 |---|---|
@@ -137,10 +154,15 @@ Work the approved plan:
    (its `runtimeNote` says why). Exact commands per runtime are in
    `${PLUGIN_ROOT}/shared/microsoft-refs.md`. New plugins and MCP servers load
    only after the agent restarts — say so, and say it once, at the end.
-5. **MCP servers machine-wide.** Prefer the MCP servers plugins already bundle.
-   When registering one directly, register it for the user, not the folder
-   (the manifest's commands do) — a folder-scoped server silently vanishes in
-   every other project folder.
+5. **Auto-update.** Neither runtime turns it on for a marketplace it doesn't
+   ship with, so plugins fall behind silently. Run
+   `node ${PLUGIN_ROOT}/scripts/marketplace-auto-update.js --enable`.
+6. **MCP servers machine-wide.** Prefer the MCP servers plugins already bundle.
+   When registering one directly, use the manifest's command **for that
+   runtime** — they differ (the Dataverse server connects through a local proxy
+   in Claude Code and straight to the environment in Copilot CLI) — and
+   register it for the user, not the folder: a folder-scoped server silently
+   vanishes in every other project folder. Fill `{environmentUrl}` from Step 2.
 
 **The IT request** — when admin items can't be installed here, write
 `it-request.md` into the working directory: one line per item with its exact
@@ -148,20 +170,34 @@ package ID from the manifest, the reason it's needed, and the endpoints the tool
 must reach (nuget, npm, PyPI, GitHub, Microsoft Learn, Microsoft sign-in). Make it
 paste-ready. Then carry on with everything that doesn't depend on those items.
 
+**The admin request** — some blocks aren't the machine's: Copilot CLI or MCP
+turned off by the organisation's Copilot policy, the Dataverse MCP client not
+allowed in the environment, tenant consent missing for Microsoft's Dataverse
+CLI app. Raise these **only when one is actually blocking the user**: write
+`admin-request.md` from *Admin prerequisites* in
+`${PLUGIN_ROOT}/shared/microsoft-refs.md` — what to switch on, where, for which
+runtime, and the error they saw — and carry on with the rest.
+
 ---
 
 ## Step 6: Sign in
 
-Two sign-ins matter, and both are the user's to complete:
+Each sign-in is the user's to complete, with their work account. Commands are
+in `${PLUGIN_ROOT}/shared/microsoft-refs.md`.
 
-- **pac** — work the auth ladder in `${PLUGIN_ROOT}/shared/microsoft-refs.md`:
-  device code first, interactive when Conditional Access blocks it. Ask which
-  environment in plain language; prefer a dev environment.
+- **pac** — work the auth ladder: device code first, interactive when
+  Conditional Access blocks it, against `{environmentUrl}`. Then `pac env who`
+  **must name their own environment**; if it doesn't, select it and check again.
 - **Azure CLI** — interactive by default (managed tenants often block device
   code), allowing for no subscriptions.
+- **Copilot Studio CLI** (Copilot Studio workload) — create a named profile,
+  list environments, select theirs, confirm with `msagent auth who`.
+- **The apps** — the desktop app for their runtime, and in VS Code the Copilot
+  Studio extension plus their agent (the Claude Code extension, or Copilot's
+  built-in sign-in). Say where to click; you can't see their screen.
 
 Finish with a **connection card**: user, tenant, environment, profile. Confirm
-it's the right place.
+it's the right place — their own environment, not a shared or production one.
 
 ---
 
@@ -193,15 +229,20 @@ on IT — into the working directory as `workstation-setup.md`:
 > | Core | ✅ node 24 · git · .NET 10 · pac 2.13 · az 2.81 · Python 3.12 |
 > | Identity | ✅ user@contoso.com · Contoso Dev |
 > | Runtimes | ✅ Copilot CLI 1.0.80 · ✅ Claude Code |
-> | Plugins | ✅ dataverse · power-automate · workstation · conventions · design |
-> | Recommended | ✅ Learn MCP (bundled) · ✅ Playwright (bundled) |
+> | Plugins | ✅ dataverse · power-automate · workstation · conventions · design · auto-update on |
+> | MCP servers | ✅ Dataverse · ✅ Learn (bundled) · ✅ Playwright (bundled) — connections tested after restart |
 > | Waiting on IT | ⏳ Azure CLI — see `it-request.md` |
 >
-> **Restart your agent now** so the new plugins load.
+> **Restart your agent now** (quit and reopen the desktop app too) so the new plugins and servers load.
+> **Then say "check my setup"** — it proves each connection works: Dataverse lists your tables, Learn finds a page, Copilot Studio lists your environments.
 > **Try first:** *"spec a flow that emails me when a Dataverse case is escalated"*
 
-Give one "try first" prompt per chosen workload. Tell them that from now on, if
-anything stops working, they say **"check my setup"**.
+**Installed isn't connected.** New MCP servers can't be tested in this
+session, so the connection tests belong to `check-setup` after the restart —
+always end with that instruction. Give one "try first" prompt per chosen
+workload, and name the plugins' own first-run steps where a workload has one
+(Power Automate's setup, connecting the canvas apps server to an app). From
+now on, if anything stops working, they say **"check my setup"**.
 
 ---
 
@@ -223,6 +264,7 @@ delta in the plan, and never reinstall something whose check passes.
 ## Reference files
 
 - `${PLUGIN_ROOT}/shared/toolchain-manifest.json` — **the source of truth**: items, tiers, checks, install commands, workloads.
-- `${PLUGIN_ROOT}/shared/microsoft-refs.md` — marketplace/plugin commands per runtime, PATH refresh, auth ladder.
+- `${PLUGIN_ROOT}/shared/microsoft-refs.md` — marketplace/plugin commands per runtime, PATH refresh, sign-ins, MCP wiring, admin prerequisites.
 - `${PLUGIN_ROOT}/scripts/workstation-report.js` — the read-only health report (score, summary, what's ready, what to add).
+- `${PLUGIN_ROOT}/scripts/marketplace-auto-update.js` — reports, or with `--enable` turns on, marketplace auto-update in every runtime.
 - `${PLUGIN_ROOT}/shared/artifact-style.md` — house style the report's page follows.

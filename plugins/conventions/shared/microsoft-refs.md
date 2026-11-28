@@ -76,7 +76,7 @@ the installed plugins — Microsoft add and rename tools often.
 | 1 | Canvas apps | `canvas-apps` plugin (canvas authoring MCP server) |
 | 1 | Model-driven apps, generative pages | `model-apps` plugin |
 | 1 | Power Pages | `power-pages` plugin |
-| 1 | Copilot Studio | `copilot-studio` (standard agents) / `mcs-assistant` (harness agents) |
+| 1 | Copilot Studio | `msagent-assistant` plugin with the Copilot Studio CLI (`msagent`) |
 | 1 | PCF | `pcf` plugin |
 | 2 — SDK / API / CLI | Dataverse data and schema | Dataverse Python SDK (`PowerPlatform-Dataverse-Client`) or the Web API; for bulk work use batching — search Learn for `Dataverse Web API batch requests` and `CreateMultiple UpdateMultiple` |
 | 2 | Solutions, environments, auth, components | `pac` CLI (`pac solution`, `pac admin`, `pac auth`, `pac pcf`); native Power Platform pipelines for promotion |

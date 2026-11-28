@@ -13,7 +13,7 @@
  * Usage:
  *   node scripts/test/workstation-smoke.js [options]
  *     --workloads all | flows,canvas,…   (default: all)
- *     --variants copilot-studio=standard+harness   (default: each workload's default)
+ *     --variants <workload>=<a>+<b>       (default: each workload's default)
  *     --recommended                       include the recommended tier
  *     --no-install                        inventory and verify only
  *     --report <file>                     write the markdown report
@@ -92,6 +92,7 @@ function actionFor(item, c) {
 
 function doTool(item) {
   if (item.platforms && !item.platforms.includes(OS)) return { status: "skip", note: `not for ${OS}` };
+  if (item.runtimes && !forRuntimes(item).length) return { status: "skip", note: `only for ${item.runtimes.join("/")}` };
   if (item.runtimeAlternative && checkTool(byId[item.runtimeAlternative]).state === "ready" && checkTool(item).state !== "ready") return { status: "skip", note: `${item.runtimeAlternative} present` };
   let c = checkTool(item);
   if (c.state === "ready") return { status: "ready", note: c.version || "" };
@@ -148,17 +149,37 @@ function doPlugin(item) {
   return { status: res.some((x) => x.includes("✗")) ? "fail" : runtimes.length ? "ready" : "skip", note: res.join(" · ") || "no runtime" };
 }
 
+const mcpListed = (cli, name) => (cli === "claude" ? sh("claude mcp list", { timeout: 180000 }).out : sh("copilot mcp list").out).includes(name);
+
 function doMcp(item, planPlugins) {
   const bundled = (item.bundledIn || []).filter((p) => planPlugins.has(p));
   if (bundled.length) return { status: "skip", note: `bundled by ${bundled.join(", ")}` };
-  const cmd = cmdOf(item.install?.claude);
-  if (!runtimes.includes("claude") || !runnable(cmd) || !cmd.startsWith("claude ")) return { status: "manual", note: "registration is interactive or not applicable here" };
-  const name = cmd.split(/\s+/).find((t, i, a) => i > 2 && !t.startsWith("-") && !["http", "stdio", "sse"].includes(t) && a[i - 1] !== "--transport");
-  if (INSTALL && !sh("claude mcp list").out.includes(name)) {
-    const r = sh(cmd, { timeout: 300000 });
-    if (!r.ok && !/already exists/i.test(r.out)) return { status: "fail", note: `\`${cmd}\`: ${r.out.slice(0, 160)}` };
+  const res = [];
+  for (const cli of forRuntimes(item)) {
+    const cmd = cmdOf(item.install?.[cli]);
+    // {environmentUrl}, {organization}: needs the user's own value — not on a throwaway VM.
+    if (!runnable(cmd)) { res.push(`${cli} ✋ needs ${(item.needs || ["input"]).join(", ")}`); continue; }
+    const name = mcpNameFromCmd(cmd);
+    if (INSTALL && !mcpListed(cli, name)) {
+      const r = sh(cmd, { timeout: 300000 });
+      if (!r.ok && !/already exists/i.test(r.out)) { res.push(`${cli} ✗ \`${cmd}\`: ${r.out.slice(0, 160)}`); continue; }
+    }
+    res.push(mcpListed(cli, name) ? `${cli} ✓ ${name}` : `${cli} ✗ ${name} not listed after add`);
   }
-  return sh("claude mcp list").out.includes(name) ? { status: "ready", note: `claude: ${name}` } : { status: "fail", note: `${name} not listed after add` };
+  if (!res.length) return { status: "skip", note: "no runtime" };
+  return { status: res.some((x) => x.includes("✗")) ? "fail" : res.every((x) => x.includes("✋")) ? "manual" : "ready", note: res.join(" · ") };
+}
+
+// Things the manifest says never to install: present means fail (and remove when installing).
+function doAvoid(a) {
+  const res = [];
+  for (const cli of runtimes) {
+    const text = cli === "claude" ? sh("claude mcp list", { timeout: 180000 }).out : sh("copilot mcp list").out;
+    if (!new RegExp(a.mcpMatch, "i").test(text)) { res.push(`${cli} ✓ absent`); continue; }
+    if (INSTALL) sh(a.remove[cli]);
+    res.push(`${cli} ✗ present${INSTALL ? " (removal attempted)" : ""}`);
+  }
+  return { status: res.some((x) => x.includes("✗")) ? "fail" : "ready", note: res.join(" · ") || "no runtime" };
 }
 
 // ── main ──────────────────────────────────────────────────────
@@ -182,6 +203,19 @@ for (const item of [...plan.items].sort((a, b) => order(a) - order(b))) {
   const secs = Math.round((Date.now() - t0) / 1000);
   rows.push({ id: item.id, tier: item.tier, ...r, secs });
   console.error(`${r.status.padEnd(9)} ${item.id} (${secs}s) ${r.note || ""}`);
+}
+
+for (const a of manifest.avoid || []) {
+  const r = doAvoid(a);
+  rows.push({ id: `avoid:${a.id}`, tier: "avoid", ...r, secs: 0 });
+  console.error(`${r.status.padEnd(9)} avoid:${a.id} ${r.note}`);
+}
+{
+  const au = require(path.join(ROOT, "plugins/workstation/scripts/marketplace-auto-update.js")).autoUpdate({ enable: INSTALL });
+  const off = au.filter((x) => x.state === "off" || x.state === "unreadable");
+  const r = { status: off.length ? "fail" : "ready", note: au.map((x) => `${x.cli} ${x.marketplace} ${x.state}`).join(" · ") || "no marketplaces registered" };
+  rows.push({ id: "marketplace-auto-update", tier: "required", ...r, secs: 0 });
+  console.error(`${r.status.padEnd(9)} marketplace-auto-update ${r.note}`);
 }
 
 const icon = { ready: "✅", installed: "🆕", skip: "➖", manual: "✋", blocked: "⏸", fail: "❌" };

@@ -143,7 +143,7 @@ Estimator: the *Microsoft Copilot Studio agent usage estimator*
 
 | Need | Tool |
 |---|---|
-| Microsoft Copilot harness agent — map requirements to components, write the YAML | `copilot-studio-plugin` marketplace, `mcs-assistant` plugin: **Copilot Studio Architect** agent |
-| Standard harness agent — author YAML | `skills-for-copilot-studio`, `copilot-studio` plugin: **Copilot Studio Author** agent |
-| Patterns, reviews, troubleshooting (standard) | Same plugin: **Copilot Studio Advisor** agent |
+| Build the agent — map requirements to components, write the YAML, deploy and test | `copilot-studio-cli-plugin` marketplace (`microsoft/AgentHosting.Cli`), `msagent-assistant` plugin: **Copilot Studio Architect** agent, with the Copilot Studio CLI (`msagent`) underneath |
+| Explain an existing agent; migrate one to the new agentic loop | Same plugin: **Copilot Studio Describer** agent; its `migrate` skill |
+| Deploy, publish, pull | Same plugin's `deploy-agent`, `publish-agent`, `pull-agent` skills |
 | Whole-solution architecture ("agent, app or site?") | Power CAT `powercat-architecture-advisor` |
