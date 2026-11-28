@@ -250,7 +250,7 @@
       },
       "install": {
         "win": "winget install -e --id Python.Python.3.12 --accept-source-agreements --accept-package-agreements",
-        "mac": "brew install python@3.12",
+        "mac": "brew install python   (the unversioned formula links python3; python@3.12 does not, and macOS python3 stays 3.9)",
         "linux": "sudo apt install python3.12 python3-pip"
       },
       "scope": {
