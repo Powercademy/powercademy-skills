@@ -109,7 +109,7 @@ workflow proves it: clean Windows, macOS and Linux VMs run the bootstrap and
 the whole manifest, installing into both Claude Code and Copilot CLI, and
 weekly agent runs drive the real skill headless in each runtime.
 
-### conventions (0.8.0) — the rules
+### conventions (0.8.1) — the rules
 
 Applied before and while you build, whichever tool does the building. Each
 rule carries its reasoning:

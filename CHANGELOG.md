@@ -7,7 +7,7 @@ Versioning follows [semver](https://semver.org/).
 
 ### Added
 
-- **conventions 0.8.0 — `verify-flow-in-designer`.** A flow can be logically
+- **conventions 0.8.1 — `verify-flow-in-designer`.** A flow can be logically
   right, pass the API's validation and still be refused by the Power Automate
   designer, so the next maker can't save it. The new skill runs as the last
   step of any agent build: it opens the flow in the new designer through the

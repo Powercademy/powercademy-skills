@@ -1,14 +1,41 @@
 {
-  "at": "2026-09-09T15:04:53.866Z",
+  "at": "2026-12-07T13:22:21.555Z",
   "results": [
     {
       "runtime": "copilot",
-      "skill": "promote-solution",
+      "skill": "verify-flow-in-designer",
       "alt": 0,
+      "verdict": "NONE",
+      "detail": "turn completed without a skill invocation",
+      "seconds": 43,
+      "prompt": "the flow you just built looks right but I can't save it in the Power Automate designer - can you check it in the designer with Playwright and fix whatever it's complaining about?"
+    },
+    {
+      "runtime": "copilot",
+      "skill": "verify-flow-in-designer",
+      "alt": 1,
       "verdict": "PASS",
-      "detail": "invoked promote-solution",
-      "seconds": 10,
-      "prompt": "promote my CustomerOnboarding solution from dev to the test environment"
+      "detail": "invoked verify-flow-in-designer",
+      "seconds": 22,
+      "prompt": "open my new approval flow in the designer and make sure flow checker has no errors before I hand it over"
+    },
+    {
+      "runtime": "claude",
+      "skill": "verify-flow-in-designer",
+      "alt": 0,
+      "verdict": "ERROR",
+      "detail": "Failed to authenticate: OAuth session expired and could not be refreshed",
+      "seconds": 17,
+      "prompt": "the flow you just built looks right but I can't save it in the Power Automate designer - can you check it in the designer with Playwright and fix whatever it's complaining about?"
+    },
+    {
+      "runtime": "claude",
+      "skill": "verify-flow-in-designer",
+      "alt": 1,
+      "verdict": "ERROR",
+      "detail": "Failed to authenticate: OAuth session expired and could not be refreshed",
+      "seconds": 14,
+      "prompt": "open my new approval flow in the designer and make sure flow checker has no errors before I hand it over"
     }
   ]
 }
