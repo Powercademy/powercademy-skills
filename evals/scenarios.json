@@ -79,7 +79,8 @@
       "plugin": "conventions",
       "prompt": "the flow you just built looks right but I can't save it in the Power Automate designer - can you check it in the designer with Playwright and fix whatever it's complaining about?",
       "alternates": [
-        "open my new approval flow in the designer and make sure flow checker has no errors before I hand it over"
+        "open my new approval flow in the designer and make sure flow checker has no errors before I hand it over",
+        "now using playwright, go and ensure that the flow has no visual errors in the designer preventing save, and if so go and fix it. Using the playwright mcp."
       ]
     },
     {
