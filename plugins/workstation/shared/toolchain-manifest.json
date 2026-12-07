@@ -695,7 +695,7 @@
       "name": "Playwright MCP (browser automation)",
       "tier": "recommended",
       "type": "mcp",
-      "why": "Lets the agent drive a browser to test what it built.",
+      "why": "Lets the agent drive a browser to test what it built — including opening a cloud flow in the designer to prove it saves (conventions: verify-flow-in-designer).",
       "bundledIn": [
         "model-apps",
         "power-pages"
@@ -793,7 +793,8 @@
       "id": "flows",
       "label": "Power Automate flows",
       "items": [
-        "plugin-power-automate"
+        "plugin-power-automate",
+        "mcp-playwright"
       ],
       "unlocks": "Build, edit, run and debug Power Automate cloud flows from a conversation.",
       "tryFirst": "build a flow that emails me when a Dataverse case is escalated"

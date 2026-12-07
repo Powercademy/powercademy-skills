@@ -4,7 +4,7 @@ The **only** place in this plugin that names Microsoft plugin commands, MCP
 servers, or file layouts. Skills state methodology; when they need Microsoft
 mechanics, they point here.
 
-**Verified 2026-07-25; tool map added 2026-11-04; command-bar icons verified 2026-11-12. Agent design moved to the design plugin (2026-11-17).**
+**Verified 2026-07-25; tool map added 2026-11-04; command-bar icons verified 2026-11-12. Agent design moved to the design plugin (2026-11-17); designer validation added 2026-12-07.**
 
 ---
 
@@ -87,6 +87,70 @@ the installed plugins — Microsoft add and rename tools often.
 Microsoft's own Power Pages guidance makes the cost point concretely: each
 Playwright MCP navigation returns a full page snapshot, so batch browser work
 into as few calls as possible when the browser *is* the right tool.
+
+## Designer validation (verify-flow-in-designer)
+
+Verified 2026-12-07 against Microsoft Learn: *Explore the cloud flows
+designer*, *Find and fix errors with flow checker*, *Troubleshoot cloud flow
+errors*, *Cloud flow error code reference*, *Classic designer vs. new
+designer*. Control names come from those pages; confirm them in the live
+accessibility snapshot, as the designer changes often.
+
+**Opening the flow.** The flow's details page,
+`https://make.powerautomate.com/environments/<environmentId>/flows/<flowId>/details`,
+then **Edit**. Learn: the new designer isn't available from Solution
+Explorer, Power Apps or Teams — open flows from their details page. Adding
+`v3=false` to the designer URL forces the classic designer; don't use it to
+hide a new-designer rejection.
+
+**What the designer shows.**
+
+| Control / signal | Meaning |
+|---|---|
+| **Flow checker** (stethoscope icon, command bar) | Opens the panel of errors and warnings, each pointing to its action; *No errors found* when clean. Opens by itself when a save finds errors |
+| Red outline / red error on a card | The card that failed; its configuration pane shows the field-level message in red |
+| **Save** → *"Your flow is ready to go. We recommend you test it"*, green tick | Saved |
+| **Save** → description + red **X**, upper left | Save failed; the error also appears on the card |
+| **Save draft** (solution-aware flows) | Saves even with errors — proves nothing |
+| **Publish** (solution-aware flows) | Makes the draft live; the real gate for a solution flow |
+| **Recover flow** (command bar) | The browser holds an unsaved copy from a failed save; loading it overrides the saved version when next saved |
+| Expand/Collapse, Search (canvas, bottom left, pane closed) | Expand all groups; find an operation by name |
+| **Code View** tab (configuration pane) | The selected card's JSON |
+
+Known issues (Learn): complex flows open with every branch collapsed; Save
+can fail silently — wait for the confirmation message; comments can break
+saving (use action notes).
+
+**Flows the new designer can't open** (Learn, *Limitations and known issues*):
+triggers *When a flow is run from business process flow* (Dataverse),
+Microsoft 365 Compliance triggers, *When Power Pages calls a flow*, the Power
+Apps **v1** trigger (use PowerAppsV2); the **Perform a changeset request**
+group; a solution flow using connections instead of connection references;
+the older non-OpenAPI connection format (an action whose code has a `method`
+parameter).
+
+**Design-time error codes** (Learn, *Cloud flow error code reference*):
+`InvalidTemplate` (expression or action configuration — unmatched brackets,
+a reference to an action name that doesn't exist, wrong argument count,
+invisible Unicode from pasted text), `FlowCheckerError` (required field empty,
+no connection selected, dynamic content from a parallel branch, incomplete
+trigger inputs), `DuplicateActionName`, `MissingRequiredProperty`.
+
+**Playwright MCP tools** (`microsoft/playwright-mcp`; bundled by the
+`model-apps` and `power-pages` plugins, standalone registration in the
+workstation plugin's toolchain manifest): `browser_navigate`,
+`browser_snapshot` (the accessibility tree — read errors from this),
+`browser_click`, `browser_wait_for`, `browser_take_screenshot`,
+`browser_network_requests` (the failed save request and its error body),
+`browser_console_messages`, `browser_handle_dialog` (decline the
+keep-a-copy prompt when leaving with unsaved changes). The browser profile
+persists sign-ins between sessions.
+
+**Fetching and fixing the definition** — Microsoft's `power-automate` plugin
+(FlowAgent MCP server): `get_flow` (definition), `edit_flow` / `update_flow`
+(change it), `validate_flow` / `preflight_flow` (API-side checks before
+saving), `list_backups` / `restore_backup` (roll back). Its validation is the
+API's; the designer check above is what it can't see.
 
 ## Marketplace registration
 

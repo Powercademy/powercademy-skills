@@ -3,6 +3,33 @@
 All notable changes to this marketplace are documented here.
 Versioning follows [semver](https://semver.org/).
 
+## [0.20.0] — 2026-12-07
+
+### Added
+
+- **conventions 0.8.0 — `verify-flow-in-designer`.** A flow can be logically
+  right, pass the API's validation and still be refused by the Power Automate
+  designer, so the next maker can't save it. The new skill runs as the last
+  step of any agent build: it opens the flow in the new designer through the
+  Playwright MCP server, ignores a stale *Recover flow* copy, expands every
+  branch, reads Flow checker and every card from the accessibility snapshot,
+  proves the flow saves (Publish for a solution flow — *Save draft* accepts
+  errors), and fixes what the designer rejects, in the definition with the
+  build tool where it can and in the designer only where it must, then
+  checks again (three rounds at most). It never fixes by deleting, never
+  signs in or picks an account for the user, and asks before saving in
+  production. Mechanics, from Microsoft Learn, are in conventions'
+  `microsoft-refs.md`.
+- **flow-conventions** now ends every agent build with that check, and its
+  "a red badge isn't proof it's broken" rule says what a red badge *does*
+  prove: the next maker can't save.
+
+### Changed
+
+- **workstation 0.8.1** — the flows workload brings the Playwright MCP server
+  (skipped where a plugin already bundles it), because the designer check
+  needs it.
+
 ## [0.19.0] — 2026-11-28
 
 The workstation now sets up what the AI-Accelerated Power Platform Masterclass

@@ -75,6 +75,14 @@
       ]
     },
     {
+      "skill": "verify-flow-in-designer",
+      "plugin": "conventions",
+      "prompt": "the flow you just built looks right but I can't save it in the Power Automate designer - can you check it in the designer with Playwright and fix whatever it's complaining about?",
+      "alternates": [
+        "open my new approval flow in the designer and make sure flow checker has no errors before I hand it over"
+      ]
+    },
+    {
       "skill": "tool-selection",
       "plugin": "conventions",
       "prompt": "add a text column called Region to the account table and set it on all 300 existing accounts - use Playwright to do it in the portal",
