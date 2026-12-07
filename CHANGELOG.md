@@ -3,6 +3,23 @@
 All notable changes to this marketplace are documented here.
 Versioning follows [semver](https://semver.org/).
 
+## [0.21.0] — 2026-12-07
+
+### Added
+
+- **conventions 0.9.0 — `format-flow-code`.** Coding agents write a whole HTML
+  email on one line in the Send email body, or a JSON request body as one
+  string: it runs, and nobody can maintain it. A script
+  (`plugins/conventions/scripts/format-flow-code.js`) formats the flow
+  definition: HTML indented around block tags only (inline runs, `<pre>`,
+  `<style>` untouched), JSON indented, every `@{...}` token protected byte for
+  byte, long templates moved into a named Compose wired into the run order,
+  long expressions listed to split by hand. Each change is proven equivalent
+  before it's written; anything unproven is left alone. Tests in
+  `scripts/test/format-flow-code.test.js` run in CI.
+- **flow-conventions** now finishes every agent build with `format-flow-code`,
+  then `verify-flow-in-designer`.
+
 ## [0.20.0] — 2026-12-07
 
 ### Added

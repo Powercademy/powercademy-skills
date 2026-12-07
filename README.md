@@ -109,7 +109,7 @@ workflow proves it: clean Windows, macOS and Linux VMs run the bootstrap and
 the whole manifest, installing into both Claude Code and Copilot CLI, and
 weekly agent runs drive the real skill headless in each runtime.
 
-### conventions (0.8.3) — the rules
+### conventions (0.9.0) — the rules
 
 Applied before and while you build, whichever tool does the building. Each
 rule carries its reasoning:
@@ -134,6 +134,11 @@ rule carries its reasoning:
   (Publish, for a solution flow), and fixes what the designer rejects —
   in the definition where it can — then checks again. Catches the flow that
   is logically right and passes the API but won't save in the designer.
+- **`format-flow-code`** — turns the one-line HTML email or JSON body an
+  agent dumped into an action into something a maker can read: indented,
+  every `@{...}` token protected, long templates moved into a named Compose,
+  long expressions flagged to split — and each change proven equivalent by
+  a script before anything is saved.
 - **`pcf-conventions`** — whether PCF is even the right tool (often it isn't),
   which control type, and the PCF traps: the version bump or the cached
   bundle keeps rendering, dev push isn't deployment, the harness isn't the

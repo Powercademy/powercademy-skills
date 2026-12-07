@@ -48,8 +48,9 @@ built. The gotchas file has the detail and the reasoning.
   in the designer.** Saving an agent-built flow from the designer can rewrite
   it, and the designer's validation lags the runtime: a red badge on a flow
   that runs is not proof it's broken, but it does stop the next maker who
-  opens it from saving. Finish every agent build with the
-  `verify-flow-in-designer` skill.
+  opens it from saving. Finish every agent build with `format-flow-code`
+  (no one-line HTML or JSON left in an action) and then
+  `verify-flow-in-designer`.
 - **With an AI step: fetch and filter first, structured output, check there's
   something to say.** The AI decides the words; the flow decides the data and
   the shape.

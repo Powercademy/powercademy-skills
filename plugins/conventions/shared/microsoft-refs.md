@@ -152,6 +152,17 @@ persists sign-ins between sessions.
 saving), `list_backups` / `restore_backup` (roll back). Its validation is the
 API's; the designer check above is what it can't see.
 
+**Where dumped code sits (format-flow-code).** Action inputs live under each
+action's `inputs`; for connector actions (`OpenApiConnection`) the fields are
+under `inputs.parameters`, keyed by the operation's parameter path — Office
+365 Outlook *Send an email (V2)* (`SendEmailV2`): `emailMessage/To`,
+`emailMessage/Subject`, `emailMessage/Body` (HTML). HTTP: `inputs.body`.
+Actions nest under `actions` (Scope, Condition, Apply to each, Do until),
+`else.actions` (Condition), `cases.<name>.actions` and `default.actions`
+(Switch); run order is each action's `runAfter`. A **Compose** action is
+`{ "type": "Compose", "inputs": … }`, referenced as `@outputs('<name>')`, or
+`@{outputs('<name>')}` inside a string.
+
 ## Marketplace registration
 
 Inside a Claude Code or GitHub Copilot CLI session:

@@ -100,6 +100,7 @@ hand-offs follow.
 |---|---|---|
 | Build/edit/run/debug a flow | power-automate plugin (FlowAgent) | flow-conventions: the gotchas, before and during; verify-flow-in-designer: after |
 | Prove the designer accepts an agent-built flow | — (FlowAgent validates against the API, not the designer) | **verify-flow-in-designer** — white space |
+| Make agent-written HTML/JSON in a flow readable | — | **format-flow-code** — white space |
 | Dataverse schema/data/query/solution/security | `dv-*` (enter via dv-overview) | conventions, before/after judgement |
 | Power Pages lifecycle incl. promotion + security | power-pages plugin (native chains) | nothing — fully covered; hands off entirely |
 | Canvas build | canvas-apps | plan-canvas-app: shape, delegation, screens first |

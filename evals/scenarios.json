@@ -84,6 +84,14 @@
       ]
     },
     {
+      "skill": "format-flow-code",
+      "plugin": "conventions",
+      "prompt": "the Send email action in my flow has the whole HTML body crammed onto one line and it's unreadable - can you format it properly?",
+      "alternates": [
+        "tidy up the code the agent dumped into my flow's actions so it's maintainable in the designer"
+      ]
+    },
+    {
       "skill": "tool-selection",
       "plugin": "conventions",
       "prompt": "add a text column called Region to the account table and set it on all 300 existing accounts - use Playwright to do it in the portal",
