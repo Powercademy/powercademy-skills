@@ -3,6 +3,29 @@
 All notable changes to this marketplace are documented here.
 Versioning follows [semver](https://semver.org/).
 
+## [0.24.0] — 2026-12-21
+
+### Retired
+
+- **`pcf-conventions`** (conventions 0.10.0) and **`plan-canvas-app`**
+  (design 0.4.0) are withdrawn, with their logs (`pcf-gotchas.md`,
+  `canvas-gotchas.md`) and the canvas sections of the design plugin's
+  Microsoft references. Building PCF controls and canvas apps stays with
+  Microsoft's `pcf` and `canvas-apps` plugins; nothing in this marketplace
+  now covers the decisions before them (is PCF the right tool, delegation
+  strategy at real data volumes). The files remain in git history up to
+  v0.23.0.
+- The design plugin is now `agent-design` and `power-platform-licensing`;
+  conventions is `dataverse-conventions`, `flow-conventions`,
+  `model-driven-ux`, `tool-selection`, `verify-flow-in-designer` and
+  `format-flow-code`.
+
+### Changed
+
+- workstation 0.8.2: the canvas and PCF workloads' "try first" prompts now
+  suit Microsoft's build tooling, and the notes on earlier retired plugins no
+  longer point at the withdrawn skills.
+
 ## [0.23.0] — 2026-12-21
 
 ### Changed

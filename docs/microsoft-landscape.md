@@ -75,13 +75,13 @@ evaluation; overlaps the audit space at the *GUI* level, not agent-skill level.
 | Ours | Verdict | Evidence & boundary |
 |---|---|---|
 | `build-flow-spec` (**retired 0.12.0**) | **Covered — retired** | power-automate's build-flow / create-flow / edit_flow / debug-flow now cover building, validating, surgical edits and debugging, and competing for the same trigger phrasing hurt both. The unique part — the flow gotchas log — lives on as `flow-conventions` in conventions |
-| `build-pcf-control` (**retired 0.13.0**) | **Covered — retired** | Microsoft added a `pcf` plugin (preview, 2026-10-14) that builds, tests, diagnoses, upgrades, deploys and verifies controls from templates and recipes. The judgement — is PCF the right tool, licensing, gotchas — lives on as `pcf-conventions` in conventions |
+| `build-pcf-control` (**retired 0.13.0**) | **Covered — retired** | Microsoft added a `pcf` plugin (preview, 2026-10-14) that builds, tests, diagnoses, upgrades, deploys and verifies controls from templates and recipes. The judgement — is PCF the right tool, licensing, gotchas — lived on as `pcf-conventions` in conventions until that was retired too (0.24.0) |
 | `workstation`: `setup-workstation` + `check-setup` (shipped; was `doctor`) | **Overlap risk — boundary drawn** | power-automate ships a `setup` skill (plugin-scoped: Node, Azure CLI, az login, FlowAgent wiring). Ours is machine-wide, cross-runtime, multi-workload provisioning (setup-workstation) and repair/auth hygiene (check-setup). **Rule: check-setup routes to their setup for FlowAgent-specific wiring, never re-implements it** — and the skill is deliberately *not* named `setup` to avoid a trigger collision |
 | `agent-design` (shipped 0.17.0) | **White space** | Microsoft's Copilot Studio tooling maps requirements to components and authors YAML (harness Architect; standard Author/Advisor); Power CAT's architecture advisor picks the product. Nobody owns the *before-authoring* calls: agent or workflow, which harness, credit cost and who pays, environment/policy fit. Learn's *Compare agent harnesses* guidance exists as docs, not as a skill. Ours decides, then hands off to theirs |
 | `model-driven-ux` (shipped) | **White space, complements app-builder** | model-apps' app builder writes command bars but leaves icons empty by default; ours sets the UX rules it should follow |
 | `tool-selection` (shipped) | **White space** | Microsoft's skills carry local browser-automation rules only (e.g. Power Pages: batch browser calls) |
-| `flow-conventions`, `pcf-conventions`, `dataverse-conventions` (shipped) | **Complement** | Microsoft's pcf troubleshooting now covers the version bump and dv-metadata now asks for solution + prefix; ours keep the judgement (is PCF right, licensing, which prefix, status columns, live-flow editing, agent-built flows) |
-| `plan-canvas-app` (shipped) | **Adapted 0.17.0** | Planning (shape, delegation strategy, screens) is still uncovered — canvas-apps' create agents check feasibility, not data-volume strategy. Whole-app audits of an *existing* app now hand off to Power CAT's `analyze-canvas-performance` |
+| `flow-conventions`, `dataverse-conventions` (shipped) | **Complement** | Microsoft's dv-metadata now asks for solution + prefix; ours keep the judgement (which prefix, status columns, live-flow editing, agent-built flows) |
+| `plan-canvas-app`, `pcf-conventions` (**retired 0.24.0**) | **Retired** | Withdrawn by decision, not because Microsoft covers them: as of the 2026-11-17 deep-dive, canvas planning (shape, delegation strategy at real data volumes) and the is-PCF-the-right-tool gate were still not covered by Microsoft's canvas-apps or pcf plugins. Power CAT's `analyze-canvas-performance` audits an existing app; `powercat-pcf` and Microsoft's pcf plugin build controls |
 | `audit-solution` (#11) | **CONTESTED — reposition** | powercat-overflow owns flow-level review; overpage owns Pages audits; Power CAT Tools (GUI) does code review/risk. Our lane: **cross-workload** solution audit (the whole inherited estate), conventions/judgement altitude, agent form factor. Route flow-zip review *to* overflow rather than rebuild it |
 | `advise-licensing` (#12) | **Confirmed white space** | Appears in no Microsoft plugin inventory |
 | `map-tenant` (#13) | **Confirmed white space** | Appears in no Microsoft plugin inventory |
@@ -104,15 +104,15 @@ hand-offs follow.
 | Licensing answers with sources, kept current | — (Microsoft publishes the guides and Learn pages; no skill answers from them) | **power-platform-licensing** — white space |
 | Dataverse schema/data/query/solution/security | `dv-*` (enter via dv-overview) | conventions, before/after judgement |
 | Power Pages lifecycle incl. promotion + security | power-pages plugin (native chains) | nothing — fully covered; hands off entirely |
-| Canvas build | canvas-apps | plan-canvas-app: shape, delegation, screens first |
-| Audit an existing canvas app | **powercat-canvas-apps** (`analyze-canvas-performance`) | plan-canvas-app for the design decision behind a finding |
+| Canvas build | canvas-apps | — |
+| Audit an existing canvas app | **powercat-canvas-apps** (`analyze-canvas-performance`) | — |
 | Copilot Studio agent | msagent-assistant (Copilot Studio CLI) | agent-design: agent or workflow, harness, cost, policies — before authoring |
 | "What should I build?" across products | **powercat-architecture-advisor** | — |
 | "Which skill can do this?" | **powercat-skills-router** | — |
 | Flow-level review of a solution .zip | **powercat-overflow** | cross-workload synthesis on top |
 | Pages audit | **powercat-overpage** | cross-workload synthesis on top |
 | Code Apps / genpage evals | powercat-procode-eval | — |
-| PCF end to end | Microsoft's pcf plugin, or Power CAT's powercat-pcf | pcf-conventions: the decision gate and gotchas |
+| PCF end to end | Microsoft's pcf plugin, or Power CAT's powercat-pcf | — |
 | New machine / add a workload | **setup-workstation (ours)**; FlowAgent wiring → their `setup` | whole toolchain, one plan, IT request for admin items |
 | Something's broken / wrong tenant | **check-setup (ours)** | cross-runtime + auth hygiene |
 | Docs/licensing verification | Learn MCP (`learn.microsoft.com/api/mcp`) | curated source maps, verdicts |

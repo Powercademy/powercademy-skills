@@ -770,8 +770,8 @@
       "plugin": "pcf-builder",
       "marketplace": "powercademy-skills",
       "retiredIn": "0.13.0",
-      "replacedBy": "Microsoft's pcf plugin builds, tests, deploys and verifies PCF controls. The PCF judgement (is PCF the right tool, licensing, gotchas) moved to the conventions plugin (pcf-conventions).",
-      "action": "Uninstall it from every runtime; make sure conventions and Microsoft's pcf plugin are installed."
+      "replacedBy": "Microsoft's pcf plugin builds, tests, deploys and verifies PCF controls. (The PCF judgement skill that followed it, pcf-conventions, was retired in 0.24.0.)",
+      "action": "Uninstall it from every runtime; make sure Microsoft's pcf plugin is installed."
     },
     {
       "plugin": "doctor",
@@ -784,8 +784,8 @@
       "plugin": "canvas-planner",
       "marketplace": "powercademy-skills",
       "retiredIn": "0.18.0",
-      "replacedBy": "plan-canvas-app moved to the design plugin, alongside agent-design.",
-      "action": "Uninstall it from every runtime; install design."
+      "replacedBy": "Microsoft's canvas-apps plugin generates and edits canvas apps. (plan-canvas-app, which moved to the design plugin, was retired in 0.24.0.)",
+      "action": "Uninstall it from every runtime; make sure Microsoft's canvas-apps plugin is installed."
     }
   ],
   "workloads": [
@@ -805,8 +805,8 @@
       "items": [
         "plugin-canvas-apps"
       ],
-      "unlocks": "Plan canvas apps that survive real data volumes, then generate and edit them.",
-      "tryFirst": "plan a canvas app for field engineers to log site visits"
+      "unlocks": "Generate and edit canvas apps with Microsoft's canvas authoring tooling.",
+      "tryFirst": "build a canvas app for field engineers to log site visits"
     },
     {
       "id": "model-driven",
@@ -857,7 +857,7 @@
         "plugin-pcf"
       ],
       "unlocks": "Build, test and deploy PCF code components from Microsoft's templates.",
-      "tryFirst": "should this be a PCF control? I want a star rating on a form"
+      "tryFirst": "build a PCF star-rating control for a model-driven form"
     },
     {
       "id": "mobile",

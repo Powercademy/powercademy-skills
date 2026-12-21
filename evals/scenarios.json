@@ -2,14 +2,6 @@
   "comment": "Trigger evals: does each skill fire on a natural phrasing, in each runtime? The runner kills each session as soon as a skill invocation (or clean no-invocation turn end) is observed, so runs stay short and cheap. Alternates cover secondary trigger paths (run with --alternates).",
   "scenarios": [
     {
-      "skill": "pcf-conventions",
-      "plugin": "conventions",
-      "prompt": "I'm thinking of building a PCF control to show a star rating on a form - is that the right approach, and what should I watch out for?",
-      "alternates": [
-        "I redeployed my PCF control but the form still shows the old version - why?"
-      ]
-    },
-    {
       "skill": "setup-workstation",
       "plugin": "workstation",
       "prompt": "set up my new laptop for Power Platform development - install everything I need",
@@ -24,14 +16,6 @@
       "prompt": "pac isn't working and my auth profiles are a mess - check my setup and fix what's wrong",
       "alternates": [
         "which account and tenant am I actually signed in as right now?"
-      ]
-    },
-    {
-      "skill": "plan-canvas-app",
-      "plugin": "design",
-      "prompt": "plan a canvas app for field engineers to log site visits against Dataverse",
-      "alternates": [
-        "why is my gallery only showing 500 records?"
       ]
     },
     {

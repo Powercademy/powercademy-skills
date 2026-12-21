@@ -1,7 +1,7 @@
 {
   "name": "design",
-  "version": "0.3.0",
-  "description": "Powercademy's consultants for the decisions that are expensive to change later, made before anything is built: whether a canvas app survives real data (shape, delegation strategy, screens), and whether a Copilot Studio agent is worth building and affordable to run (agent or workflow, harness, components, credit cost, environment fit). Each one interviews, decides, writes the design down, then hands the build to Microsoft's tooling.",
+  "version": "0.4.0",
+  "description": "Powercademy's consultants for the decisions that are expensive to change later, made before anything is built: whether a Copilot Studio agent is worth building and affordable to run (agent or workflow, harness, components, credit cost, environment fit), and what a design must be licensed for, answered from Microsoft's current licensing guides and Microsoft Learn with a source for every statement.",
   "author": {
     "name": "Howdang Rashid"
   },
@@ -11,10 +11,9 @@
   "keywords": [
     "design",
     "architecture",
-    "canvas-apps",
     "copilot-studio",
     "agents",
-    "delegation",
+    "licensing",
     "power-platform",
     "powercademy"
   ]

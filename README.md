@@ -72,7 +72,7 @@ Manual bootstrap, inside a Claude Code or Copilot CLI session:
 
 ## What's included
 
-### workstation (0.8.1) — start here
+### workstation (0.8.2) — start here
 
 The answer to "why is setting this up such a pain?" — the first thing you run,
 and the place you come back to when something breaks:
@@ -109,7 +109,7 @@ workflow proves it: clean Windows, macOS and Linux VMs run the bootstrap and
 the whole manifest, installing into both Claude Code and Copilot CLI, and
 weekly agent runs drive the real skill headless in each runtime.
 
-### conventions (0.9.1) — the rules
+### conventions (0.10.0) — the rules
 
 Applied before and while you build, whichever tool does the building. Each
 rule carries its reasoning:
@@ -139,22 +139,16 @@ rule carries its reasoning:
   every `@{...}` token protected, long templates moved into a named Compose,
   long expressions flagged to split — and each change proven equivalent by
   a script before anything is saved.
-- **`pcf-conventions`** — whether PCF is even the right tool (often it isn't),
-  which control type, and the PCF traps: the version bump or the cached
-  bundle keeps rendering, dev push isn't deployment, the harness isn't the
-  real host, and the premium-licensing trap. Applied alongside Microsoft's
-  pcf plugin.
 - **`tool-selection`** — the right tool for the job: Microsoft's purpose-built
   tools first, then the SDK, Web API or pac CLI, and browser automation
   (Playwright) only for what has no API or where the UI itself is being
   checked. Stops agents clicking through the maker portal for work one SDK
   call does — and stops them saying "can't be done" when the browser can.
 
-### design (0.3.0) — the consultants
+### design (0.4.0) — the consultants
 
 The decisions that are expensive to change later, made before anything is
-built. Each one interviews, decides, writes the design down, then hands the
-build to Microsoft's tooling:
+built:
 
 - **`agent-design`** — the calls to make before a Copilot Studio agent is
   authored: agent or workflow, which harness (standard, Microsoft Copilot,
@@ -162,15 +156,6 @@ build to Microsoft's tooling:
   workflows, what each conversation costs in credits and who pays, and whether
   the environment's data policies allow it. Then hands the build to
   Microsoft's Copilot Studio tooling.
-- **`plan-canvas-app`** — is canvas even the right shape (or is this a
-  model-driven app?), then the decision that ages worst: **delegation and data
-  strategy**, verified per connector against Microsoft Learn rather than from
-  memory. Plus screen and navigation architecture, and conventions set before
-  generation. Produces a build plan, then hands execution to Microsoft's canvas
-  authoring tooling — it generates far faster than you can by hand; it just
-  can't tell you the app will silently return the wrong rows at 50,000 records.
-- Tests run at **production volumes**, because a 50-row test proves
-  nothing about delegation.
 - **`power-platform-licensing`** — licensing answers from Microsoft's current
   Power Platform, Copilot Studio and Dynamics 365 licensing guides and from
   Microsoft Learn's licensing pages, never from memory: which licence a design needs, what it lists at (dated US list
