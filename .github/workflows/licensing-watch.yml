@@ -171,7 +171,7 @@ jobs:
             echo
             echo "- Every fact verified against the live guides: yes"
             echo "- Only the allowed files changed: yes"
-            echo "- Lint and tests: passed (they ran in the workflow; checks do not run on a pull request opened by a workflow)"
+            echo "- Lint and tests: passed in the workflow run linked below. GitHub holds the checks on a pull request opened by a workflow until you select **Approve and run** on it."
             echo
             echo "### What the drafting agent reported"
             echo
