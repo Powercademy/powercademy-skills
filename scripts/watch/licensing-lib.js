@@ -2,9 +2,10 @@
  * Powercademy Skills — licensing watch, shared functions.
  *
  * The licensing facts (plugins/design/shared/licensing-facts.json) are only as
- * good as their grounding in Microsoft's licensing guides. Everything here is
- * deterministic — no model: fetch a guide, fingerprint it, extract its text,
- * and check that each fact's evidence still appears in it.
+ * good as their grounding in Microsoft's sources: the licensing guides (PDFs)
+ * and the Microsoft Learn licensing pages. Everything here is deterministic —
+ * no model: fetch a source, fingerprint it, get its text, and check that each
+ * fact's evidence still appears in it.
  *
  * Evidence is names and numbers, never Microsoft's prose: each fact lists
  * groups of short tokens ("Power Apps Premium", "$20 per user/month") that must
@@ -100,6 +101,29 @@ async function download(url, file) {
   return { finalUrl: r.url, lastModified: r.headers.get("last-modified") };
 }
 
+// A Microsoft Learn page, as the markdown Learn serves for it: its last-updated
+// date, its body (front matter removed, so only content changes change the
+// fingerprint) and its headings.
+function learnParts(markdown) {
+  const fm = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
+  const body = fm ? markdown.slice(fm[0].length) : markdown;
+  const updated = fm && fm[1].match(/^updated_at:\s*(\S+)/m);
+  const headings = body.split(/\r?\n/).filter((l) => /^#{1,4} /.test(l)).map((l) => l.replace(/^#+\s*/, "").trim());
+  return {
+    updatedAt: updated ? updated[1].slice(0, 10) : null,
+    body,
+    headings: [...new Set(headings)],
+    sha256: crypto.createHash("sha256").update(body.replace(/\r\n/g, "\n")).digest("hex"),
+  };
+}
+
+async function fetchLearn(url) {
+  const r = await fetch(url, { headers: { Accept: "text/markdown" }, redirect: "follow" });
+  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+  if (!/markdown/i.test(r.headers.get("content-type") || "")) throw new Error(`${url}: Learn did not return markdown (${r.headers.get("content-type")})`);
+  return r.text();
+}
+
 // Two extractions: layout-preserving (keeps table rows together) and reading order.
 function extract(pdf) {
   const run = (args) => {
@@ -113,5 +137,5 @@ function extract(pdf) {
 
 module.exports = {
   ROOT, FACTS_FILE, SNAPSHOT_FILE, DEFAULT_WINDOW,
-  readJson, writeJson, norm, holds, verifyFact, editionOf, tocOf, changeLogFor, sha256, head, download, extract,
+  readJson, writeJson, norm, holds, verifyFact, editionOf, tocOf, changeLogFor, sha256, head, download, extract, learnParts, fetchLearn,
 };

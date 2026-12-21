@@ -1,13 +1,14 @@
 name: licensing-watch
 
 # Keeps the licensing facts (plugins/design/shared/licensing-facts.json) in step
-# with Microsoft's licensing guides.
+# with Microsoft's sources: the licensing guides and the Microsoft Learn
+# licensing pages.
 #
-#   watch  (no AI)  downloads the guides, checks every fact's evidence, and opens
-#                   an issue when a guide has changed or a fact no longer holds.
+#   watch  (no AI)  fetches the sources, checks every fact's evidence, and opens
+#                   an issue when a source has changed or a fact no longer holds.
 #   draft  (agent)  when there is something to do and the repo has an
 #                   ANTHROPIC_API_KEY secret, drafts the fact updates on a branch,
-#                   proves every fact against the guides, and opens a pull request
+#                   proves every fact against the sources, and opens a pull request
 #                   for a person to review. It can never merge: main is protected.
 #
 # Never runs on pull requests — this is a public repo, and the draft job holds a
@@ -19,7 +20,7 @@ on:
   workflow_dispatch:
     inputs:
       rehearse:
-        description: "Rehearsal: pretend a guide changed and two prices are wrong, to test the whole pipeline"
+        description: "Rehearsal: pretend a source changed and two prices are wrong, to test the whole pipeline"
         type: boolean
         default: false
 
@@ -55,7 +56,7 @@ jobs:
       - name: PDF text extraction
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
 
-      - name: Watch the guides
+      - name: Watch the sources
         id: watch
         run: node scripts/watch/licensing-watch.js $REHEARSE_FLAG --report-file report.md
 
@@ -67,13 +68,13 @@ jobs:
         id: issue
         if: steps.watch.outputs.actionable == 'true'
         run: |
-          gh label create licensing --color 0E8A16 --description "Microsoft licensing guides changed" 2>/dev/null || true
-          existing=$(gh issue list --label licensing --state open --search "in:title ${TITLE_PREFIX}Licensing guides" --json number -q '.[0].number')
+          gh label create licensing --color 0E8A16 --description "Microsoft licensing sources changed" 2>/dev/null || true
+          existing=$(gh issue list --label licensing --state open --search "in:title ${TITLE_PREFIX}Licensing sources" --json number -q '.[0].number')
           if [ -n "$existing" ]; then
             gh issue comment "$existing" --body-file report.md
             echo "number=$existing" >> "$GITHUB_OUTPUT"
           else
-            url=$(gh issue create --title "${TITLE_PREFIX}Licensing guides need attention (${{ steps.watch.outputs.editions }})" --body-file report.md --label licensing --assignee "$OWNER_LOGIN")
+            url=$(gh issue create --title "${TITLE_PREFIX}Licensing sources need attention (${{ steps.watch.outputs.what }})" --body-file report.md --label licensing --assignee "$OWNER_LOGIN")
             echo "number=${url##*/}" >> "$GITHUB_OUTPUT"
           fi
 
@@ -122,14 +123,14 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
           npm install -g @anthropic-ai/claude-code
 
-      - name: Fetch the guides and work out what changed
+      - name: Fetch the sources and work out what changed
         if: steps.gate.outputs.run == 'true'
         run: node scripts/watch/licensing-watch.js $REHEARSE_FLAG --report-file .licensing-work/report.md
 
       - name: Draft the fact updates
         if: steps.gate.outputs.run == 'true'
         run: |
-          claude -p "Read .claude/skills/update-licensing-facts/SKILL.md and follow it exactly. The watch has already run: start from .licensing-work/change.json and the guide text beside it. Update plugins/design/shared/licensing-facts.json, run the prove step, and add the CHANGELOG entry. Finish by listing every fact you added, changed or removed, with old and new claims." \
+          claude -p "Read .claude/skills/update-licensing-facts/SKILL.md and follow it exactly. The watch has already run: start from .licensing-work/change.json and the source text beside it. Update plugins/design/shared/licensing-facts.json, run the prove step, and add the CHANGELOG entry. Finish by listing every fact you added, changed or removed, with old and new claims." \
             --allowedTools "Read" "Edit" "Write" "Grep" "Glob" "Bash(node scripts/watch/licensing-watch.js:*)" \
             --max-budget-usd 3 --output-format text | tee .licensing-work/agent.md
 
@@ -164,12 +165,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
           git add -A
-          git commit -q -m "${TITLE_PREFIX}licensing: update facts for the current guides"
+          git commit -q -m "${TITLE_PREFIX}licensing: update facts for the current sources"
           git push -q origin "$branch"
           {
-            echo "Drafted automatically by the licensing-watch workflow from issue #$ISSUE. **Review before merging:** read each changed fact against the guide. The checks below prove a fact is grounded in the guide's text, not that its wording is right."
+            echo "Drafted automatically by the licensing-watch workflow from issue #$ISSUE. **Review before merging:** read each changed fact against its source. The checks below prove a fact is grounded in the source's text, not that its wording is right."
             echo
-            echo "- Every fact verified against the live guides: yes"
+            echo "- Every checkable fact verified against the live sources: yes"
             echo "- Only the allowed files changed: yes"
             echo "- Lint and tests: passed in the workflow run linked below. GitHub holds the checks on a pull request opened by a workflow until you select **Approve and run** on it."
             echo
@@ -179,7 +180,7 @@ jobs:
             echo
             echo "Refs #$ISSUE · [run]($RUN_URL)"
           } > .licensing-work/pr.md
-          gh pr create --title "${TITLE_PREFIX}Licensing facts: update for the current guides" --body-file .licensing-work/pr.md --base main --head "$branch" --label licensing --reviewer "$OWNER_LOGIN"
+          gh pr create --title "${TITLE_PREFIX}Licensing facts: update for the current sources" --body-file .licensing-work/pr.md --base main --head "$branch" --label licensing --reviewer "$OWNER_LOGIN"
 
       - name: Tell someone if drafting failed
         if: failure()

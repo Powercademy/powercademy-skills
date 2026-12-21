@@ -1,5 +1,5 @@
 {
-  "guides": {
+  "sources": {
     "power-platform": {
       "edition": "December 2026",
       "toc": [
@@ -135,6 +135,121 @@
         "Appendix I: Trials and Service Support",
         "Appendix J: Additional Resources",
         "Appendix K: Change Log"
+      ]
+    },
+    "learn-payg-meters": {
+      "edition": "updated 2026-10-15",
+      "toc": [
+        "Pay-as-you-go meters - Power Platform",
+        "How do meters work?",
+        "Power Apps per-app meter",
+        "[Image](#tab/image)",
+        "[Table](#tab/table)",
+        "Power Automate meters (preview)",
+        "Users and flows with standalone Power Automate licenses",
+        "Flows running in the context of an app",
+        "Choose the right subscription to save costs",
+        "Power Pages meters (preview)",
+        "Authenticated user meter",
+        "Anonymous user meter",
+        "Dataverse capacity meter",
+        "Power Platform request meter (not yet available)"
+      ]
+    },
+    "learn-payg-faq": {
+      "edition": "updated 2026-09-22",
+      "toc": [
+        "Issues and FAQs about pay-as-you-go plans - Power Platform",
+        "Known issues",
+        "Frequently asked questions",
+        "When should I consider pay-as-you-go billing over existing Power Apps subscription plans?",
+        "Is pay-as-you-go available for both canvas apps and model-driven apps?",
+        "How is the Power Apps per-app meter unit counted?",
+        "Can I set up pay-as-you-go for my environment without an Azure subscription?",
+        "Which environments are available for pay-as-you-go?",
+        "Can pay-as-you-go be set up for individual apps?",
+        "What if I already have a user license and I use an app in a pay-as-you-go-enabled environment? Am I billed against the Azure subscription?",
+        "What happens if I have an Office license and use an app with standard connectors in a pay-as-you-go-enabled environment?",
+        "Can guest use apps in a pay-as-you-go environment without licenses?",
+        "What if a user runs the same app multiple times in a month? How are they charged?",
+        "If a user runs multiple apps in a single environment, how is the user charged?",
+        "What if my app is already using app passes that are available in the environment? Can I still use pay-as-you-go billing for my app?",
+        "Can I use pay-as-you-go billing for some apps and use per-app passes for the others in the same environment?",
+        "I don't have admin permissions for the environment I'm working with. Can I set up pay-as-you-go for the environment?",
+        "Can I turn on or off specific meters?",
+        "How is Dataverse capacity calculated when one environment uses pay-as-you-go, and the other environment within my tenant doesn't?",
+        "Is there throttling if I exceed Power Platform requests entitlements in a pay-as-you-go environment?",
+        "Can I stop using pay-as-you-go billing at any time?",
+        "What admin guardrails are available to prevent accidental costs?",
+        "Can I use the Power Platform request or Dataverse capacity add-ons in a pay-as-you-go environment?",
+        "What storage model does the Dataverse capacity meter use?",
+        "Are customers running flows in the context of a Dynamics 365 App charged for the Power Automate pay-as-you-go meters?",
+        "Are users Microsoft Project licenses charged for the Power Automate pay-as-you-go meters if their flows use Microsoft Dataverse?",
+        "Are users with legacy Flow plans (for example, Flow P1 and Flow P2) charged for the Power Automate pay-as-you-go meters?",
+        "When should I consider pay-as-you-go billing over Power Pages subscription plans?",
+        "If my website is in trial mode, is its usage counted in pay-as-you-go billing?",
+        "What happens if a user logs into a website several times in the month? How is that user counted?",
+        "My website is used by internal users (employees of my organization) who sign in using their Microsoft Entra ID credentials. Can they use authenticated per user meter?",
+        "What happens if an environment already has Power Apps portal logins/page view or Power Pages authenticated user/anonymous user prepaid capacity is assigned and is enabled for pay-as-you-go?",
+        "How is uniqueness determined for an anonymous user?",
+        "What happens if an anonymous user accesses the website using a different browser/device or cleans up browser cookies?",
+        "My website is authenticated however it has an anonymous sign in page. Are the users accessing the sign in page counted as anonymous users?",
+        "I use Application Insights (or Google Analytics) on my website and monthly active user count shown by that is different than what I see in Power Pages licensing reports. Is that expected?"
+      ]
+    },
+    "learn-licensing-overview": {
+      "edition": "updated 2026-10-16",
+      "toc": [
+        "Licensing overview for Microsoft Power Platform - Power Platform",
+        "Find product-specific licensing guidance",
+        "Understand license and billing options",
+        "Standalone licenses",
+        "Trial plans",
+        "Power Apps and Power Automate for Microsoft 365",
+        "Dataverse capabilities with Microsoft 365 licenses",
+        "Power Apps and Power Automate for Dynamics 365",
+        "Capacity add-ons",
+        "Power Apps Developer Plan",
+        "Pay-as-you-go plan",
+        "Tenant-level special licenses",
+        "What users are licensed"
+      ]
+    },
+    "learn-power-apps-faq": {
+      "edition": "updated 2026-12-12",
+      "toc": [
+        "Power Apps licensing FAQs - Power Platform",
+        "General",
+        "I have a Power Apps per user license. Can I use it to run Power Automate flows?",
+        "Why can a user still access an app after their trial license has expired?",
+        "Why can I access my app that uses a premium connector, such as SQL Server, with my Office-seeded license?",
+        "Why does my app still show a premium designation after all premium connectors have been removed and the app has been saved?",
+        "Why does my app that is part of the 2019 grandfathering still show as premium designation?",
+        "Why are my users, who have a Dynamics license, getting prompted to sign up for a trial license when they open the app in a web browser?",
+        "If my app requires premium licensing, what are my licensing options for end-users?",
+        "What capabilities make my app require a premium license? / We built an app by using a trial license, what do we need so our users can run it?",
+        "Do I need a license to build apps in Power Apps?",
+        "Do we need a Power Automate standalone license on top of Power Apps premium?",
+        "How can I purchase licenses?",
+        "I'm working on a proof of concept Power Apps solution. How do I extend my trial?",
+        "I have a dev trial license, but I'm being told that my trial is expired. What do I do?",
+        "I bought per app plan capacity, but my users are being asked to start a trial. What do I do?",
+        "How long can I use a trial license?",
+        "My users don't have a license, but they can still access the environment. Why?",
+        "I can play an app that uses Dataverse inside Teams in a Dataverse for Teams environment. But when I try to play the same app standalone, I get a prompt message. Why?",
+        "Licensing compliance for Power Apps",
+        "Why is Power Apps applying these stricter licensing requirements?",
+        "Where can users expect a difference once the stricter licensing checks are enforced?",
+        "What licenses satisfy the requirement?",
+        "Administrator experience",
+        "How can I check which users need a license?",
+        "Apps in managed environments",
+        "Do users need a license to run an app in a managed environment?",
+        "Where can I find more information about this scenario?",
+        "Model-driven apps",
+        "Do users need a premium license to run a model-driven app?",
+        "Apps used outside a licensed Dynamics 365 application",
+        "What does using an app outside the licensed Dynamics 365 environment mean?"
       ]
     }
   }

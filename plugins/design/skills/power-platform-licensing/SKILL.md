@@ -1,7 +1,7 @@
 ---
 name: power-platform-licensing
 description: >
-  Answer Power Platform, Copilot Studio and Dynamics 365 licensing questions from Microsoft's current licensing guides, with a source for every statement - which licence a design needs, what it lists at, and what a solution will trigger. Never from memory: licensing changes monthly, and a wrong answer reaches a client's budget. Checks the guides haven't changed since its facts were verified, cites the guide edition, gives prices as dated US list prices, and says what it could not verify. Trigger on "what licence do I need", "does this make my app premium", "how much does Power Apps cost", "per user or per app", "do my users need a licence", "premium connector", "Dataverse capacity", "Copilot Credits", "how is Copilot Studio licensed", "Power Pages pricing", "unattended RPA licence", "does Dynamics 365 include Power Apps", "licensing for this solution", "managed environment licensing". If a design or estimate turns on what must be licensed, trigger. When in doubt, trigger.
+  Answer Power Platform, Copilot Studio and Dynamics 365 licensing questions from Microsoft's current licensing guides and Microsoft Learn, with a source for every statement - which licence a design needs, what it lists at, and what a solution will trigger. Never from memory: licensing changes monthly, and a wrong answer reaches a client's budget. Checks its sources haven't changed since its facts were verified, cites each one, gives prices as dated US list prices, and says what it could not verify. Trigger on "what licence do I need", "does this make my app premium", "how much does Power Apps cost", "per user or per app", "do my users need a licence", "premium connector", "Dataverse capacity", "Copilot Credits", "how is Copilot Studio licensed", "Power Pages pricing", "unattended RPA licence", "does Dynamics 365 include Power Apps", "licensing for this solution", "managed environment licensing". If a design or estimate turns on what must be licensed, trigger. When in doubt, trigger.
 ---
 
 # Power Platform licensing
@@ -9,7 +9,7 @@ description: >
 Licensing decides whether a design is affordable, and it changes every month.
 An answer from memory is a guess with a client's budget attached. This skill
 answers from a facts file that is verified against Microsoft's licensing guides
-and re-checked every week, and it tells the user where each statement comes
+and Microsoft Learn's licensing pages, and re-checked every week, and it tells the user where each statement comes
 from and how old it is.
 
 Where the guides, pricing pages and connector lists live is in
@@ -24,9 +24,14 @@ Where the guides, pricing pages and connector lists live is in
   live in this conversation (Microsoft Learn, or the guide itself). Nothing
   else. If you can't source it, say so — "I can't confirm that" is a complete,
   useful answer.
-- **Cite it.** Each fact has its guide, edition and section: *(Power Platform
-  Licensing Guide, December 2026 — Managed Environments)*. For something
+- **Cite it.** Each fact has its source and where in it: *(Power Platform
+  Licensing Guide, December 2026 — Managed Environments)* or *(Microsoft
+  Learn, Pay-as-you-go meters, updated 15 October 2026)*. For something
   verified live, give the page.
+- **The guides and Learn do different jobs.** The guides hold the terms and
+  the list prices. Learn holds how it works in practice: how a meter counts,
+  what makes an app premium, enforcement dates, who can still buy what. A good
+  answer usually needs both. If they disagree, say so and quote both.
 - **The guide is not the contract.** Microsoft's own guides say the Product
   Terms and the customer's agreement govern. Say once, in any answer a client
   will act on, that their licensing partner or Microsoft account team
@@ -40,12 +45,13 @@ Where the guides, pricing pages and connector lists live is in
 node ${PLUGIN_ROOT}/scripts/licensing-freshness.js
 ```
 
-One quick request per guide; nothing is downloaded.
+One quick request per source; no guide is downloaded.
 
 - **current** — answer from the facts file.
-- **NEWER** — Microsoft has published a newer guide than the facts were
-  verified against. Say so, then verify each claim you're about to make
-  against the new guide or Microsoft Learn before stating it.
+- **NEWER** — Microsoft has changed that source since the facts were verified
+  against it. Say so, then verify each claim you're about to make from *that
+  source* live before stating it. Facts from sources still marked current
+  stand.
 - **unknown** — couldn't reach Microsoft. Answer from the facts, giving the
   date they were last verified.
 
@@ -53,12 +59,14 @@ One quick request per guide; nothing is downloaded.
 
 1. **Find the facts** by topic in the facts file. Read each fact's `claim` —
    and the file's `coverage`, which says what has *not* been captured for each
-   guide. A question that lands in a gap (the tick-mark tables of which licence
-   includes what; most of Dynamics 365) goes to step 3.
+   source. A question that lands in a gap (most tick-mark tables; most of
+   Dynamics 365; a connector's tier) goes to step 3. A fact marked `manual`
+   was read by a person from a table that can't be re-checked automatically:
+   use it, and say it is worth confirming in the guide.
 2. **Answer in the user's terms**, then the sources. Lead with what they need
    to buy or decide, not with the licence catalogue.
-3. **Not in the facts?** Verify it live — search Microsoft Learn, or open the
-   guide — and label it: *verified live today* rather than *from the verified
+3. **Not in the facts?** Verify it live — search Microsoft Learn first (it is
+   where the practical answers are), or open the guide — and label it: *verified live today* rather than *from the verified
    facts*. If it's worth keeping, tell the user it can be added to the facts
    file (in the marketplace repo; installed copies are overwritten on update).
 

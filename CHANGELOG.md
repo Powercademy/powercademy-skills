@@ -3,6 +3,33 @@
 All notable changes to this marketplace are documented here.
 Versioning follows [semver](https://semver.org/).
 
+## [0.23.0] — 2026-12-21
+
+### Changed
+
+- **design 0.3.0 — Microsoft Learn is now a verified source for licensing
+  facts**, alongside the licensing guides. The first real question put to the
+  skill needed Learn for most of its answer (how the pay-as-you-go meter
+  counts, what Microsoft 365 rights cover), so Learn pages are now watched and
+  checked the same way as the guides: fetched as markdown, fingerprinted by
+  content, every fact's evidence re-verified weekly, and a change opens the
+  same issue and drafted pull request.
+- **Four Learn pages added as sources, and 14 facts** (89 in total): how
+  pay-as-you-go counts and who is not charged, what it needs to set up, its
+  Power Automate meters, where its Dataverse capacity comes from; who can
+  still buy the per app subscription; what Microsoft 365 rights cover; what
+  makes an app premium; model-driven apps premium by default; and the February
+  2027 enforcement of Power Apps licensing.
+- **The Microsoft 365 plans that include Power Apps rights** are captured from
+  the guide's Appendix B as the first `manual` fact: read by a person from a
+  tick-mark table that can't be checked by text, and flagged for re-reading
+  whenever the guide changes.
+- The freshness check the skill runs before answering now covers the Learn
+  pages too, and names which source changed, so only facts from that source
+  need verifying live.
+- Facts file schema 2: `guides` became `sources` (each with a `type`), and a
+  fact's `guide` became `source`.
+
 ## [0.22.0] — 2026-12-21
 
 ### Added

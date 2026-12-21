@@ -95,6 +95,22 @@ test("changeLogFor returns only this edition's rows, capped and trimmed", () => 
   assert.ok(capped.length <= 12 && capped.every((r) => r.length <= 180));
 });
 
+test("learnParts: date, headings, and a fingerprint that ignores the front matter", () => {
+  const page = (updated, body) => `---\ntitle: Widget meters\nupdated_at: ${updated}\n---\n\n# Widget meters\n\n${body}\n\n## How do meters work?\n\nText.\n\n### Widget per-app meter\n`;
+  const a = lib.learnParts(page("2031-03-04T01:03:00.0000000Z", "Repeat access is one charge."));
+  assert.strictEqual(a.updatedAt, "2031-03-04");
+  assert.deepStrictEqual(a.headings, ["Widget meters", "How do meters work?", "Widget per-app meter"]);
+  assert.ok(!a.body.includes("updated_at"));
+  const sameBodyNewDate = lib.learnParts(page("2031-04-01T00:00:00Z", "Repeat access is one charge."));
+  assert.strictEqual(sameBodyNewDate.sha256, a.sha256, "metadata alone doesn't count as a change");
+  const changed = lib.learnParts(page("2031-04-01T00:00:00Z", "Repeat access is two charges."));
+  assert.notStrictEqual(changed.sha256, a.sha256);
+  const crlf = lib.learnParts(page("2031-03-04T01:03:00Z", "Repeat access is one charge.").replace(/\n/g, "\r\n"));
+  assert.strictEqual(crlf.sha256, a.sha256, "line endings don't count as a change");
+  assert.strictEqual(lib.learnParts("# No front matter\n\ntext").updatedAt, null);
+  assert.ok(lib.holds(lib.norm(a.body), ["Repeat access", "one charge"]));
+});
+
 test("the shipped facts file is well formed and every price is in its evidence", () => {
   const { spawnSync } = require("child_process");
   const r = spawnSync(process.execPath, [path.join(__dirname, "..", "lint", "lint-licensing-facts.js")], { encoding: "utf8" });

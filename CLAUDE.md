@@ -47,7 +47,8 @@ layer opinions on top.
      read it; never duplicate its contents elsewhere.
    - The licensing facts are the only licensing statements a skill may make
      without verifying live. Every fact carries evidence checked against
-     Microsoft's licensing guides (`scripts/watch/licensing-watch.js`); they
+     Microsoft's licensing guides and Learn pages
+     (`scripts/watch/licensing-watch.js`); they
      change only through the `update-licensing-facts` repo skill, never by
      hand-editing a price.
 
@@ -68,7 +69,7 @@ powercademy-skills/
 ├── scripts/install.js            # bootstrapper
 ├── scripts/watch/                # upstream watch + licensing watch (weekly CI)
 ├── watch/upstream-snapshot.json  # accepted upstream baseline
-├── watch/licensing-snapshot.json # accepted licensing-guide baseline
+├── watch/licensing-snapshot.json # accepted licensing-source baseline
 ├── evals/                        # test cases (post-v1)
 ├── CHANGELOG.md
 └── README.md

@@ -5,7 +5,7 @@ servers, CLI commands, or file layouts. The skills state methodology; when it
 needs mechanics, it points here. If Microsoft renames something, this file is
 the only thing that changes.
 
-**Verified 2026-07-24; audit hand-off added 2026-11-17; licensing sources added 2026-12-21.**
+**Verified 2026-07-24; audit hand-off added 2026-11-17; licensing sources added 2026-12-21, Learn pages made verified sources the same day.**
 
 ---
 
@@ -29,12 +29,20 @@ Each guide carries its edition month on the cover and a change-log appendix.
 The guides are not the contract: the Product Terms and the customer's
 agreement govern.
 
-**Microsoft Learn, for what the guides leave out** (search with the Microsoft
-Learn MCP server):
+**Microsoft Learn pages that are verified sources** — facts are grounded in
+these and re-checked weekly, like the guides. Learn serves any page as markdown
+to a request with `Accept: text/markdown`, with its last-updated date:
 
-- *Licensing overview for Microsoft Power Platform* and *Power Apps licensing
-  FAQs* / *Power Platform licensing FAQs* (`/power-platform/admin/`) — worked
-  answers, enforcement dates, model-driven apps premium by default.
+- *Pay-as-you-go meters* (`/power-platform/admin/pay-as-you-go-meters`)
+- *Pay-as-you-go: known issues and frequently asked questions* (`/power-platform/admin/pay-as-you-go-issues-faq`)
+- *Licensing overview for Microsoft Power Platform* (`/power-platform/admin/pricing-billing-skus`)
+- *Power Apps licensing FAQs* (`/power-platform/admin/powerapps-licensing-faq`)
+
+**Microsoft Learn, to verify live what the facts don't cover** (search with the
+Microsoft Learn MCP server):
+
+- *Power Platform licensing FAQs* (`/power-platform/admin/powerapps-flow-licensing-faq`)
+  and *Types of Power Automate licenses* (`/power-platform/admin/power-automate-licensing/types`).
 - *List of all Premium tier connectors* and *List of all Standard tier
   connectors* (`/connectors/connector-reference/`) — the tier of each
   connector. Check per connector, on the day: tiers change.

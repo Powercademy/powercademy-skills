@@ -150,7 +150,7 @@ rule carries its reasoning:
   checked. Stops agents clicking through the maker portal for work one SDK
   call does — and stops them saying "can't be done" when the browser can.
 
-### design (0.2.0) — the consultants
+### design (0.3.0) — the consultants
 
 The decisions that are expensive to change later, made before anything is
 built. Each one interviews, decides, writes the design down, then hands the
@@ -172,14 +172,14 @@ build to Microsoft's tooling:
 - Tests run at **production volumes**, because a 50-row test proves
   nothing about delegation.
 - **`power-platform-licensing`** — licensing answers from Microsoft's current
-  Power Platform, Copilot Studio and Dynamics 365 licensing guides, never from
-  memory: which licence a design needs, what it lists at (dated US list
-  prices), and what a solution will trigger — every statement with its guide
+  Power Platform, Copilot Studio and Dynamics 365 licensing guides and from
+  Microsoft Learn's licensing pages, never from memory: which licence a design needs, what it lists at (dated US list
+  prices), and what a solution will trigger — every statement with its source
   and edition, and a plain "I can't confirm that" when it can't be sourced.
   Its [facts](plugins/design/shared/licensing-facts.json) each carry evidence
   that a weekly [licensing watch](.github/workflows/licensing-watch.yml)
-  re-checks against the live guides; when Microsoft publishes a new edition
-  it opens an issue and drafts the update as a pull request for review.
+  re-checks against the live guides and Learn pages; when Microsoft changes
+  one it opens an issue and drafts the update as a pull request for review.
 
 ### alm (0.3.0) — design the process, ship safely
 
