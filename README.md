@@ -145,7 +145,7 @@ rule carries its reasoning:
   checked. Stops agents clicking through the maker portal for work one SDK
   call does — and stops them saying "can't be done" when the browser can.
 
-### design (0.5.0) — the consultant
+### design (0.5.1) — the consultant
 
 The decisions that are expensive to change later, made before anything is
 built:
@@ -157,7 +157,7 @@ built:
   the environment's data policies allow it. Then hands the build to
   Microsoft's Copilot Studio tooling.
 
-### licensing (0.1.0) — what it costs, and who pays
+### licensing (0.1.1) — what it costs, and who pays
 
 Licensing answers that are never from memory. Every statement comes from
 [facts](plugins/licensing/shared/licensing-facts.json) that each carry evidence

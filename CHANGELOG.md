@@ -7,7 +7,7 @@ Versioning follows [semver](https://semver.org/).
 
 ### Added
 
-- **`licensing` plugin (0.1.0)** — licensing now has its own plugin, installed
+- **`licensing` plugin (0.1.1)** — licensing now has its own plugin, installed
   with the core set by `setup-workstation` and flagged by `check-setup` when
   missing.
 - **`copilot-licensing`** — what Microsoft's Copilot products and agents cost
@@ -29,7 +29,8 @@ Versioning follows [semver](https://semver.org/).
 - **`power-platform-licensing` moved** from the design plugin to the licensing
   plugin, with its facts and freshness check. Copilot Studio and Copilot
   Credits questions now go to `copilot-licensing`.
-- design 0.5.0: `agent-design` hands its cost step to `copilot-licensing`;
+- design 0.5.1: `agent-design` hands its cost step to `copilot-licensing`, and
+  questions that are only about cost now trigger `copilot-licensing` directly;
   the hand-kept "who pays" and credit-rate tables are gone from its
   references, replaced by verified facts.
 - workstation 0.8.3: the core plugin set is workstation, conventions, design

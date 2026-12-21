@@ -1,6 +1,6 @@
 {
   "name": "design",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Powercademy's consultant for the decisions that are expensive to change later, made before anything is built: whether a Copilot Studio agent is worth building and affordable to run (agent or workflow, harness, components, who pays, environment fit), then a hand-off to Microsoft's build tooling.",
   "author": {
     "name": "Howdang Rashid"
