@@ -3,6 +3,22 @@
 All notable changes to this marketplace are documented here.
 Versioning follows [semver](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- **design 0.2.1 — licensing facts re-verified** against the Power Platform
+  Licensing Guide, December 2026 (Copilot Studio and Dynamics 365 guides
+  unchanged). 75 facts verified, 0 failing.
+  - `power-apps-premium-price`: list price restored from $18 to $20 per
+    user/month to match the guide ($12 per user/month at 2,000+ unchanged).
+  - `copilot-credit-payg-price`: pay-as-you-go price restored from $0.02 to
+    $0.01 per Copilot Credit to match the guide.
+  - Change-log rows for this edition (Dataverse for Teams and the Developer
+    Plan removed as deprecated) are already covered by
+    `dataverse-for-teams-deprecated` and `developer-plan-deprecated`; no
+    facts added or removed.
+
 ## [0.22.0] — 2026-12-21
 
 ### Added

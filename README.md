@@ -150,7 +150,7 @@ rule carries its reasoning:
   checked. Stops agents clicking through the maker portal for work one SDK
   call does — and stops them saying "can't be done" when the browser can.
 
-### design (0.2.0) — the consultants
+### design (0.2.1) — the consultants
 
 The decisions that are expensive to change later, made before anything is
 built. Each one interviews, decides, writes the design down, then hands the
