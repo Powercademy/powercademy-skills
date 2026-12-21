@@ -101,10 +101,18 @@
     },
     {
       "skill": "power-platform-licensing",
-      "plugin": "design",
+      "plugin": "licensing",
       "prompt": "we're adding a SQL Server connector to a canvas app used by 300 people - what licences do they need and what will it cost?",
       "alternates": [
-        "how is Copilot Studio licensed now, and what does a credit pack cost?"
+        "do our Dynamics 365 Sales users need a separate Power Apps licence to use a custom model-driven app?"
+      ]
+    },
+    {
+      "skill": "copilot-licensing",
+      "plugin": "licensing",
+      "prompt": "our HR agent will be used in Teams by 2,000 staff and only 400 of them have Microsoft 365 Copilot - what will it cost us a month in Copilot Credits?",
+      "alternates": [
+        "how is Copilot Studio licensed now, and should we buy a credit pack or go pay-as-you-go?"
       ]
     },
     {

@@ -3,6 +3,54 @@
 All notable changes to this marketplace are documented here.
 Versioning follows [semver](https://semver.org/).
 
+## [0.25.0] — 2026-12-21
+
+### Added
+
+- **`licensing` plugin (0.1.0)** — licensing now has its own plugin, installed
+  with the core set by `setup-workstation` and flagged by `check-setup` when
+  missing.
+- **`copilot-licensing`** — what Microsoft's Copilot products and agents cost
+  and who pays: what a Microsoft Copilot licence (formerly Microsoft 365
+  Copilot) includes and which users it already covers, what a Copilot Studio
+  agent consumes by harness, channel and feature, and which way of buying
+  Copilot Credits fits. Produces a cost estimate with the arithmetic shown.
+- **53 new facts from 7 new verified sources**: Microsoft's Copilot Credits
+  Guide, and six Microsoft Learn pages (Copilot Studio billing rates, standard
+  harness licensing and usage-based billing; the Microsoft Copilot overview,
+  licence options and usage-based billing). The facts file now holds 142 facts
+  from 4 guides and 10 Learn pages, all re-checked weekly.
+- A `rate` kind for consumption rates (credits per call, per minute, per
+  1,000 tokens). The lint requires every number a rate claims to be in its
+  evidence, as it already did for prices.
+
+### Changed
+
+- **`power-platform-licensing` moved** from the design plugin to the licensing
+  plugin, with its facts and freshness check. Copilot Studio and Copilot
+  Credits questions now go to `copilot-licensing`.
+- design 0.5.0: `agent-design` hands its cost step to `copilot-licensing`;
+  the hand-kept "who pays" and credit-rate tables are gone from its
+  references, replaced by verified facts.
+- workstation 0.8.3: the core plugin set is workstation, conventions, design
+  and licensing.
+- The licensing watch, its lint, and the `update-licensing-facts` contributor
+  skill point at `plugins/licensing/`; a drafted update bumps the licensing
+  plugin's version.
+
+### Upgrading
+
+- Run "check my setup" (or `setup-workstation`) to install the `licensing`
+  plugin, or install `licensing@powercademy-skills` directly. Updating the
+  design plugin removes `power-platform-licensing` from it.
+
+### Not covered
+
+- The per-user price of the Microsoft Copilot licence: it is not in any
+  licensing guide. The skill says so and points to Microsoft's pricing page.
+- Microsoft's per-task consumption estimates for Cowork, the Microsoft Copilot
+  harness and customer conversations, which the guide publishes as diagrams.
+
 ## [0.24.0] — 2026-12-21
 
 ### Retired

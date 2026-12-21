@@ -39,7 +39,7 @@ layer opinions on top.
    - Exception: a plugin that needs those mechanics in machine-readable form
      (install commands, version floors, package IDs) may add ONE JSON companion
      beside it — currently `plugins/workstation/shared/toolchain-manifest.json`
-     and `plugins/design/shared/licensing-facts.json`.
+     and `plugins/licensing/shared/licensing-facts.json`.
      The rule is unchanged in spirit: one place per plugin for prose, one for
      data, nothing vendor-specific in SKILL.md bodies.
    - The toolchain manifest is the single source of truth for what gets
@@ -61,7 +61,7 @@ layer opinions on top.
 powercademy-skills/
 ├── .claude-plugin/marketplace.json
 ├── plugins/
-│   └── <plugin>/            # workstation, conventions, design, alm
+│   └── <plugin>/            # workstation, conventions, design, licensing, alm
 │       ├── .claude-plugin/plugin.json
 │       ├── skills/<skill-name>/SKILL.md
 │       └── shared/               # refs incl. microsoft-refs.md
@@ -85,6 +85,8 @@ users what's inside:
   here's why").
 - **design** — consultants run *before* building: interview, decide, write the
   design, hand the build to Microsoft's tooling.
+- **licensing** — what it costs and who pays: sourced answers on licences,
+  prices and consumption, from facts verified against Microsoft's sources.
 - **alm** — the delivery lifecycle: design the process, run promotions safely.
 - Skills only contributors need (the house authoring standard,
   `writing-skills`) live in `.claude/skills/` — a repo skill both runtimes

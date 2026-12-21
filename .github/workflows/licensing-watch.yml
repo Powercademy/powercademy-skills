@@ -1,6 +1,6 @@
 name: licensing-watch
 
-# Keeps the licensing facts (plugins/design/shared/licensing-facts.json) in step
+# Keeps the licensing facts (plugins/licensing/shared/licensing-facts.json) in step
 # with Microsoft's sources: the licensing guides and the Microsoft Learn
 # licensing pages.
 #
@@ -130,7 +130,7 @@ jobs:
       - name: Draft the fact updates
         if: steps.gate.outputs.run == 'true'
         run: |
-          claude -p "Read .claude/skills/update-licensing-facts/SKILL.md and follow it exactly. The watch has already run: start from .licensing-work/change.json and the source text beside it. Update plugins/design/shared/licensing-facts.json, run the prove step, and add the CHANGELOG entry. Finish by listing every fact you added, changed or removed, with old and new claims." \
+          claude -p "Read .claude/skills/update-licensing-facts/SKILL.md and follow it exactly. The watch has already run: start from .licensing-work/change.json and the source text beside it. Update plugins/licensing/shared/licensing-facts.json, run the prove step, and add the CHANGELOG entry. Finish by listing every fact you added, changed or removed, with old and new claims." \
             --allowedTools "Read" "Edit" "Write" "Grep" "Glob" "Bash(node scripts/watch/licensing-watch.js:*)" \
             --max-budget-usd 3 --output-format text | tee .licensing-work/agent.md
 
@@ -142,7 +142,7 @@ jobs:
       - name: Only the allowed files may change
         if: steps.gate.outputs.run == 'true'
         run: |
-          allowed='^(plugins/design/shared/licensing-facts\.json|watch/licensing-snapshot\.json|CHANGELOG\.md|README\.md|plugins/design/\.claude-plugin/plugin\.json)$'
+          allowed='^(plugins/licensing/shared/licensing-facts\.json|watch/licensing-snapshot\.json|CHANGELOG\.md|README\.md|plugins/licensing/\.claude-plugin/plugin\.json)$'
           bad=$(git status --porcelain | awk '{print $2}' | grep -Ev "$allowed" || true)
           if [ -n "$bad" ]; then echo "Changed outside the allowed files:"; echo "$bad"; exit 1; fi
 

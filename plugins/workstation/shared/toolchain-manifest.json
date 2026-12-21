@@ -353,13 +353,14 @@
     },
     {
       "id": "plugin-powercademy-core",
-      "name": "Powercademy core plugins (workstation, conventions, design)",
+      "name": "Powercademy core plugins (workstation, conventions, design, licensing)",
       "tier": "required",
       "type": "plugin",
       "plugins": [
         "workstation",
         "conventions",
-        "design"
+        "design",
+        "licensing"
       ],
       "marketplace": "powercademy-skills",
       "dependsOn": [

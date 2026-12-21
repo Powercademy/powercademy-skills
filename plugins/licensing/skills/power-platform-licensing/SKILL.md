@@ -1,7 +1,7 @@
 ---
 name: power-platform-licensing
 description: >
-  Answer Power Platform, Copilot Studio and Dynamics 365 licensing questions from Microsoft's current licensing guides and Microsoft Learn, with a source for every statement - which licence a design needs, what it lists at, and what a solution will trigger. Never from memory: licensing changes monthly, and a wrong answer reaches a client's budget. Checks its sources haven't changed since its facts were verified, cites each one, gives prices as dated US list prices, and says what it could not verify. Trigger on "what licence do I need", "does this make my app premium", "how much does Power Apps cost", "per user or per app", "do my users need a licence", "premium connector", "Dataverse capacity", "Copilot Credits", "how is Copilot Studio licensed", "Power Pages pricing", "unattended RPA licence", "does Dynamics 365 include Power Apps", "licensing for this solution", "managed environment licensing". If a design or estimate turns on what must be licensed, trigger. When in doubt, trigger.
+  Answer Power Platform and Dynamics 365 licensing questions from Microsoft's current licensing guides and Microsoft Learn, with a source for every statement - which licence a design needs, what it lists at, and what a solution will trigger. Never from memory: licensing changes monthly, and a wrong answer reaches a client's budget. Checks its sources haven't changed since its facts were verified, cites each one, gives prices as dated US list prices, and says what it could not verify. Trigger on "what licence do I need", "does this make my app premium", "how much does Power Apps cost", "per user or per app", "do my users need a licence", "premium connector", "Dataverse capacity", "Power Pages pricing", "unattended RPA licence", "does Dynamics 365 include Power Apps", "licensing for this solution", "managed environment licensing". If a design or estimate turns on what must be licensed, trigger. When in doubt, trigger.
 ---
 
 # Power Platform licensing
@@ -95,7 +95,7 @@ inspect it; so can the unpacked source), then the matching facts:
 | Do flows run inside an app's context, or stand alone? | In-context flows ride on the app's licence; a standalone flow needs its own |
 | Any desktop flows — attended or unattended? Where do the bots run? | Unattended needs a bot licence per environment, and what the bot touches is licensed separately |
 | A Power Pages site? Authenticated or anonymous, how many a month? | Capacity packs by tier, assigned to an environment |
-| Agents or AI features? Which harness, which channel, who triggers them? | Copilot Credits: pay-as-you-go, packs or pre-purchase — see `agent-design` for the design side |
+| Agents or AI features? Which harness, which channel, who triggers them? | Copilot Credits, and what a Copilot licence already covers — hand this row to `copilot-licensing` |
 | Is the environment managed, or will it be? | Use rights bundled with other licences stop counting |
 | Are users already licensed for Dynamics 365 or Microsoft 365? | Bundled rights are limited to that application's context |
 | Could one account or service be fronting for many people? | Multiplexing never reduces the licences needed |

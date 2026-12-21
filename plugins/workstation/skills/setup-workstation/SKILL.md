@@ -229,7 +229,7 @@ on IT — into the working directory as `workstation-setup.md`:
 > | Core | ✅ node 24 · git · .NET 10 · pac 2.13 · az 2.81 · Python 3.12 |
 > | Identity | ✅ user@contoso.com · Contoso Dev |
 > | Runtimes | ✅ Copilot CLI 1.0.80 · ✅ Claude Code |
-> | Plugins | ✅ dataverse · power-automate · workstation · conventions · design · auto-update on |
+> | Plugins | ✅ dataverse · power-automate · workstation · conventions · design · licensing · auto-update on |
 > | MCP servers | ✅ Dataverse · ✅ Learn (bundled) · ✅ Playwright (bundled) — connections tested after restart |
 > | Waiting on IT | ⏳ Azure CLI — see `it-request.md` |
 >

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Powercademy design — are the licensing facts still current?
+ * Powercademy licensing — are the licensing facts still current?
  *
  * Read-only. Asks Microsoft whether each source behind the facts in
  * ../shared/licensing-facts.json has changed since the facts were verified

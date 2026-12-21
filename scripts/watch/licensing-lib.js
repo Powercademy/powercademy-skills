@@ -1,7 +1,7 @@
 /**
  * Powercademy Skills — licensing watch, shared functions.
  *
- * The licensing facts (plugins/design/shared/licensing-facts.json) are only as
+ * The licensing facts (plugins/licensing/shared/licensing-facts.json) are only as
  * good as their grounding in Microsoft's sources: the licensing guides (PDFs)
  * and the Microsoft Learn licensing pages. Everything here is deterministic —
  * no model: fetch a source, fingerprint it, get its text, and check that each
@@ -23,7 +23,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..", "..");
-const FACTS_FILE = path.join(ROOT, "plugins", "design", "shared", "licensing-facts.json");
+const FACTS_FILE = path.join(ROOT, "plugins", "licensing", "shared", "licensing-facts.json");
 const SNAPSHOT_FILE = path.join(ROOT, "watch", "licensing-snapshot.json");
 const DEFAULT_WINDOW = 800;
 const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December";

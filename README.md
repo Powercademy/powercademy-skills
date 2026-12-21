@@ -145,7 +145,7 @@ rule carries its reasoning:
   checked. Stops agents clicking through the maker portal for work one SDK
   call does — and stops them saying "can't be done" when the browser can.
 
-### design (0.4.0) — the consultants
+### design (0.5.0) — the consultant
 
 The decisions that are expensive to change later, made before anything is
 built:
@@ -156,15 +156,26 @@ built:
   workflows, what each conversation costs in credits and who pays, and whether
   the environment's data policies allow it. Then hands the build to
   Microsoft's Copilot Studio tooling.
-- **`power-platform-licensing`** — licensing answers from Microsoft's current
-  Power Platform, Copilot Studio and Dynamics 365 licensing guides and from
-  Microsoft Learn's licensing pages, never from memory: which licence a design needs, what it lists at (dated US list
-  prices), and what a solution will trigger — every statement with its source
-  and edition, and a plain "I can't confirm that" when it can't be sourced.
-  Its [facts](plugins/design/shared/licensing-facts.json) each carry evidence
-  that a weekly [licensing watch](.github/workflows/licensing-watch.yml)
-  re-checks against the live guides and Learn pages; when Microsoft changes
-  one it opens an issue and drafts the update as a pull request for review.
+
+### licensing (0.1.0) — what it costs, and who pays
+
+Licensing answers that are never from memory. Every statement comes from
+[facts](plugins/licensing/shared/licensing-facts.json) that each carry evidence
+from Microsoft's licensing guides or a Microsoft Learn page; a weekly
+[licensing watch](.github/workflows/licensing-watch.yml) re-checks all of it
+against the live sources, and when Microsoft changes one it opens an issue and
+drafts the update as a pull request for review.
+
+- **`power-platform-licensing`** — Power Platform and Dynamics 365: which
+  licence a design needs, what it lists at (dated US list prices), and what a
+  solution will trigger — every statement with its source and edition, and a
+  plain "I can't confirm that" when it can't be sourced.
+- **`copilot-licensing`** — Microsoft's Copilot products: what a Microsoft
+  Copilot licence (formerly Microsoft 365 Copilot) includes, which users it
+  already covers when they use an agent, what a Copilot Studio agent consumes
+  per conversation by harness, channel and feature, and whether packs,
+  pay-as-you-go or a pre-purchase plan fits. Writes a cost estimate with the
+  arithmetic shown, as a range, never a quote.
 
 ### alm (0.3.0) — design the process, ship safely
 
@@ -190,7 +201,6 @@ already covers it end to end.
 All tracked in [issues](https://github.com/Powercademy/powercademy-skills/issues) with the `roadmap` label. Headlines:
 
 - **audit-solution** — inherited-solution auditor (grounding as a product)
-- **advise-licensing** — doc-verified licensing verdicts, never from memory
 - **map-tenant** — first-day cartography of an unfamiliar customer tenant
 - **session-debrief** — end-of-session retrospective that drafts gotcha
   contributions

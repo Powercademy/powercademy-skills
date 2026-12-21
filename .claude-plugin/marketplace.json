@@ -21,6 +21,10 @@
       "source": "./plugins/design"
     },
     {
+      "name": "licensing",
+      "source": "./plugins/licensing"
+    },
+    {
       "name": "alm",
       "source": "./plugins/alm"
     }

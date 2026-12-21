@@ -15,8 +15,9 @@ maps requirements to components and authors the YAML far faster than by hand.
 *This skill decides; their tooling builds.*
 
 Verify platform specifics against Microsoft Learn as you go — harnesses,
-billing and policies change. Current references and rates are in
-`${PLUGIN_ROOT}/shared/microsoft-refs.md` under "Agent design".
+billing and policies change. Current references are in
+`${PLUGIN_ROOT}/shared/microsoft-refs.md` under "Agent design"; rates and
+licence coverage come from the `copilot-licensing` skill.
 
 ## Step 0: Ground in the brief
 
@@ -102,22 +103,22 @@ writes the YAML; this step sets the principles it should follow.
 ## Step 4: Who pays, and roughly how much
 
 Estimate cost per conversation before building, and decide who carries it.
-For what a licence includes and what credits list at, use the
-`power-platform-licensing` skill — it answers from Microsoft's current
-licensing guides, with the edition.
+Use the `copilot-licensing` skill for the figures: it works out which users a
+Microsoft Copilot licence already covers, what each conversation consumes by
+harness, channel and feature, and how to buy the credits, from Microsoft's
+current guides with a source for each statement.
 
-- **Microsoft 365 Copilot licensed users** in Microsoft 365 channels: standard
-  harness agents, and agent flows they trigger through the agent, are covered.
-- **Everyone else** — unlicensed users, external channels, autonomous or
-  scheduled runs — consumes Copilot Credits.
-- **Microsoft Copilot harness agents** consume Copilot Credits for all use,
-  regardless of licence, including building and testing.
+Bring it the design decisions that set the cost:
 
-Work out the expected mix of events per conversation (answers, generative
-answers, actions, agent flow actions, grounding, AI tools) against the current
-rates in `${PLUGIN_ROOT}/shared/microsoft-refs.md`, multiply by expected
-volume, and say the monthly figure out loud. Microsoft's usage estimator is
-linked there too.
+- **Who uses the agent and where** — licensed employees in Microsoft's
+  channels, or everyone else (unlicensed users, external channels, autonomous
+  and scheduled runs).
+- **Which harness** — they bill differently, and one bills from the first
+  prompt of building.
+- **What a typical conversation does** — answers, actions, grounding, agent
+  flows, AI tools, voice — and the expected volume.
+
+Say the monthly figure out loud, as a range.
 
 **Test a lighter model before assuming the default.** On a client build, a
 lighter model produced comparable output for about 11 credits against roughly
@@ -190,6 +191,7 @@ than the task needs, and autonomous runs nobody counted.
 
 ## Reference files
 
-- `${PLUGIN_ROOT}/shared/microsoft-refs.md` — "Agent design": Learn references,
-  current billing rates and licence coverage, the Microsoft tooling to hand off
-  to.
+- `${PLUGIN_ROOT}/shared/microsoft-refs.md` — "Agent design": Learn references
+  and the Microsoft tooling to hand off to.
+- The `copilot-licensing` skill — billing rates, licence coverage and the cost
+  estimate.

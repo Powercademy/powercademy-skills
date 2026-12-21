@@ -102,6 +102,7 @@ hand-offs follow.
 | Prove the designer accepts an agent-built flow | — (FlowAgent validates against the API, not the designer) | **verify-flow-in-designer** — white space |
 | Make agent-written HTML/JSON in a flow readable | — | **format-flow-code** — white space |
 | Licensing answers with sources, kept current | — (Microsoft publishes the guides and Learn pages; no skill answers from them) | **power-platform-licensing** — white space |
+| What an agent or a Copilot licence costs, and who pays | — (Microsoft publishes the Copilot Credits Guide, the rates on Learn and estimators; no skill answers from them) | **copilot-licensing** — white space |
 | Dataverse schema/data/query/solution/security | `dv-*` (enter via dv-overview) | conventions, before/after judgement |
 | Power Pages lifecycle incl. promotion + security | power-pages plugin (native chains) | nothing — fully covered; hands off entirely |
 | Canvas build | canvas-apps | — |

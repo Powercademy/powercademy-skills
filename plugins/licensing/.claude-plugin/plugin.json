@@ -1,0 +1,20 @@
+{
+  "name": "licensing",
+  "version": "0.1.0",
+  "description": "Powercademy's licensing answers for Power Platform, Dynamics 365 and Microsoft's Copilot products — which licence a design needs, what it lists at, and what an agent will cost to run — from Microsoft's current licensing guides and Microsoft Learn, with a source for every statement. Every fact is re-checked against Microsoft's sources each week.",
+  "author": {
+    "name": "Howdang Rashid"
+  },
+  "homepage": "https://github.com/Powercademy/powercademy-skills",
+  "repository": "https://github.com/Powercademy/powercademy-skills",
+  "license": "MIT",
+  "keywords": [
+    "licensing",
+    "pricing",
+    "power-platform",
+    "dynamics-365",
+    "copilot-studio",
+    "copilot-credits",
+    "powercademy"
+  ]
+}

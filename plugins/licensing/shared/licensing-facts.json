@@ -1,12 +1,13 @@
 {
   "schemaVersion": 2,
-  "comment": "Licensing facts for the power-platform-licensing skill. Every fact is grounded in one of Microsoft's sources below — a licensing guide (PDF) or a Microsoft Learn page — and carries evidence: groups of short tokens (names, numbers and key phrases, never passages) that must appear close together in that source. scripts/watch/licensing-watch.js re-checks all of it against the live sources weekly and before any change is merged. A fact marked `manual` rests on something that can't be checked by text and is re-read by a person when its source changes. The skill may state only what is here or what it has just verified live. Prices are Microsoft's US dollar list prices in the named edition, before any discount or agreement. `coverage` says what is not here yet.",
+  "comment": "Licensing facts for the licensing plugin's skills (power-platform-licensing and copilot-licensing). Every fact is grounded in one of Microsoft's sources below — a licensing guide (PDF) or a Microsoft Learn page — and carries evidence: groups of short tokens (names, numbers and key phrases, never passages) that must appear close together in that source. scripts/watch/licensing-watch.js re-checks all of it against the live sources weekly and before any change is merged. A fact marked `manual` rests on something that can't be checked by text and is re-read by a person when its source changes. The skill may state only what is here or what it has just verified live. Prices are Microsoft's US dollar list prices in the named edition, before any discount or agreement. `coverage` says what is not here yet.",
   "lastVerified": "2026-12-21",
   "coverage": {
     "power-platform": "Read in full: prices, entitlements stated in prose or numbers, cross-cutting rules, change log. Of the tick-mark tables, only the Microsoft 365, Office 365 and Windows rows of Appendix B are captured (as a fact a person checks); the Dynamics 365 rows and the per-licence capability ticks in the overview tables are not.",
-    "copilot-studio": "Read in full: purchasing options and prices, harness rules, entitlement footnotes. Copilot Credit consumption rates are not in this guide (they are in Microsoft's Copilot Credits Guide and on Learn).",
+    "copilot-studio": "Read in full: purchasing options and prices, harness rules, entitlement footnotes. Copilot Credit consumption rates are not in this guide; they come from the Copilot Credits Guide and the Learn rates page, both sources here.",
     "dynamics-365": "Headline per-user list prices and one attach rule only. Not captured: base/attach rules in general, Team Members, capacity, add-ons, and each app's entitlements.",
-    "learn": "Four Microsoft Learn pages: the pay-as-you-go meters and FAQ, the licensing overview, and the Power Apps licensing FAQs. Not captured: which connector is on which tier (check Learn's connector lists on the day), request limits, managed environment licensing detail, and the Power Automate and Power Pages licensing pages."
+    "learn": "Ten Microsoft Learn pages. Power Platform: the pay-as-you-go meters and FAQ, the licensing overview, and the Power Apps licensing FAQs. Copilot: the Copilot Studio billing rates, standard harness licensing and usage-based billing overview; the Microsoft Copilot overview, licence options and usage-based billing pages. Not captured: which connector is on which tier (check Learn's connector lists on the day), request limits, managed environment licensing detail, the Power Automate and Power Pages licensing pages, the list of Microsoft 365 plans eligible for the Copilot add-on, the per-user price of the Copilot licence, and credit capacity allocation steps in the admin centers.",
+    "copilot-credits": "Read in full: how credits are bought and managed, prerequisites and stated rates per workload, what the Copilot licence includes. Not captured: the per-task consumption estimates, which the guide gives as diagrams and illustrative tables; video creation, Intelligent Call Delegation, consecutive interpretation and Contact Center Intelligence beyond their being billed in credits; the per-user price of the Microsoft Copilot licence, which is not in this guide."
   },
   "sources": {
     "power-platform": {
@@ -67,6 +68,63 @@
       "edition": "updated 2026-12-12",
       "lastModified": "2026-12-12",
       "sha256": "d6c46969bd1c4a4eab3d5b789750ad8aecbbf45df2a6fc491cad6ab682e2a99f"
+    },
+    "copilot-credits": {
+      "type": "guide",
+      "name": "Microsoft Copilot Credits Guide",
+      "url": "https://go.microsoft.com/fwlink/?linkid=2368800",
+      "pricing": "USD",
+      "edition": "December 2026",
+      "lastModified": "Wed, 02 Dec 2026 00:25:41 GMT",
+      "sha256": "4ed49f632c51468322433775ac369b795355a8a83fec47f23eaede1b5b3920f8"
+    },
+    "learn-credit-rates": {
+      "type": "learn",
+      "name": "Billing rates and management (Copilot Studio)",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management",
+      "edition": "updated 2026-12-04",
+      "lastModified": "2026-12-04",
+      "sha256": "da771fa9d0c7bf6324f695518109479fe42844a2cd49c323ba5e5872780be56d"
+    },
+    "learn-copilot-studio-licensing": {
+      "type": "learn",
+      "name": "Standard harness licensing (Copilot Studio)",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing",
+      "edition": "updated 2026-12-14",
+      "lastModified": "2026-12-14",
+      "sha256": "e403cbc84845566d9503c96e59ef5141db41c43bb90e3e4b7cb14bee12126392"
+    },
+    "learn-harness-billing": {
+      "type": "learn",
+      "name": "Overview of usage-based billing (Copilot Studio)",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/billing-credit-overview",
+      "edition": "updated 2026-12-05",
+      "lastModified": "2026-12-05",
+      "sha256": "e5d179a9fc018e51b983ed2620c0b3ac2d2ffc0eb2cfe94b8f74757de0b513e8"
+    },
+    "learn-copilot-overview": {
+      "type": "learn",
+      "name": "Microsoft Copilot overview",
+      "url": "https://learn.microsoft.com/en-us/copilot/plan/copilot-overview",
+      "edition": "updated 2026-12-21",
+      "lastModified": "2026-12-21",
+      "sha256": "dce6b1546e844ea937c4460c0d266623d8774cb36bfa462934e16400f45a3f3f"
+    },
+    "learn-copilot-licence-options": {
+      "type": "learn",
+      "name": "What you need to use Microsoft Copilot",
+      "url": "https://learn.microsoft.com/en-us/copilot/plan/copilot-license-options",
+      "edition": "updated 2026-12-04",
+      "lastModified": "2026-12-04",
+      "sha256": "ca3ac3627075f6e7676a14f83fc8b22aa66c59b87e3c2770868e10110fbf7e20"
+    },
+    "learn-copilot-usage-billing": {
+      "type": "learn",
+      "name": "Usage-based billing and cost management for Copilot Credits",
+      "url": "https://learn.microsoft.com/en-us/copilot/plan/usage-based-billing-overview-copilot-credits",
+      "edition": "updated 2026-12-10",
+      "lastModified": "2026-12-10",
+      "sha256": "66bce8544b9d10db546144cd4a427ff553474502a1157413481f738b94f4cd03"
     }
   },
   "facts": [
@@ -1562,6 +1620,940 @@
       "verified": "2026-12-21",
       "manual": true,
       "manualNote": "This comes from a tick-mark table that can't be checked by text. Open the guide's Appendix B (Microsoft 365, Office 365 and Windows table) and confirm which licences are marked in the Power Apps, cloud flow and desktop flow columns. Education (A-series) rows are not captured."
+    },
+    {
+      "id": "copilot-credits-guide-pricing-terms",
+      "topic": "Pricing terms",
+      "kind": "rule",
+      "source": "copilot-credits",
+      "where": "Using This Guide",
+      "claim": "Prices in the Copilot Credits Guide are in US dollars and subject to change.",
+      "evidence": [
+        [
+          "All pricing is in USD and subject to change"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-credits-pooled-tenant",
+      "topic": "Copilot Credits",
+      "kind": "rule",
+      "source": "copilot-credits",
+      "where": "Copilot Credits overview",
+      "claim": "Copilot Credits are pooled at tenant level; an organisation's total cost is the sum of the credits consumed across every supported experience.",
+      "evidence": [
+        [
+          "Copilot Credits are pooled at the tenant level",
+          "sum of Copilot Credits consumed across all supported experiences"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-credits-ways-to-buy",
+      "topic": "Copilot Credits",
+      "kind": "rule",
+      "source": "copilot-credits",
+      "where": "How to Buy Copilot Credits",
+      "claim": "Copilot Credits are bought as an AI Flex Plan, on the pay-as-you-go meter or as a Copilot Credit Pre-Purchase Plan, through a Microsoft partner in the Cloud Solution Provider programme, Microsoft Sales or Microsoft online.",
+      "evidence": [
+        [
+          "AI Flex Plan",
+          "Pay-as-you-go meter",
+          "Copilot Credit Pre-Purchase Plan"
+        ],
+        [
+          "Provider (CSP) program"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-credits-managed-in-m365-admin",
+      "topic": "Copilot Credits",
+      "kind": "rule",
+      "source": "copilot-credits",
+      "where": "Managing Usage and Spend",
+      "claim": "Copilot Credit usage is managed centrally in the Microsoft 365 admin center: monitoring spend and usage, spend policies, usage thresholds and allocation across the organisation.",
+      "evidence": [
+        [
+          "centrally managed through the Microsoft 365 admin center",
+          "configure spend policies"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-credit-estimators",
+      "topic": "Copilot Credits",
+      "kind": "rule",
+      "source": "copilot-credits",
+      "where": "Managing Usage and Spend, estimators",
+      "claim": "Microsoft provides two estimators: the Copilot Credit Estimator for Copilot Cowork and the Microsoft Copilot harness, and the Copilot Credit Estimator for agents for Copilot Studio, Dynamics 365 and Microsoft 365 agents. Both give informational estimates and do not guarantee final costs.",
+      "evidence": [
+        [
+          "Copilot Credit Estimator for agents",
+          "informational estimates and do not guarantee final costs"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-cowork-prerequisites",
+      "topic": "Microsoft Copilot",
+      "kind": "rule",
+      "source": "copilot-credits",
+      "where": "Copilot Cowork prerequisites",
+      "claim": "Copilot Cowork needs a Microsoft Copilot user licence, Cowork enabled in the Copilot environment, Copilot Credits usage-based billing enabled and Anthropic enabled in the tenant.",
+      "evidence": [
+        [
+          "Copilot Cowork prerequisites",
+          "Microsoft Copilot USL",
+          "Copilot Credits usage-based billing enabled",
+          "Anthropic enabled in the tenant"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-code-prerequisites",
+      "topic": "Microsoft Copilot",
+      "kind": "rule",
+      "source": "copilot-credits",
+      "where": "Copilot Code",
+      "claim": "Copilot Code is in the Frontier programme and needs a Microsoft Copilot user licence with Copilot Credits usage-based billing enabled.",
+      "evidence": [
+        [
+          "Copilot Code (Frontier program)"
+        ],
+        [
+          "Copilot Code prerequisites",
+          "Microsoft Copilot USL",
+          "Copilot Credits usage-based billing enabled"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "autopilot-recurring-charge",
+      "topic": "Microsoft Copilot",
+      "kind": "rate",
+      "source": "copilot-credits",
+      "where": "Autopilot",
+      "claim": "Autopilot, in the Frontier programme, carries a recurring charge of 100 Copilot Credits per agent per month for the agent's account and Microsoft 365 resources, with all agent activity billed by consumption on top. It needs Frontier enrolment, a Microsoft Copilot user licence and usage-based billing.",
+      "evidence": [
+        [
+          "Autopilot (Frontier program)"
+        ],
+        [
+          "each time Autopilot checks in or acts",
+          "recurring charge of 100 Copilot Credits per agent per month",
+          "All agent activity is billed consumptively"
+        ],
+        [
+          "Autopilot prerequisites",
+          "Microsoft Frontier program enrollment",
+          "Microsoft Copilot USL"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "frontier-agents-recurring-charge",
+      "topic": "Microsoft Copilot",
+      "kind": "rate",
+      "source": "copilot-credits",
+      "where": "Sales Development Agent; Service Agent",
+      "claim": "The Sales Development Agent and the Service Agent, both in the Frontier programme, each carry a recurring charge of 100 Copilot Credits per agent per month, with all agent activity billed by consumption.",
+      "evidence": [
+        [
+          "How the Sales Development Agent Uses Copilot Credits",
+          "recurring charge of 100 Copilot Credits per agent per month"
+        ],
+        [
+          "How the Service Agent Uses Copilot Credits",
+          "recurring charge of 100 Copilot Credits per agent per month"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-chat-usage-based-models",
+      "topic": "Microsoft Copilot",
+      "kind": "rule",
+      "source": "copilot-credits",
+      "where": "Copilot Chat",
+      "claim": "In Copilot Chat, everyday AI including Auto and model selection is included with the user licence within limits. Advanced AI, such as specific frontier models or carrying on with a model after reaching a limit, needs usage-based billing and consumes Copilot Credits; Microsoft lists this under the Frontier programme.",
+      "evidence": [
+        [
+          "Everyday AI, including Auto and model selection, is included with the user subscription license"
+        ],
+        [
+          "continued use of a model after hitting a limit",
+          "consumes Copilot Credits"
+        ],
+        [
+          "Copilot Chat (Frontier program)"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-sharepoint-onedrive",
+      "topic": "Microsoft Copilot",
+      "kind": "entitlement",
+      "source": "copilot-credits",
+      "where": "Copilot in SharePoint and OneDrive",
+      "claim": "Everyday individual productivity in Copilot in SharePoint and OneDrive is included with the Microsoft Copilot user licence; advanced capabilities that need scale, automation or real-time processing use usage-based billing and consume Copilot Credits.",
+      "evidence": [
+        [
+          "Everyday individual productivity experiences are included with the Microsoft Copilot USL",
+          "use usage-based billing and consume Copilot Credits"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "work-iq-api-rates",
+      "topic": "Copilot Credits",
+      "kind": "rate",
+      "source": "copilot-credits",
+      "where": "Work IQ APIs",
+      "claim": "Work IQ Tools API calls cost a static 0.1 Copilot Credits per API call; Work IQ Chat and Context API consumption is variable, driven by models, runtime, context and tools.",
+      "evidence": [
+        [
+          "Work IQ Tools API",
+          "0.1 Copilot Credits per API call"
+        ],
+        [
+          "Driven by models, runtime, context, and tools"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "work-iq-api-not-in-licence",
+      "topic": "Microsoft Copilot",
+      "kind": "entitlement",
+      "source": "copilot-credits",
+      "where": "Work IQ APIs",
+      "claim": "Work IQ APIs are not included in the Microsoft Copilot licence. Work IQ used inside Microsoft Copilot experiences, such as chat, the Office apps and the built-in agents, carries no incremental charge.",
+      "evidence": [
+        [
+          "Work IQ APIs are not included as entitlements in the Microsoft Copilot license",
+          "no incremental charges for Work IQ accessed in Microsoft Copilot experiences"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "standard-harness-included-with-copilot",
+      "topic": "Copilot Studio",
+      "kind": "entitlement",
+      "source": "copilot-credits",
+      "where": "Microsoft Copilot Studio, Standard harness",
+      "claim": "Authoring and runtime in Microsoft channels for agents and agent flows built on the Standard harness are included with the Microsoft Copilot user licence, subject to fair usage limits, including Copilot Chat agents. Otherwise Copilot Credits are required.",
+      "evidence": [
+        [
+          "Standard harness are included with the Microsoft Copilot USL (fair usage limits apply)",
+          "Otherwise, Copilot Credits are required"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "fabric-integration-rate",
+      "topic": "Copilot Credits",
+      "kind": "rate",
+      "source": "copilot-credits",
+      "where": "Copilot Managed Runtime with Fabric integration",
+      "claim": "Copilot Managed Runtime with Fabric integration consumes a base rate of 0.005 Copilot Credits per second of Fabric compute, adjusted for regional pricing, the on-demand multiplier and the workload rate. No Fabric capacity purchase is required.",
+      "evidence": [
+        [
+          "Fabric compute",
+          "0.005 Copilot Credits per second"
+        ],
+        [
+          "No Fabric capacity purchase is required"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "business-application-tools-rates",
+      "topic": "Copilot Credits",
+      "kind": "rate",
+      "source": "copilot-credits",
+      "where": "Business Application tools, including Model Context Protocol (MCP)",
+      "claim": "Business Application tools over Dynamics 365, Power Platform and Dataverse, including MCP servers, are billed like the Work IQ APIs on every integration surface: a static 0.1 Copilot Credits per API call for deterministic actions and tools, and variable consumption for LLM-based interactions. Dynamics 365 or Power Platform licences are still needed for the underlying data.",
+      "evidence": [
+        [
+          "Static: 0.1 Copilot Credits per",
+          "API call for deterministic actions"
+        ],
+        [
+          "Appropriate Dynamics 365 or Power Platform licenses are required"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-licence-includes",
+      "topic": "Microsoft Copilot",
+      "kind": "entitlement",
+      "source": "copilot-credits",
+      "where": "Our commitment to the Microsoft Copilot subscription license",
+      "claim": "The per-user Microsoft Copilot subscription includes Copilot Chat in Microsoft 365, Copilot in the Microsoft 365 apps, Microsoft-built agents such as Researcher, Analyst and Facilitator, Work IQ grounding and access to multiple models.",
+      "evidence": [
+        [
+          "per-user subscription currently includes",
+          "Copilot Chat in Microsoft 365",
+          "Researcher, Analyst, and Facilitator",
+          "Work IQ grounding"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "dynamics-365-agents-credits",
+      "topic": "Dynamics 365",
+      "kind": "rule",
+      "source": "copilot-credits",
+      "where": "Dynamics 365 Agents",
+      "claim": "Prebuilt and custom Dynamics 365 agents consume Copilot Credits, which pool at tenant level and should be allocated to environments.",
+      "evidence": [
+        [
+          "prebuilt and custom Dynamics 365 agents",
+          "pool at the tenant level",
+          "allocated to environments"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-platform-credits-only-for-ai",
+      "topic": "Copilot Credits",
+      "kind": "rule",
+      "source": "copilot-credits",
+      "where": "AI in apps with Microsoft Copilot",
+      "claim": "In Power Apps and Power Automate, Copilot Credits apply only when AI or agentic functionality is invoked: Copilot Studio agents embedded in apps or workflows, AI tools and prompts, or AI features used beyond what the licence includes.",
+      "evidence": [
+        [
+          "Copilot Credits apply only when",
+          "AI or agentic functionality is invoked"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "teams-phone-agent-credits",
+      "topic": "Microsoft Copilot",
+      "kind": "rate",
+      "source": "copilot-credits",
+      "where": "Teams Phone Agent",
+      "claim": "A Teams Phone Agent call consumes Copilot Credits by the models, call length and tools used. Microsoft's illustrative ranges are 5 to 15 credits for a light call, 15 to 40 for a medium call and more than 40 for a complex one. It needs Teams Phone, a Teams Phone Resource Account licence and usage-based billing.",
+      "evidence": [
+        [
+          "between 5 and 15 Copilot Credits"
+        ],
+        [
+          "between 15 and 40 Copilot Credits"
+        ],
+        [
+          "more than 40 Copilot Credits"
+        ],
+        [
+          "Teams Phone Agent prerequisites",
+          "Teams Phone Resource Account license"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-renamed",
+      "topic": "Microsoft Copilot",
+      "kind": "change",
+      "source": "copilot-credits",
+      "where": "Appendix B: Change Log",
+      "claim": "Microsoft 365 Copilot was rebranded as Microsoft Copilot (August 2026), and the GitHub Copilot harness as the Microsoft Copilot harness (November 2026).",
+      "evidence": [
+        [
+          "Microsoft 365 Copilot rebranded as Microsoft Copilot",
+          "August 2026"
+        ],
+        [
+          "GitHub Copilot harness rebranded as Microsoft Copilot harness",
+          "November 2026"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-frontier-pricing-can-change",
+      "topic": "Microsoft Copilot",
+      "kind": "rule",
+      "source": "copilot-credits",
+      "where": "Appendix A: Frontier and Public Preview programs",
+      "claim": "Offers in the Frontier and Public Preview programmes can change in pricing, business model or service at any time before general availability, without notice.",
+      "evidence": [
+        [
+          "Frontier gives organizations early access"
+        ],
+        [
+          "change the pricing, business models, or services",
+          "prior to GA"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-studio-rates-core",
+      "topic": "Copilot Studio",
+      "kind": "rate",
+      "source": "learn-credit-rates",
+      "where": "Copilot Credits billing rates",
+      "claim": "On the standard harness a classic answer costs 1 Copilot Credit, a generative answer 2, an agent action 5 and tenant graph grounding 10. One interaction can use several of these at once.",
+      "evidence": [
+        [
+          "Classic answer | 1 Copilot Credit |"
+        ],
+        [
+          "Generative answer^2^ | 2 Copilot Credits |"
+        ],
+        [
+          "Agent action^4^ | 5 Copilot Credits |"
+        ],
+        [
+          "Tenant graph grounding for messages | 10 Copilot Credits |"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-studio-rates-agent-flows",
+      "topic": "Copilot Studio",
+      "kind": "rate",
+      "source": "learn-credit-rates",
+      "where": "Copilot Credits billing rates",
+      "claim": "Agent flow actions cost 13 Copilot Credits per 100 actions. Each agent flow trigger execution is billed as one action, including failed polling-trigger evaluations that start no run.",
+      "evidence": [
+        [
+          "Agent flow actions *per 100 actions*^3^ | 13 Copilot Credits |"
+        ],
+        [
+          "Each agent-flow trigger execution is billed at the same rate as one agent flow action"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-studio-rates-ai-tools",
+      "topic": "Copilot Studio",
+      "kind": "rate",
+      "source": "learn-credit-rates",
+      "where": "Copilot Credits billing rates",
+      "claim": "Text and generative AI tools cost 0.1 Copilot Credits per 1,000 tokens (basic), 1.5 (standard) and 10 (premium); content processing tools cost 8 Copilot Credits per page.",
+      "evidence": [
+        [
+          "Text and generative AI tools (basic) per *10 response* *0.1 Copilot Credit per 1,000 tokens*"
+        ],
+        [
+          "Text and generative AI tools (standard) per *10 response* *1.5 Copilot Credit per 1,000 tokens*"
+        ],
+        [
+          "Text and generative AI tools (premium)^5^ | 10 Copilot Credits per 1,000 tokens"
+        ],
+        [
+          "Content processing tools per *page* | 8 Copilot Credits"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-studio-rates-reasoning",
+      "topic": "Copilot Studio",
+      "kind": "rate",
+      "source": "learn-credit-rates",
+      "where": "Reasoning model billing rates",
+      "claim": "An agent using a reasoning model is billed on two meters: the feature rate for the operation, plus the premium AI tools rate of 10 Copilot Credits per 1,000 tokens calculated from the exact number of billed tokens. Tokens the model reads from its prompt cache are not billed.",
+      "evidence": [
+        [
+          "two billing meters",
+          "feature rate",
+          "text and generative AI tools (premium)"
+        ],
+        [
+          "exact number of billed tokens, at 10 Copilot Credits per 1,000 tokens"
+        ],
+        [
+          "Tokens that the model reads from its cache aren't billed"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-studio-rates-voice",
+      "topic": "Copilot Studio",
+      "kind": "rate",
+      "source": "learn-credit-rates",
+      "where": "Copilot Credits billing rates, voice",
+      "claim": "Voice agents are billed per minute: 10 Copilot Credits for classic voice, 35 for GenAI voice and 75 for premium GenAI voice, with core agent activity included in that rate.",
+      "evidence": [
+        [
+          "Voice billing rate/minute"
+        ],
+        [
+          "Classic Voice - Classic orchestration | 10 Copilot Credit"
+        ],
+        [
+          "GenAI Voice | 35 Copilot Credits | Included"
+        ],
+        [
+          "Premium GenAI Voice | 75 Copilot Credits | Included"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-licence-covers-standard-agents",
+      "topic": "Copilot Studio",
+      "kind": "entitlement",
+      "source": "learn-credit-rates",
+      "where": "Copilot Credits billing rates, footnote 1",
+      "claim": "Employee-facing use of standard-harness agents, and of the tools and features they invoke, is included in the Microsoft Copilot user licence (the page still calls it Microsoft 365 Copilot) when the user is licensed and the agent runs under that user's authenticated identity.",
+      "evidence": [
+        [
+          "Employee-facing usage scenarios (Business to Employee)",
+          "included in the Microsoft 365 Copilot user subscription license"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "agent-flows-copilot-licence-inclusion",
+      "topic": "Copilot Studio",
+      "kind": "entitlement",
+      "source": "learn-credit-rates",
+      "where": "Copilot Credits billing rates, footnote 1",
+      "claim": "For agent flows, the licence inclusion covers only runs started through the 'When an agent calls the flow' trigger while a licensed user is interacting with the agent. Agent flow runs the agent starts when running autonomously, for example after an event trigger, consume Copilot Credits at the standard rate even if every user is licensed.",
+      "evidence": [
+        [
+          "applies only to runs triggered through the *When an agent calls the flow* trigger"
+        ],
+        [
+          "When the agent runs autonomously",
+          "consume Copilot Credits at the standard rate"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "computer-use-not-in-copilot-licence",
+      "topic": "Copilot Studio",
+      "kind": "entitlement",
+      "source": "learn-credit-rates",
+      "where": "Copilot Credits billing rates, footnote 4",
+      "claim": "Computer-using agents are billed at the agent action rate and are not included in the Microsoft Copilot user licence.",
+      "evidence": [
+        [
+          "(CUA) usage is not included in the Microsoft Copilot USL"
+        ],
+        [
+          "are also billed at the agent action rate"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "agent-builder-generative-answers",
+      "topic": "Copilot Studio",
+      "kind": "rule",
+      "source": "learn-credit-rates",
+      "where": "Copilot Credits billing rates, footnote 2",
+      "claim": "Generative answers are charged unless the agent was created in Agent Builder in Microsoft 365 and the response does not use tenant graph grounding.",
+      "evidence": [
+        [
+          "unless the agent is created in Agent Builder in Microsoft 365",
+          "doesn't leverage tenant graph grounding"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-credits-overage-125",
+      "topic": "Copilot Studio",
+      "kind": "rule",
+      "source": "learn-credit-rates",
+      "where": "Overage enforcement",
+      "claim": "Under prepaid capacity, enforcement is triggered when a tenant reaches 125% of its prepaid capacity: the environment's agents are blocked and stop responding. An environment that bills overage to a pay-as-you-go plan is not blocked when prepaid credits run out.",
+      "evidence": [
+        [
+          "Enforcement is triggered when a tenant reaches 125% of their prepaid capacity"
+        ],
+        [
+          "the environment's agents are blocked"
+        ],
+        [
+          "bills overage to a pay-as-you-go plan",
+          "doesn't block the agents"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "agent-flow-enforcement",
+      "topic": "Copilot Studio",
+      "kind": "rule",
+      "source": "learn-credit-rates",
+      "where": "Agent flow enforcement",
+      "claim": "When an environment has no Copilot Credits available, new agent flow runs are blocked but the agent that calls the flow is not. Power Automate cloud flows use Power Automate licensing, not Copilot Credits, and are outside this enforcement.",
+      "evidence": [
+        [
+          "agent flow enforcement blocks new agent flow runs"
+        ],
+        [
+          "use Power Automate licensing, not Copilot Credits"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "byo-model-billed-separately",
+      "topic": "Copilot Studio",
+      "kind": "rule",
+      "source": "learn-credit-rates",
+      "where": "Billing rates and management, introduction",
+      "claim": "The published rates apply to every language model Copilot Studio provides. Bring-your-own-model configurations, including Foundry models, are billed separately.",
+      "evidence": [
+        [
+          "exclude bring-your-own-model configurations",
+          "billed separately"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-studio-ways-to-get-access",
+      "topic": "Copilot Studio",
+      "kind": "rule",
+      "source": "learn-copilot-studio-licensing",
+      "where": "Get started in Copilot Studio",
+      "claim": "A maker gets into Copilot Studio through a free Copilot Studio user licence (the tenant needs a prepaid Copilot Credit pack subscription first), the 'Copilot Studio pay-as-you-go users' tenant setting, a Microsoft Copilot licence or a trial licence.",
+      "evidence": [
+        [
+          "Copilot Studio user license (free)",
+          "before you can get this user license"
+        ],
+        [
+          "**Copilot Studio pay-as-you-go users** tenant setting"
+        ],
+        [
+          "Copilot Studio [trial license]"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-studio-trial-cannot-publish",
+      "topic": "Copilot Studio",
+      "kind": "rule",
+      "source": "learn-copilot-studio-licensing",
+      "where": "Copilot Studio trial license",
+      "claim": "A Copilot Studio trial licence lets a maker create and test agents but not publish them.",
+      "evidence": [
+        [
+          "trial license gives you access to Copilot Studio to create agents",
+          "you can't publish the agent"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-licence-holders-not-charged-channels",
+      "topic": "Copilot Studio",
+      "kind": "entitlement",
+      "source": "learn-copilot-studio-licensing",
+      "where": "Billing for Microsoft 365 Copilot license holders",
+      "claim": "For Microsoft Copilot licence holders, classic answers, generative answers and Microsoft Graph tenant grounding from agents in Copilot Chat, Teams or SharePoint are not charged when the agent runs under their identity. The usage can show as non-billed credits in consumption reports.",
+      "evidence": [
+        [
+          "agents in Copilot Chat, Microsoft Teams, or SharePoint",
+          "isn't charged when the agent runs with your authenticated identity"
+        ],
+        [
+          "non-billed credits in consumption reports"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-studio-messages-became-credits",
+      "topic": "Copilot Studio",
+      "kind": "change",
+      "source": "learn-copilot-studio-licensing",
+      "where": "Standard harness licensing, introduction",
+      "claim": "From 1 September 2025 the currency for agents changed from messages to Copilot Credits, with no change to the quantity per prepaid pack or the pay-as-you-go rate.",
+      "evidence": [
+        [
+          "Starting on September 1, 2025",
+          "changed from *messages* to *Copilot Credits*"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-credits-prepurchase-cccu",
+      "topic": "Copilot Studio",
+      "kind": "rule",
+      "source": "learn-copilot-studio-licensing",
+      "where": "Copilot Credits prepurchase plan",
+      "claim": "The Copilot Credits pre-purchase plan is a one-year prepaid pool of Copilot Credit Commit Units usable across eligible Microsoft products, bought in the Azure portal and needing a billing policy tied to an Azure subscription.",
+      "evidence": [
+        [
+          "one-year, prepaid option for Copilot Credits",
+          "Copilot Credit Commit Units (CCCUs)",
+          "Azure portal"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-licence-builds-copilot-harness",
+      "topic": "Copilot Studio",
+      "kind": "entitlement",
+      "source": "learn-copilot-studio-licensing",
+      "where": "Get access to Copilot Studio, Microsoft Copilot",
+      "claim": "A Microsoft Copilot licence lets its holder use Copilot Studio to build agents for the Microsoft Copilot harness.",
+      "evidence": [
+        [
+          "A Microsoft 365 Copilot license lets you use Copilot Studio to build agents"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "harness-billing-start",
+      "topic": "Copilot Studio",
+      "kind": "rule",
+      "source": "learn-harness-billing",
+      "where": "How billing differs across harnesses",
+      "claim": "On the standard harness billing starts after publishing. The Microsoft Copilot harness charges credits from the moment you start building: creating a solution in natural language, previewing and testing an agent, and generating evaluations all consume credits.",
+      "evidence": [
+        [
+          "Billing starts after publishing",
+          "charges credits from the moment you start building"
+        ],
+        [
+          "previewing and testing an agent",
+          "all consume credits"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-harness-charge-components",
+      "topic": "Copilot Studio",
+      "kind": "rule",
+      "source": "learn-harness-billing",
+      "where": "How billing differs across harnesses",
+      "claim": "Microsoft Copilot harness charges cover LLM tokens, tools such as knowledge and MCP tools, and the harness itself. Customer Conversation harness agents are charged per customer conversation by complexity and modality: digital, GenAI voice or premium voice.",
+      "evidence": [
+        [
+          "large language model (LLM) tokens",
+          "and the harness itself"
+        ],
+        [
+          "based on their complexity and modality"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-studio-credits-managed-ppac",
+      "topic": "Copilot Studio",
+      "kind": "rule",
+      "source": "learn-harness-billing",
+      "where": "How to purchase and manage Copilot Credits",
+      "claim": "Copilot Studio credits are allocated to environments and monitored in the Power Platform admin center; an agent's own consumption shows on its Monitor page in Copilot Studio.",
+      "evidence": [
+        [
+          "Administrators can allocate credits to environments and monitor usage"
+        ],
+        [
+          "**Monitor** page in Copilot Studio"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-licence-tiers",
+      "topic": "Microsoft Copilot",
+      "kind": "rule",
+      "source": "learn-copilot-overview",
+      "where": "Compare Microsoft 365 Copilot licenses",
+      "claim": "Microsoft Learn describes three experiences: Copilot Chat (Basic), included with eligible Microsoft 365 licences and grounded mainly in web data; Microsoft 365 Copilot (Basic), for users without the add-on licence who have Copilot inside apps such as Word or Excel; and Microsoft 365 Copilot (Premium), the full add-on experience grounded in work data.",
+      "evidence": [
+        [
+          "**Copilot Chat (Basic)**",
+          "standalone baseline experience included with eligible Microsoft 365 licenses"
+        ],
+        [
+          "**Microsoft 365 Copilot (Basic)** refers to users without the Copilot add-on license"
+        ],
+        [
+          "**Microsoft 365 Copilot (Premium)** is the full add-on licensed experience"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-chat-agents-payg",
+      "topic": "Microsoft Copilot",
+      "kind": "entitlement",
+      "source": "learn-copilot-overview",
+      "where": "Microsoft Copilot Chat (Basic) license and experience",
+      "claim": "With Copilot Chat, declarative agents grounded in instructions and public websites are included; access to custom or other agents is pay-as-you-go only.",
+      "evidence": [
+        [
+          "Declarative agents that are grounded in instructions and public websites are included with Copilot Chat",
+          "Access to custom or other agents is pay-as-you-go only"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "work-iq-included-premium-api-separate",
+      "topic": "Microsoft Copilot",
+      "kind": "entitlement",
+      "source": "learn-copilot-overview",
+      "where": "Microsoft 365 Copilot (Premium) license and experience",
+      "claim": "Work IQ is included with Microsoft 365 Copilot (Premium). The Work IQ API is a separate usage-based offering, bought and consumed independently for custom apps, agents and integrations.",
+      "evidence": [
+        [
+          "Work IQ is included with Microsoft 365 Copilot (Premium)",
+          "purchased and consumed independently"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-cowork-code-autopilot-need-ubb",
+      "topic": "Microsoft Copilot",
+      "kind": "rule",
+      "source": "learn-copilot-overview",
+      "where": "Microsoft 365 Copilot (Premium) license and experience",
+      "claim": "Copilot Cowork, Copilot Code and Autopilot (Frontier) need usage-based billing to be set up, including for users with the Premium licence.",
+      "evidence": [
+        [
+          "You must set up [usage-based billing]",
+          "to use Copilot Cowork, Copilot Code and Autopilot (Frontier) capabilities"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "other-copilots-licensed-separately",
+      "topic": "Microsoft Copilot",
+      "kind": "rule",
+      "source": "learn-copilot-overview",
+      "where": "Other Copilot products",
+      "claim": "Microsoft Security Copilot, GitHub Copilot and Microsoft Copilot Studio are licensed independently and do not need a Microsoft 365 Copilot (Premium) licence.",
+      "evidence": [
+        [
+          "independently licensed and don't require a Microsoft 365 Copilot (Premium) license",
+          "[Microsoft Security Copilot]",
+          "[GitHub Copilot]",
+          "[Microsoft Copilot Studio]"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-chat-renamed",
+      "topic": "Microsoft Copilot",
+      "kind": "change",
+      "source": "learn-copilot-overview",
+      "where": "Microsoft Copilot Chat (Basic) license and experience",
+      "claim": "The Microsoft 365 Copilot Chat app is now called Microsoft Copilot Chat.",
+      "evidence": [
+        [
+          "The Microsoft 365 Copilot Chat app is now called Microsoft Copilot Chat"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-licence-availability",
+      "topic": "Microsoft Copilot",
+      "kind": "rule",
+      "source": "learn-copilot-licence-options",
+      "where": "What you need to use Microsoft Copilot",
+      "claim": "Microsoft Copilot comes with Microsoft 365 E7, or as an add-on to eligible commercial, US Government and education Microsoft 365 plans. It can also be bought without a qualifying Microsoft 365 subscription; the experiences each user gets then depend on their Microsoft 365 apps and services licence.",
+      "evidence": [
+        [
+          "available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education"
+        ],
+        [
+          "purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-usage-billing-methods",
+      "topic": "Copilot Credits",
+      "kind": "rule",
+      "source": "learn-copilot-usage-billing",
+      "where": "Usage-based billing and cost management for Copilot Credits",
+      "claim": "Depending on the service, usage can be funded by fixed licensing, the Copilot Credit Pre-purchase Plan, pay-as-you-go billing or prepaid capacity packs. Administrators govern access and spending limits from the Cost management dashboard in the Microsoft 365 admin center.",
+      "evidence": [
+        [
+          "Copilot Credit Pre-purchase Plan (P3), pay-as-you-go billing, prepaid capacity packs"
+        ],
+        [
+          "Cost management dashboard in the Microsoft 365 admin center"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-usage-billed-services",
+      "topic": "Copilot Credits",
+      "kind": "rule",
+      "source": "learn-copilot-usage-billing",
+      "where": "Services managed by usage-based billing",
+      "claim": "Services under usage-based billing in the Microsoft 365 admin center include Cowork, Code and advanced work in SharePoint and OneDrive (each needing a Copilot licence), the Work IQ API, Copilot Managed Runtime, Teams Phone Agent, Autopilot, usage-billed models in Copilot Chat and Office, and Microsoft Copilot Studio.",
+      "evidence": [
+        [
+          "Services managed by usage-based billing",
+          "Cowork (Copilot license required)"
+        ],
+        [
+          "Code (Copilot license required)"
+        ],
+        [
+          "Work IQ API for custom apps and agents"
+        ],
+        [
+          "Models with usage-based billing in Copilot Chat and Office"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "spending-policies-auto-apply",
+      "topic": "Copilot Credits",
+      "kind": "rule",
+      "source": "learn-copilot-usage-billing",
+      "where": "Services managed by usage-based billing",
+      "claim": "Spending policies apply automatically to newly supported services by default, through the Auto-apply new services setting; administrators can turn it off for a policy.",
+      "evidence": [
+        [
+          "**Auto-apply new services** setting is enabled by default for spending policies"
+        ]
+      ],
+      "verified": "2026-12-21"
     }
   ]
 }

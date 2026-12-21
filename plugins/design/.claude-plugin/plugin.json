@@ -1,7 +1,7 @@
 {
   "name": "design",
-  "version": "0.4.0",
-  "description": "Powercademy's consultants for the decisions that are expensive to change later, made before anything is built: whether a Copilot Studio agent is worth building and affordable to run (agent or workflow, harness, components, credit cost, environment fit), and what a design must be licensed for, answered from Microsoft's current licensing guides and Microsoft Learn with a source for every statement.",
+  "version": "0.5.0",
+  "description": "Powercademy's consultant for the decisions that are expensive to change later, made before anything is built: whether a Copilot Studio agent is worth building and affordable to run (agent or workflow, harness, components, who pays, environment fit), then a hand-off to Microsoft's build tooling.",
   "author": {
     "name": "Howdang Rashid"
   },
@@ -13,7 +13,6 @@
     "architecture",
     "copilot-studio",
     "agents",
-    "licensing",
     "power-platform",
     "powercademy"
   ]

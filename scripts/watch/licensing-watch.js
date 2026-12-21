@@ -3,10 +3,10 @@
  * Powercademy Skills — licensing watch
  *
  * Keeps the licensing facts honest against Microsoft's sources: the licensing
- * guides (Power Platform, Dynamics 365, Copilot Studio — PDFs) and the
+ * guides (Power Platform, Dynamics 365, Copilot Studio, Copilot Credits — PDFs) and the
  * Microsoft Learn licensing pages. No model in the loop.
  *
- * For each source in plugins/design/shared/licensing-facts.json it fetches the
+ * For each source in plugins/licensing/shared/licensing-facts.json it fetches the
  * current version, fingerprints it, gets its text, and checks every fact's
  * evidence.
  *
@@ -18,7 +18,7 @@
  *   --work-dir <dir>     where downloads and extracted text go (default .licensing-work, git-ignored)
  *   --from-dir <dir>     use the files an earlier run left there instead of downloading
  *   --report-file <f>    also write the markdown report
- *   --bump               with --accept: bump the design plugin's patch version (it ships the facts)
+ *   --bump               with --accept: bump the licensing plugin's patch version (it ships the facts)
  *   --rehearse           age the facts on disk (one source looks old, two prices are wrong) to
  *                        rehearse the whole update pipeline; never commit the result as-is
  *
@@ -168,7 +168,7 @@ async function main() {
     doc.lastVerified = today;
     lib.writeJson(lib.FACTS_FILE, doc);
     lib.writeJson(lib.SNAPSHOT_FILE, snapshot);
-    if (flag("--bump")) bumpDesignPlugin();
+    if (flag("--bump")) bumpLicensingPlugin();
     console.error("\nAccepted: baseline recorded for the current sources.");
     return;
   }
@@ -178,22 +178,22 @@ async function main() {
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `actionable=${actionable}\nwhat=${what}\n`);
 }
 
-// The facts ship inside the design plugin; Claude Code only refreshes a plugin whose version changed.
-function bumpDesignPlugin() {
-  const rel = "plugins/design/.claude-plugin/plugin.json";
+// The facts ship inside the licensing plugin; Claude Code only refreshes a plugin whose version changed.
+function bumpLicensingPlugin() {
+  const rel = "plugins/licensing/.claude-plugin/plugin.json";
   const pj = path.join(lib.ROOT, rel);
   const p = lib.readJson(pj);
   // Once per change: if the version already differs from the last commit, it has been bumped.
   const committed = require("child_process").spawnSync("git", ["show", `HEAD:${rel}`], { cwd: lib.ROOT, encoding: "utf8" });
-  if (committed.status === 0 && JSON.parse(committed.stdout).version !== p.version) { console.error(`design plugin already bumped to ${p.version}`); return; }
+  if (committed.status === 0 && JSON.parse(committed.stdout).version !== p.version) { console.error(`licensing plugin already bumped to ${p.version}`); return; }
   const [a, b, c] = p.version.split(".").map(Number);
   const next = `${a}.${b}.${c + 1}`;
   const readme = path.join(lib.ROOT, "README.md");
   const r = fs.readFileSync(readme, "utf8");
-  if (r.includes(`### design (${p.version})`)) fs.writeFileSync(readme, r.replace(`### design (${p.version})`, `### design (${next})`));
+  if (r.includes(`### licensing (${p.version})`)) fs.writeFileSync(readme, r.replace(`### licensing (${p.version})`, `### licensing (${next})`));
   p.version = next;
   lib.writeJson(pj, p);
-  console.error(`design plugin ${a}.${b}.${c} → ${next}`);
+  console.error(`licensing plugin ${a}.${b}.${c} → ${next}`);
 }
 
 main().catch((e) => { console.error(`licensing-watch failed: ${e.message}`); process.exit(2); });

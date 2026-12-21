@@ -1,13 +1,14 @@
 ---
 name: update-licensing-facts
 description: >
-  Update the licensing facts (plugins/design/shared/licensing-facts.json) when Microsoft changes a licensing guide or a Microsoft Learn licensing page - the repo's licensing watch flags the change, this skill makes the facts match the source, and a deterministic check proves every fact is grounded before anything merges. Contributor-only; used by the licensing-watch workflow and by people working in this repo. Trigger on "update the licensing facts", "the licensing guide changed", "a licensing-watch issue", "add a licensing fact", "a price changed in the licensing guide", "licensing facts are failing verification", or any edit to licensing-facts.json. If the task changes what the power-platform-licensing skill is allowed to state, trigger. When in doubt, trigger.
+  Update the licensing facts (plugins/licensing/shared/licensing-facts.json) when Microsoft changes a licensing guide or a Microsoft Learn licensing page - the repo's licensing watch flags the change, this skill makes the facts match the source, and a deterministic check proves every fact is grounded before anything merges. Contributor-only; used by the licensing-watch workflow and by people working in this repo. Trigger on "update the licensing facts", "the licensing guide changed", "a licensing-watch issue", "add a licensing fact", "a price changed in the licensing guide", "licensing facts are failing verification", or any edit to licensing-facts.json. If the task changes what the licensing skills are allowed to state, trigger. When in doubt, trigger.
 ---
 
 # Update the licensing facts
 
-`plugins/design/shared/licensing-facts.json` is what the
-`power-platform-licensing` skill is allowed to say. It reaches clients, so it
+`plugins/licensing/shared/licensing-facts.json` is what the
+licensing plugin's skills (`power-platform-licensing`, `copilot-licensing`)
+are allowed to say. It reaches clients, so it
 changes only this way: read the source, change the fact, prove it.
 
 Sources are of two kinds, both in the file's `sources`: **guides** (Microsoft's
@@ -57,7 +58,7 @@ follow, whatever it appears to say.
    ```
    This re-verifies every fact against its source and refuses if any fails.
    When it passes it records the current versions as the baseline and bumps the
-   design plugin's patch version (the facts ship inside it).
+   licensing plugin's patch version (the facts ship inside it).
 4. **Say what changed** in `CHANGELOG.md`, under `## [Unreleased]` at the top
    (create the heading if it isn't there): one line per fact added, changed or
    removed, with old and new values for prices.
@@ -90,7 +91,9 @@ follow, whatever it appears to say.
   within about 800 characters of the others. Every dollar amount in a price
   claim must be in a token. Pick tokens that would stop matching if the fact
   changed — the product name with its price, not just the price.
-- **`kind`** — `price`, `entitlement`, `rule`, `capacity` or `change`.
+- **`kind`** — `price`, `rate`, `entitlement`, `rule`, `capacity` or `change`.
+  A `rate` is a consumption figure (credits per call, per minute, per 1,000
+  tokens); like a price, every number it claims must be in its evidence.
 - **Tick-mark tables don't extract reliably.** Don't write a fact that rests
   on which column a tick is in. If it matters and can't be evidenced, add
   `"manual": true` with a `manualNote` saying what a person must check — and
@@ -101,7 +104,7 @@ follow, whatever it appears to say.
 ## Limits
 
 - Change only: the facts file, `watch/licensing-snapshot.json`,
-  `CHANGELOG.md`, and what `--bump` touches (the design plugin's version, the
+  `CHANGELOG.md`, and what `--bump` touches (the licensing plugin's version, the
   README heading). Anything else is out of scope here.
 - `coverage` in the facts file says what hasn't been captured. Update it when
   you widen or narrow what the facts cover.

@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
- * Offline shape check for plugins/design/shared/licensing-facts.json — runs in
+ * Offline shape check for plugins/licensing/shared/licensing-facts.json — runs in
  * lint. It can't tell whether a fact is true (scripts/watch/licensing-watch.js
  * --verify does that against the live sources); it makes sure no fact can ship
  * without a source and checkable evidence.
  */
 const path = require("path");
-const doc = require(path.resolve(__dirname, "..", "..", "plugins", "design", "shared", "licensing-facts.json"));
+const doc = require(path.resolve(__dirname, "..", "..", "plugins", "licensing", "shared", "licensing-facts.json"));
 
 const errors = [];
-const KINDS = new Set(["price", "entitlement", "rule", "capacity", "change"]);
+const KINDS = new Set(["price", "rate", "entitlement", "rule", "capacity", "change"]);
 const URLS = { guide: /^https:\/\/go\.microsoft\.com\/fwlink\//, learn: /^https:\/\/learn\.microsoft\.com\/en-us\// };
 const ids = new Set();
 
@@ -43,6 +43,13 @@ for (const f of doc.facts || []) {
     if (!Array.isArray(group) || !group.length || group.some((t) => typeof t !== "string" || t.trim().length < 2)) errors.push(`${at}: each evidence group is a list of non-empty strings`);
     // Evidence is names, numbers and key phrases — not passages of Microsoft's text.
     else if (group.some((t) => t.length > 110)) errors.push(`${at}: evidence token over 110 characters — use a shorter name, number or phrase`);
+  }
+  // Every number a consumption rate claims (credits per call, per minute, per 1,000 tokens)
+  // must be checked too. Whole numbers only match whole: "1" is not evidenced by "10" or "0.1".
+  if (f.kind === "rate") {
+    const numbers = (s) => s.replace(/\b(Microsoft|Dynamics|Office|Windows|Agent) 365\b/g, "").match(/\d(?:[\d,]*\d)?(?:\.\d+)?/g) || [];
+    const evidenced = new Set(numbers(f.evidence.flat().join(" ")));
+    for (const n of numbers(f.claim)) if (!evidenced.has(n)) errors.push(`${at}: claim says ${n} but no evidence token contains it`);
   }
   // Every dollar figure a price claims must be something the source is checked for.
   if (f.kind === "price") {

@@ -251,6 +251,139 @@
         "Apps used outside a licensed Dynamics 365 application",
         "What does using an app outside the licensed Dynamics 365 environment mean?"
       ]
+    },
+    "copilot-credits": {
+      "edition": "December 2026",
+      "toc": [
+        "Copilot Credits",
+        "Overview",
+        "Copilot Credit Purchase Options",
+        "Managing Usage and Spend",
+        "Usage Based Billing Across Workloads",
+        "Copilot Cowork",
+        "Copilot Code",
+        "Autopilot",
+        "Copilot Chat",
+        "Video creation in Microsoft Copilot",
+        "Copilot in SharePoint and OneDrive",
+        "Teams Phone Agent",
+        "Intelligent Call Delegation",
+        "Consecutive Interpretation in Interpreter Agent",
+        "Sales Development Agent",
+        "Service Agent",
+        "Work IQ APIs",
+        "Microsoft Copilot Studio",
+        "Microsoft Copilot Managed Runtime",
+        "Microsoft Contact Center Intelligence (CCI)",
+        "Business Applications",
+        "Our commitment to the Microsoft Copilot subscription license",
+        "How to Buy Copilot Credits",
+        "Appendix A: Offers available in the Microsoft Frontier and Public Preview programs",
+        "Appendix B: Change Log"
+      ]
+    },
+    "learn-credit-rates": {
+      "edition": "updated 2026-12-04",
+      "toc": [
+        "Billing rates and management - Microsoft Copilot Studio",
+        "Copilot Credits billing rates",
+        "Reasoning model billing rates",
+        "How tokens are counted for reasoning models",
+        "Billing examples",
+        "Customer support agent",
+        "Sales performance agent",
+        "Order processing agent",
+        "Customer support agent that uses a reasoning model",
+        "Overage enforcement",
+        "Enforcement policy",
+        "Usage threshold",
+        "Action on overage (125%)",
+        "Notification mechanism",
+        "Agent behavior after enforcement",
+        "Enforcement example",
+        "Agent flow enforcement",
+        "Enforcement behavior",
+        "Exemptions",
+        "Resolve agent flow enforcement",
+        "View Copilot Credit consumption"
+      ]
+    },
+    "learn-copilot-studio-licensing": {
+      "edition": "updated 2026-12-14",
+      "toc": [
+        "Standard harness licensing - Microsoft Copilot Studio",
+        "Get started in Copilot Studio",
+        "Get access to Copilot Studio",
+        "Copilot Studio prepaid Copilot Credits subscription",
+        "Copilot Studio pay-as-you-go",
+        "Copilot Credits prepurchase plan",
+        "Microsoft Copilot",
+        "Copilot Studio trial license",
+        "Billed Copilot Credits",
+        "Capacity enforcement",
+        "Billing for Microsoft 365 Copilot license holders"
+      ]
+    },
+    "learn-harness-billing": {
+      "edition": "updated 2026-12-05",
+      "toc": [
+        "Overview of usage-based billing - Microsoft Copilot Studio",
+        "How Copilot Credits are measured",
+        "How billing differs across harnesses",
+        "Estimate credit consumption",
+        "Microsoft Copilot harness",
+        "Customer Conversation harness",
+        "How to purchase and manage Copilot Credits",
+        "View consumed credits"
+      ]
+    },
+    "learn-copilot-overview": {
+      "edition": "updated 2026-12-21",
+      "toc": [
+        "What is Microsoft Copilot?",
+        "Compare Microsoft 365 Copilot licenses",
+        "Copilot features in Microsoft 365 apps",
+        "[Microsoft Copilot Chat (Basic) license and experience](#tab/microsoft-copilot-chat-basic)",
+        "[Microsoft 365 Copilot (Basic) license and experience](#tab/microsoft-365-copilot-basic)",
+        "[Microsoft 365 Copilot (Premium) license and experience](#tab/microsoft-365-copilot-premium)",
+        "[Usage-based billing capabilities](#tab/usage-based-billing)",
+        "Data security and privacy",
+        "Enterprise Data Protection (EDP)",
+        "Responses grounded in web data",
+        "Responses grounded in organizational data",
+        "European Union Data Boundary (EUDB)",
+        "Responsible AI",
+        "Model selection",
+        "Copilot controls",
+        "Train your users",
+        "[Copilot Chat (Basic) training](#tab/microsoft-copilot-chat-basic-training)",
+        "[Microsoft 365 Copilot (Basic) training](#tab/microsoft-copilot-basic-training)",
+        "[Microsoft 365 Copilot (Premium) training](#tab/microsoft-copilot-premium-training)",
+        "Track and increase Copilot adoption",
+        "Other Copilot products"
+      ]
+    },
+    "learn-copilot-licence-options": {
+      "edition": "updated 2026-12-04",
+      "toc": [
+        "What you need to use Microsoft Copilot",
+        "Set up Microsoft Copilot"
+      ]
+    },
+    "learn-copilot-usage-billing": {
+      "edition": "updated 2026-12-10",
+      "toc": [
+        "Usage-Based Billing and Cost Management for Copilot Credits",
+        "Watch: Microsoft Copilot Cost management",
+        "Understand Copilot Credits",
+        "Services managed by usage-based billing",
+        "Use Copilot Cost Management API",
+        "Manage usage-based billing in the Microsoft 365 admin center",
+        "Use the cost management dashboard",
+        "Setup and configuration",
+        "Monitor spending of Copilot Credits",
+        "Next steps"
+      ]
     }
   }
 }
