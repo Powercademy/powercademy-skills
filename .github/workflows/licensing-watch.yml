@@ -1,0 +1,188 @@
+name: licensing-watch
+
+# Keeps the licensing facts (plugins/design/shared/licensing-facts.json) in step
+# with Microsoft's licensing guides.
+#
+#   watch  (no AI)  downloads the guides, checks every fact's evidence, and opens
+#                   an issue when a guide has changed or a fact no longer holds.
+#   draft  (agent)  when there is something to do and the repo has an
+#                   ANTHROPIC_API_KEY secret, drafts the fact updates on a branch,
+#                   proves every fact against the guides, and opens a pull request
+#                   for a person to review. It can never merge: main is protected.
+#
+# Never runs on pull requests — this is a public repo, and the draft job holds a
+# secret. Schedule and manual runs only.
+
+on:
+  schedule:
+    - cron: "30 8 * * 1" # Mondays
+  workflow_dispatch:
+    inputs:
+      rehearse:
+        description: "Rehearsal: pretend a guide changed and two prices are wrong, to test the whole pipeline"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: licensing-watch
+  cancel-in-progress: false
+
+env:
+  OWNER_LOGIN: HowdangPowercademy
+  REHEARSE_FLAG: ${{ inputs.rehearse && '--rehearse' || '' }}
+  TITLE_PREFIX: ${{ inputs.rehearse && '[rehearsal] ' || '' }}
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    outputs:
+      actionable: ${{ steps.watch.outputs.actionable }}
+      issue: ${{ steps.issue.outputs.number }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: PDF text extraction
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+
+      - name: Watch the guides
+        id: watch
+        run: node scripts/watch/licensing-watch.js $REHEARSE_FLAG --report-file report.md
+
+      - name: Summary
+        if: always()
+        run: cat report.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+      - name: Open or update the issue
+        id: issue
+        if: steps.watch.outputs.actionable == 'true'
+        run: |
+          gh label create licensing --color 0E8A16 --description "Microsoft licensing guides changed" 2>/dev/null || true
+          existing=$(gh issue list --label licensing --state open --search "in:title ${TITLE_PREFIX}Licensing guides" --json number -q '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file report.md
+            echo "number=$existing" >> "$GITHUB_OUTPUT"
+          else
+            url=$(gh issue create --title "${TITLE_PREFIX}Licensing guides need attention (${{ steps.watch.outputs.editions }})" --body-file report.md --label licensing --assignee "$OWNER_LOGIN")
+            echo "number=${url##*/}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Tell someone if the watch itself broke
+        if: failure()
+        run: |
+          gh label create licensing --color 0E8A16 2>/dev/null || true
+          gh issue create --title "Licensing watch failed" --label licensing --assignee "$OWNER_LOGIN" \
+            --body "The licensing watch could not complete, so the licensing facts are not being checked. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+  draft:
+    needs: watch
+    if: needs.watch.outputs.actionable == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ISSUE: ${{ needs.watch.outputs.issue }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Skip unless the API key is configured
+        id: gate
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::warning title=Draft skipped::No ANTHROPIC_API_KEY secret, so no pull request was drafted. The issue lists what needs updating."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          node-version: "22"
+
+      - name: Tools
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          npm install -g @anthropic-ai/claude-code
+
+      - name: Fetch the guides and work out what changed
+        if: steps.gate.outputs.run == 'true'
+        run: node scripts/watch/licensing-watch.js $REHEARSE_FLAG --report-file .licensing-work/report.md
+
+      - name: Draft the fact updates
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          claude -p "Read .claude/skills/update-licensing-facts/SKILL.md and follow it exactly. The watch has already run: start from .licensing-work/change.json and the guide text beside it. Update plugins/design/shared/licensing-facts.json, run the prove step, and add the CHANGELOG entry. Finish by listing every fact you added, changed or removed, with old and new claims." \
+            --allowedTools "Read" "Edit" "Write" "Grep" "Glob" "Bash(node scripts/watch/licensing-watch.js:*)" \
+            --max-budget-usd 3 --output-format text | tee .licensing-work/agent.md
+
+      - name: Prove every fact, and record the new baseline
+        if: steps.gate.outputs.run == 'true'
+        # Deterministic, whatever the agent did or said: refuses if any fact fails.
+        run: node scripts/watch/licensing-watch.js --from-dir .licensing-work --accept --bump > /dev/null
+
+      - name: Only the allowed files may change
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          allowed='^(plugins/design/shared/licensing-facts\.json|watch/licensing-snapshot\.json|CHANGELOG\.md|README\.md|plugins/design/\.claude-plugin/plugin\.json)$'
+          bad=$(git status --porcelain | awk '{print $2}' | grep -Ev "$allowed" || true)
+          if [ -n "$bad" ]; then echo "Changed outside the allowed files:"; echo "$bad"; exit 1; fi
+
+      - name: Lint and tests
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          node scripts/lint/lint-skills.js
+          node scripts/lint/lint-licensing-facts.js
+          node scripts/test/licensing-watch.test.js
+
+      - name: Open the pull request
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          if git diff --quiet; then
+            gh issue comment "$ISSUE" --body "The drafting job found nothing to change in the facts. Run: $RUN_URL"
+            exit 0
+          fi
+          branch="licensing/update-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -A
+          git commit -q -m "${TITLE_PREFIX}licensing: update facts for the current guides"
+          git push -q origin "$branch"
+          {
+            echo "Drafted automatically by the licensing-watch workflow from issue #$ISSUE. **Review before merging:** read each changed fact against the guide. The checks below prove a fact is grounded in the guide's text, not that its wording is right."
+            echo
+            echo "- Every fact verified against the live guides: yes"
+            echo "- Only the allowed files changed: yes"
+            echo "- Lint and tests: passed (they ran in the workflow; checks do not run on a pull request opened by a workflow)"
+            echo
+            echo "### What the drafting agent reported"
+            echo
+            tail -c 6000 .licensing-work/agent.md
+            echo
+            echo "Refs #$ISSUE · [run]($RUN_URL)"
+          } > .licensing-work/pr.md
+          gh pr create --title "${TITLE_PREFIX}Licensing facts: update for the current guides" --body-file .licensing-work/pr.md --base main --head "$branch" --label licensing --reviewer "$OWNER_LOGIN"
+
+      - name: Tell someone if drafting failed
+        if: failure()
+        run: |
+          body="The drafting job failed, so no pull request was opened. If the log shows an authentication error, the ANTHROPIC_API_KEY secret may have expired or hit its spend limit. Otherwise the draft did not pass its checks, and the facts need updating by hand (see the update-licensing-facts skill). Run: $RUN_URL"
+          if [ -n "$ISSUE" ]; then gh issue comment "$ISSUE" --body "$body"; else gh issue create --title "Licensing draft failed" --label licensing --assignee "$OWNER_LOGIN" --body "$body"; fi

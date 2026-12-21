@@ -114,6 +114,19 @@
       "alternates": [
         "should this agent use the standard harness or the new Copilot harness, and what will it cost us per month?"
       ]
+    },
+    {
+      "skill": "power-platform-licensing",
+      "plugin": "design",
+      "prompt": "we're adding a SQL Server connector to a canvas app used by 300 people - what licences do they need and what will it cost?",
+      "alternates": [
+        "how is Copilot Studio licensed now, and what does a credit pack cost?"
+      ]
+    },
+    {
+      "skill": "update-licensing-facts",
+      "cwd": "repo",
+      "prompt": "the licensing watch says the Power Platform licensing guide changed and two facts are failing - update the licensing facts"
     }
   ]
 }

@@ -3,6 +3,47 @@
 All notable changes to this marketplace are documented here.
 Versioning follows [semver](https://semver.org/).
 
+## [0.22.0] — 2026-12-21
+
+### Added
+
+- **design 0.2.0 — `power-platform-licensing`.** Licensing answers from
+  Microsoft's current Power Platform, Copilot Studio and Dynamics 365 licensing
+  guides, never from memory. The skill may state only what is in
+  `plugins/design/shared/licensing-facts.json` or what it has just verified
+  live; it cites the guide and edition, gives prices as dated US list prices,
+  and says so when it can't confirm something. Before answering it checks
+  (one request per guide, nothing downloaded) whether Microsoft has published
+  a newer guide than the facts were verified against. For a whole solution it
+  works through what triggers licensing and writes `licensing-summary.md`.
+- **75 licensing facts** from the December 2026 editions, each with evidence:
+  groups of names and numbers that must appear together in the guide. The
+  Power Platform and Copilot Studio guides were read in full; Dynamics 365 is
+  headline list prices only for now (the file's `coverage` says what is not
+  captured).
+- **Licensing watch** (`scripts/watch/licensing-watch.js`, weekly in CI, no
+  model): downloads the guides, fingerprints them, and re-checks every fact's
+  evidence. When a guide changes or a fact stops holding it opens an issue
+  with Microsoft's change-log rows for the new edition, new and removed
+  headings, and the facts that fail. Nothing extracted from a guide is
+  committed.
+- **Drafted updates.** With an `ANTHROPIC_API_KEY` secret, the same workflow
+  has an agent draft the fact updates on a branch (the
+  `update-licensing-facts` repo skill), then proves them deterministically —
+  every fact verified against the guides, only the allowed files changed, lint
+  and tests green — and opens a pull request for review. It runs on the
+  schedule and by hand only, never on pull requests, with a per-run spend cap.
+- A lint check that no fact ships without a source, checkable evidence, and
+  every dollar figure it claims; tests for the watch logic.
+
+### Changed
+
+- `agent-design` and `pcf-conventions` (conventions 0.9.1) point licence and
+  price questions at the new skill.
+- A failed agent test run in the fresh-machine workflow now opens an issue,
+  so an expired or capped API key can't fail silently.
+- CLAUDE.md: the licensing facts are the second permitted data file.
+
 ## [0.21.0] — 2026-12-07
 
 ### Added

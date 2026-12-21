@@ -109,7 +109,7 @@ workflow proves it: clean Windows, macOS and Linux VMs run the bootstrap and
 the whole manifest, installing into both Claude Code and Copilot CLI, and
 weekly agent runs drive the real skill headless in each runtime.
 
-### conventions (0.9.0) — the rules
+### conventions (0.9.1) — the rules
 
 Applied before and while you build, whichever tool does the building. Each
 rule carries its reasoning:
@@ -150,7 +150,7 @@ rule carries its reasoning:
   checked. Stops agents clicking through the maker portal for work one SDK
   call does — and stops them saying "can't be done" when the browser can.
 
-### design (0.1.1) — the consultants
+### design (0.2.0) — the consultants
 
 The decisions that are expensive to change later, made before anything is
 built. Each one interviews, decides, writes the design down, then hands the
@@ -171,6 +171,15 @@ build to Microsoft's tooling:
   can't tell you the app will silently return the wrong rows at 50,000 records.
 - Tests run at **production volumes**, because a 50-row test proves
   nothing about delegation.
+- **`power-platform-licensing`** — licensing answers from Microsoft's current
+  Power Platform, Copilot Studio and Dynamics 365 licensing guides, never from
+  memory: which licence a design needs, what it lists at (dated US list
+  prices), and what a solution will trigger — every statement with its guide
+  and edition, and a plain "I can't confirm that" when it can't be sourced.
+  Its [facts](plugins/design/shared/licensing-facts.json) each carry evidence
+  that a weekly [licensing watch](.github/workflows/licensing-watch.yml)
+  re-checks against the live guides; when Microsoft publishes a new edition
+  it opens an issue and drafts the update as a pull request for review.
 
 ### alm (0.3.0) — design the process, ship safely
 

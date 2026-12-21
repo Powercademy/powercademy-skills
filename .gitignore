@@ -1,3 +1,6 @@
 node_modules/
 *.log
 .DS_Store
+
+# licensing watch: downloaded guides and extracted text — never committed
+.licensing-work/

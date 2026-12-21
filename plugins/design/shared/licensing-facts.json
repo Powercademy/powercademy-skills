@@ -1,0 +1,1282 @@
+{
+  "schemaVersion": 1,
+  "comment": "Licensing facts for the power-platform-licensing skill. Every fact is grounded in one of Microsoft's licensing guides below and carries evidence: groups of short tokens (names and numbers, never Microsoft's prose) that must appear close together in that guide. scripts/watch/licensing-watch.js re-checks all of it against the live guides weekly and before any change is merged. The skill may state only what is here or what it has just verified live. Prices are Microsoft's US dollar list prices in the named edition, before any discount or agreement. `coverage` says what is not here yet.",
+  "lastVerified": "2026-12-21",
+  "coverage": {
+    "power-platform": "Read in full: prices, entitlements stated in prose or numbers, cross-cutting rules, change log. Not captured: the tick-mark tables (which licence includes which capability, Appendix B) — check those in the guide or on Microsoft Learn.",
+    "copilot-studio": "Read in full: purchasing options and prices, harness rules, entitlement footnotes. Copilot Credit consumption rates are not in this guide (they are in Microsoft's Copilot Credits Guide and on Learn).",
+    "dynamics-365": "Headline per-user list prices and one attach rule only. Not captured: base/attach rules in general, Team Members, capacity, add-ons, and each app's entitlements."
+  },
+  "guides": {
+    "power-platform": {
+      "name": "Microsoft Power Platform Licensing Guide",
+      "url": "https://go.microsoft.com/fwlink/?linkid=2085130",
+      "pricing": "USD estimated retail price, per month, billed annually",
+      "edition": "December 2026",
+      "lastModified": "Tue, 01 Dec 2026 00:36:25 GMT",
+      "sha256": "90af0bf5e28444f1009fd85d7568ef43eebb136749304492e90e733391f868c0"
+    },
+    "copilot-studio": {
+      "name": "Microsoft Copilot Studio Licensing Guide",
+      "url": "https://go.microsoft.com/fwlink/?linkid=2320995",
+      "pricing": "USD",
+      "edition": "December 2026",
+      "lastModified": "Tue, 01 Dec 2026 00:34:07 GMT",
+      "sha256": "6fdbd7adfb47a486e8f3f62536e0f28b5cc91a8d75b9eb34c76f949da21a24d4"
+    },
+    "dynamics-365": {
+      "name": "Microsoft Dynamics 365 Licensing Guide",
+      "url": "https://go.microsoft.com/fwlink/?LinkId=866544",
+      "pricing": "USD, per month, billed annually",
+      "edition": "December 2026",
+      "lastModified": "Tue, 01 Dec 2026 00:36:27 GMT",
+      "sha256": "bdfb7eba7690974d477e89b081a8a343f3c9016cf27ea68f96f110c3391b9cd7"
+    }
+  },
+  "facts": [
+    {
+      "id": "power-apps-premium-price",
+      "topic": "Power Apps",
+      "kind": "price",
+      "guide": "power-platform",
+      "where": "Power Apps licensing overview table",
+      "claim": "Power Apps Premium lists at $20 per user/month, or $12 per user/month with 2,000 or more new per-user licences.",
+      "evidence": [
+        [
+          "Power Apps Premium",
+          "$20 per user/month"
+        ],
+        [
+          "$12 per user/month",
+          "2,000+"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-apps-premium-entitlement",
+      "topic": "Power Apps",
+      "kind": "entitlement",
+      "guide": "power-platform",
+      "where": "Power Apps Premium",
+      "claim": "Power Apps Premium lets a licensed user run unlimited custom apps and access unlimited Power Pages websites.",
+      "evidence": [
+        [
+          "Power Apps Premium",
+          "unlimited custom applications",
+          "unlimited Power Pages websites"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-apps-per-app-payg-price",
+      "topic": "Power Apps",
+      "kind": "price",
+      "guide": "power-platform",
+      "where": "Power Apps licensing overview table",
+      "claim": "The Power Apps per app pay-as-you-go meter lists at $10 per active user, per app, per month.",
+      "evidence": [
+        [
+          "Power Apps per app",
+          "$10 per active"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-apps-per-app-meter-definition",
+      "topic": "Power Apps",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Power Apps per app pay-as-you-go meter",
+      "claim": "The per app meter counts unique active users who open one pay-as-you-go enabled app in an environment at least once in a month; it covers one app.",
+      "evidence": [
+        [
+          "per app meter",
+          "unique, active users",
+          "one or more times in a month"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-apps-per-app-subscription-ended",
+      "topic": "Power Apps",
+      "kind": "change",
+      "guide": "power-platform",
+      "where": "Change log; product licensing list",
+      "claim": "The guide lists Power Apps per app only as a pay-as-you-go meter; its change log records the per app end of sale.",
+      "evidence": [
+        [
+          "Power Apps per app End of Sale"
+        ],
+        [
+          "Power Apps per app meter"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-apps-in-dynamics-context",
+      "topic": "Power Apps",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Power Apps use rights included with Dynamics 365 licenses",
+      "claim": "Power Apps rights that come with a Dynamics 365 licence may only be used within the context of, and in the same environment as, the licensed Dynamics 365 application.",
+      "evidence": [
+        [
+          "Dynamics 365 licenses must be only within the context",
+          "environment as the licensed Dynamics 365 application"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "dynamics-professional-no-power-apps",
+      "topic": "Power Apps",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Power Apps licensing overview table, footnote",
+      "claim": "Dynamics 365 Professional licences carry no use rights for Power Apps or Power Pages.",
+      "evidence": [
+        [
+          "Dynamics 365 Pro does not have use rights for Power Apps or Power Pages"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-apps-basic",
+      "topic": "Power Apps",
+      "kind": "entitlement",
+      "guide": "power-platform",
+      "where": "Power Apps Basic",
+      "claim": "Power Apps Basic is the limited right included with select Microsoft 365 and Office 365 licences: customising and extending Microsoft 365, and Microsoft Teams only.",
+      "evidence": [
+        [
+          "Power Apps Basic",
+          "Microsoft Teams only"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-apps-flows-no-rpa",
+      "topic": "Power Apps",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Power Apps licensing overview table, footnote",
+      "claim": "The Power Automate rights included with Power Apps do not include RPA; that needs Power Automate Premium.",
+      "evidence": [
+        [
+          "Power Automate use rights included with Power Apps don't include RPA"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-apps-copilot-needs-both",
+      "topic": "Power Apps",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Power Apps licensing overview table, footnote",
+      "claim": "In-app Copilot assistance and Microsoft Copilot agents inside Power Apps need both a Power Apps Premium licence and a Microsoft Copilot licence.",
+      "evidence": [
+        [
+          "Power Apps Premium USL and a Microsoft Copilot USL"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-apps-managed-runtime",
+      "topic": "Power Apps",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Power Apps Premium",
+      "claim": "Hosting and running apps on the Copilot Managed Runtime host is included with Power Apps Premium within its request limits; usage beyond them is billed at 0.1 Copilot Credits per API call.",
+      "evidence": [
+        [
+          "Copilot Managed Runtime",
+          "0.1 Copilot Credits per API call"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-apps-agentic-authoring",
+      "topic": "Power Apps",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Power Apps licensing overview, footnote",
+      "claim": "Agentic authoring, such as building or updating Power Apps in Copilot Cowork, is not included in Power Apps licences and is billed through Copilot Credits.",
+      "evidence": [
+        [
+          "Agentic authoring experiences",
+          "are not included in Power Apps licenses"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-automate-premium-price",
+      "topic": "Power Automate",
+      "kind": "price",
+      "guide": "power-platform",
+      "where": "Power Automate licensing overview table",
+      "claim": "Power Automate Premium lists at $15 per user/month.",
+      "evidence": [
+        [
+          "Premium",
+          "$15 per user/month"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-automate-premium-entitlement",
+      "topic": "Power Automate",
+      "kind": "entitlement",
+      "guide": "power-platform",
+      "where": "Power Automate Premium",
+      "claim": "Power Automate Premium covers unlimited cloud flows and desktop flows in attended mode (one bot), with 50 MB of Process Mining data per licence, pooled to at most 100 GB per tenant.",
+      "evidence": [
+        [
+          "Power Automate Premium",
+          "attended mode"
+        ],
+        [
+          "50 MB per user license, up to 100 GB per tenant"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-automate-process-price",
+      "topic": "Power Automate",
+      "kind": "price",
+      "guide": "power-platform",
+      "where": "Power Automate licensing overview table",
+      "claim": "Power Automate Process lists at $150 per bot/month.",
+      "evidence": [
+        [
+          "Process",
+          "$150 per bot/month"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-automate-hosted-process-price",
+      "topic": "Power Automate",
+      "kind": "price",
+      "guide": "power-platform",
+      "where": "Power Automate licensing overview table",
+      "claim": "Power Automate Hosted Process lists at $215 per bot/month and includes one Microsoft-hosted machine.",
+      "evidence": [
+        [
+          "Hosted Process",
+          "$215 per bot/month"
+        ],
+        [
+          "Each Hosted Process license provides capacity for a single Microsoft hosted machine"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-automate-process-mining-price",
+      "topic": "Power Automate",
+      "kind": "price",
+      "guide": "power-platform",
+      "where": "Power Automate licensing overview table; Process Mining add-on",
+      "claim": "The Process Mining add-on lists at $5,000 per 100 GB of data stored per month and needs Power Automate Premium as its base licence.",
+      "evidence": [
+        [
+          "Mining",
+          "$5,000 per"
+        ],
+        [
+          "Qualifying base license",
+          "Power Automate Premium"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-automate-per-flow-price",
+      "topic": "Power Automate",
+      "kind": "price",
+      "guide": "power-platform",
+      "where": "Power Automate licensing overview table; Power Automate per flow",
+      "claim": "Power Automate per flow lists at $100 per flow/month with a minimum purchase of 5.",
+      "evidence": [
+        [
+          "Per flow",
+          "$100 per"
+        ],
+        [
+          "Power Automate per flow",
+          "Minimum initial purchase",
+          "5 units"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-automate-per-user-price",
+      "topic": "Power Automate",
+      "kind": "price",
+      "guide": "power-platform",
+      "where": "Power Automate licensing overview table",
+      "claim": "Power Automate per user lists at $15 per user/month.",
+      "evidence": [
+        [
+          "Per user",
+          "$15 per"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-automate-unattended-addon-price",
+      "topic": "Power Automate",
+      "kind": "price",
+      "guide": "power-platform",
+      "where": "Power Automate licensing overview table; unattended RPA add-on",
+      "claim": "The unattended RPA add-on lists at $150 per bot/month; its qualifying base licences are Power Automate Premium and Power Automate per flow.",
+      "evidence": [
+        [
+          "Unattended",
+          "$150 per"
+        ],
+        [
+          "Qualifying base licenses",
+          "Power Automate Premium, Power Automate per"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-automate-unattended-needs-bot-licence",
+      "topic": "Power Automate",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Power Automate Premium; Power Automate Process",
+      "claim": "A Premium user licence covers attended RPA only. Unattended automation needs a bot licence: Process, Hosted Process, or the unattended RPA add-on.",
+      "evidence": [
+        [
+          "unattended scenario requires"
+        ],
+        [
+          "Power Automate Process license can be used to license a single autonomous bot"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-automate-bot-licences-per-environment",
+      "topic": "Power Automate",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Power Automate offer summaries, footnotes",
+      "claim": "Process, Hosted Process, per flow and unattended add-on licences are per environment: deploying the same bot or process in another environment needs another licence.",
+      "evidence": [
+        [
+          "Per environment/month",
+          "additional license is required",
+          "different environment"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-automate-top-level-flows",
+      "topic": "Power Automate",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Power Automate Process; Power Automate per flow",
+      "claim": "With Process and per flow licensing, every top-level flow is licensed individually; flows used only as child flows need no licence of their own.",
+      "evidence": [
+        [
+          "Every top-level flow needs to be licensed individually"
+        ],
+        [
+          "do not need to be additionally licensed"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-automate-unattended-needs-m365-unattended",
+      "topic": "Power Automate",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Power Automate Hosted Process",
+      "claim": "Anything an unattended bot accesses must be licensed separately; a bot using Windows or Office also needs the Microsoft 365 Unattended License.",
+      "evidence": [
+        [
+          "Any services or applications the unattended bot accesses must be licensed separately"
+        ],
+        [
+          "Unattended License must"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-automate-app-context",
+      "topic": "Power Automate",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Power Automate use rights included with Power Apps licenses",
+      "claim": "Flows covered by a Power Apps licence must stay in the app's context (its data sources, or the app's own trigger or action). A flow unrelated to the app needs a full Power Automate licence.",
+      "evidence": [
+        [
+          "If the flow is isolated",
+          "full Power Automate",
+          "license will need to be purchased"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-automate-dynamics-context",
+      "topic": "Power Automate",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Power Automate use rights included with Dynamics 365 licenses",
+      "claim": "Flows covered by a Dynamics 365 licence must stay in the context of that Dynamics 365 application; otherwise full Power Automate licences are needed.",
+      "evidence": [
+        [
+          "embedded flow is not within the context of the Dynamics 365 application"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-automate-windows-rights",
+      "topic": "Power Automate",
+      "kind": "entitlement",
+      "guide": "power-platform",
+      "where": "Power Automate use rights included with Windows licenses",
+      "claim": "Select Windows licences include attended desktop automation through Power Automate Desktop only: no cloud flows, connectors, orchestration, sharing or ALM.",
+      "evidence": [
+        [
+          "Power Automate use rights are included with select Windows licenses"
+        ],
+        [
+          "Via Power Automate desktop only"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-automate-schedule-frequency",
+      "topic": "Power Automate",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Power Automate Process",
+      "claim": "Scheduled flows may trigger as often as every minute whatever the licence; the only frequency limits are the connector's.",
+      "evidence": [
+        [
+          "Scheduled flows may be configured to trigger every minute, irrespective of license type"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-pages-authenticated-pricing",
+      "topic": "Power Pages",
+      "kind": "price",
+      "guide": "power-platform",
+      "where": "Power Pages Authenticated user capacity packs",
+      "claim": "Power Pages authenticated users are sold in packs of 100 users per site per month, at $200, $75 or $50 a pack by tier (the higher tiers need minimum purchases of 100 and 1,000 packs).",
+      "evidence": [
+        [
+          "Authenticated user capacity packs",
+          "$200/pack",
+          "$75/pack",
+          "$50/pack"
+        ],
+        [
+          "100 users per capacity pack"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-pages-anonymous-pricing",
+      "topic": "Power Pages",
+      "kind": "price",
+      "guide": "power-platform",
+      "where": "Power Pages Anonymous user capacity packs",
+      "claim": "Power Pages anonymous users are sold in packs of 500 users per site per month, at $75, $37.50 or $25 a pack by tier (the higher tiers need minimum purchases of 20 and 200 packs).",
+      "evidence": [
+        [
+          "Anonymous user capacity packs",
+          "$75/pack",
+          "$37.50/pack",
+          "$25/pack"
+        ],
+        [
+          "500 users per capacity"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-pages-payg-price",
+      "topic": "Power Pages",
+      "kind": "price",
+      "guide": "power-platform",
+      "where": "Power Pages licensing overview table",
+      "claim": "Power Pages pay-as-you-go meters list at $4 per authenticated user and $0.30 per anonymous user, per site per month.",
+      "evidence": [
+        [
+          "$4 per user",
+          "$0.30 per user"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-pages-capacity-rules",
+      "topic": "Power Pages",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Power Pages user subscriptions",
+      "claim": "Power Pages capacity is assigned to an environment and must cover the unique users of each site in the month; unused capacity does not carry over.",
+      "evidence": [
+        [
+          "capacity does not carry over to the next month"
+        ],
+        [
+          "capacity needs to be assigned",
+          "to an environment"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-pages-subscription-not-in-payg",
+      "topic": "Power Pages",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Power Pages pay-as-you-go meters",
+      "claim": "Power Pages subscription licences cannot be used in a pay-as-you-go environment.",
+      "evidence": [
+        [
+          "Power Pages subscription licenses cannot be used in a pay-as-you-go environment"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-pages-included-rights",
+      "topic": "Power Pages",
+      "kind": "entitlement",
+      "guide": "power-platform",
+      "where": "Power Pages use rights included with Power Apps and Dynamics 365 licenses",
+      "claim": "Power Apps Premium includes unlimited Power Pages websites; Dynamics 365 Enterprise and Premium apps include sites that map to the same environment as the licensed application, with restricted-table rules still applying.",
+      "evidence": [
+        [
+          "Power Pages use rights within Power Apps and Dynamics 365 Enterprise Apps are limited to the same"
+        ],
+        [
+          "Unlimited Power Apps and Power Pages websites"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "dataverse-default-capacity-power-apps",
+      "topic": "Dataverse",
+      "kind": "capacity",
+      "guide": "power-platform",
+      "where": "Dataverse default and accrued subscription capacity entitlements",
+      "claim": "With Power Apps Premium the tenant's default Dataverse capacity table shows 20 GB Database, 20 GB File and 2 GB Log, plus 250 MB Database and 2 GB File accrued per licence. The guide's worked example still uses 10 GB default Database, so confirm the default on Microsoft Learn before quoting it.",
+      "evidence": [
+        [
+          "Power Apps Premium",
+          "Default",
+          "Accrued",
+          "20 GB",
+          "250 MB"
+        ],
+        [
+          "will receive 10 GB of default Dataverse Database capacity"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "dataverse-default-once-per-tenant",
+      "topic": "Dataverse",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Dataverse default and accrued subscription capacity entitlements",
+      "claim": "Default capacity is granted once per tenant by the first qualifying subscription; later subscriptions add accrued capacity, not more default.",
+      "evidence": [
+        [
+          "Additional subscriptions do not add to the tenant's default capacity"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "dataverse-capacity-pooled",
+      "topic": "Dataverse",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Dataverse default and accrued subscription capacity entitlements",
+      "claim": "Dataverse Database, File and Log capacity is accrued across the tenant and shared by all workloads.",
+      "evidence": [
+        [
+          "capacity is accrued across the tenant and shared amongst relevant application workloads"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "dataverse-addon-pricing",
+      "topic": "Dataverse",
+      "kind": "price",
+      "guide": "power-platform",
+      "where": "Dataverse capacity add-ons",
+      "claim": "Dataverse capacity add-ons, per GB per month: Database $40 (Tier 2 $30), File $2, Log $10. Minimum quantities are in the guide's table.",
+      "evidence": [
+        [
+          "Dataverse Database capacity add-on",
+          "$40/month"
+        ],
+        [
+          "Tier 2 add-on",
+          "$30/month"
+        ],
+        [
+          "Dataverse File capacity add-on",
+          "$2/month"
+        ],
+        [
+          "Dataverse Log capacity add-on",
+          "$10/month"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "dataverse-payg-pricing",
+      "topic": "Dataverse",
+      "kind": "price",
+      "guide": "power-platform",
+      "where": "Dataverse capacity meters",
+      "claim": "In a pay-as-you-go environment, Dataverse meters list per GB per month at $48 Database, $2.40 File and $12 Log, beyond a one-time 1 GB Database and 1 GB File per environment.",
+      "evidence": [
+        [
+          "Dataverse Database capacity",
+          "$48/month"
+        ],
+        [
+          "$2.40/month"
+        ],
+        [
+          "$12/month"
+        ],
+        [
+          "one-time entitlement of 1 GB"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "managed-environments-licensing",
+      "topic": "Managed Environments",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Managed Environments",
+      "claim": "Once Managed Environments is on, all active usage in that environment needs a standalone licence or pay-as-you-go meter. Use rights included with Dynamics 365 or Microsoft 365 licences do not satisfy this.",
+      "evidence": [
+        [
+          "When Managed Environments is activated in an environment, all active usage requires one of these"
+        ],
+        [
+          "do not satisfy this requirement"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "managed-environments-payg-scope",
+      "topic": "Managed Environments",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Managed Environments",
+      "claim": "The per app and Power Pages pay-as-you-go meters satisfy the Managed Environments requirement for their own workloads only; flows there need standalone Power Automate licences.",
+      "evidence": [
+        [
+          "Power Automate flow usage requires standalone Power Automate licenses"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "multiplexing",
+      "topic": "Compliance",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Multiplexing",
+      "claim": "Multiplexing does not reduce the licences needed: anyone who inputs, queries or views data through Power Platform, directly or indirectly, must be licensed.",
+      "evidence": [
+        [
+          "Multiplexing does not reduce the number of subscription licenses"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "external-users",
+      "topic": "Compliance",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Licensing Requirements for External Users",
+      "claim": "External users must be licensed too. They are people who are not employees, nor contractors or agents who typically work more than 30 hours a week or on site every working day.",
+      "evidence": [
+        [
+          "External users must be appropriately licensed"
+        ],
+        [
+          "more than 30 hours on average per week"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "premium-connectors",
+      "topic": "Connectors",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Appendix A: Terminology",
+      "claim": "Premium tier connectors require Power Platform premium licences; standard tier connectors are typically included with base licences. Which connector is which tier is on Microsoft Learn's connector lists, not in the guide.",
+      "evidence": [
+        [
+          "Premium tier connectors",
+          "require Power Platform premium licenses"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "business-application-tools-credits",
+      "topic": "Copilot Credits",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Business Application tools, including Model Context Protocol (MCP)",
+      "claim": "Using Business Application tools, including MCP servers over Power Platform, Dataverse and Dynamics 365, consumes Copilot Credits through usage-based billing, on top of the licences for the underlying data.",
+      "evidence": [
+        [
+          "Usage of Business Application tools consumes Copilot Credits"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "ai-builder-end-of-sale",
+      "topic": "AI Builder",
+      "kind": "change",
+      "guide": "power-platform",
+      "where": "Change log",
+      "claim": "The change log records AI Builder's end of sale, with entitlements on existing Power Apps, Power Automate and Dynamics 365 licences remaining available until 1 November 2026.",
+      "evidence": [
+        [
+          "AI Builder End of Sale"
+        ],
+        [
+          "available until November 1, 2026"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "developer-plan-deprecated",
+      "topic": "Environments",
+      "kind": "change",
+      "guide": "power-platform",
+      "where": "Change log",
+      "claim": "The change log records the Developer Plan for Power Apps, Power Automate and Dataverse as deprecated.",
+      "evidence": [
+        [
+          "Developer Plan for Power Apps, Power Automate"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "dataverse-for-teams-deprecated",
+      "topic": "Environments",
+      "kind": "change",
+      "guide": "power-platform",
+      "where": "Change log",
+      "claim": "The change log records Dataverse for Teams as deprecated.",
+      "evidence": [
+        [
+          "Dataverse for Teams deprecated"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "professional-direct-support-price",
+      "topic": "Support",
+      "kind": "price",
+      "guide": "power-platform",
+      "where": "Power Platform Service Support",
+      "claim": "Professional Direct Support for Dynamics 365 and Power Platform lists at $9 per user/month.",
+      "evidence": [
+        [
+          "ProDirect Support",
+          "$9"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "power-platform-pricing-terms",
+      "topic": "Pricing terms",
+      "kind": "rule",
+      "guide": "power-platform",
+      "where": "Using This Guide; closing notice",
+      "claim": "Prices in the Power Platform guide are US dollar estimated retail prices, per month billed annually, and subject to change; resellers set their own prices.",
+      "evidence": [
+        [
+          "All pricing is USD ERP and subject to change"
+        ],
+        [
+          "Prices for licenses acquired through Microsoft resellers are determined by the reseller"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-credit-payg-price",
+      "topic": "Copilot Studio",
+      "kind": "price",
+      "guide": "copilot-studio",
+      "where": "Microsoft Copilot Studio Pay-As-You-Go Copilot Credit",
+      "claim": "Pay-as-you-go Copilot Credits list at $0.01 per credit, billed in arrears.",
+      "evidence": [
+        [
+          "Pricing: $0.01/Copilot Credit"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-studio-capacity-pack-price",
+      "topic": "Copilot Studio",
+      "kind": "price",
+      "guide": "copilot-studio",
+      "where": "Microsoft Copilot Studio License (Capacity pack)",
+      "claim": "A Copilot Studio capacity pack is 25,000 Copilot Credits a month at $200 per pack/month billed annually, rising to $250 from 1 January 2027.",
+      "evidence": [
+        [
+          "$200* per capacity pack/month"
+        ],
+        [
+          "1 capacity pack = 25,000 Copilot Credits"
+        ],
+        [
+          "Effective January 1, 2027, the price will increase to $250"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-credits-monthly-enforcement",
+      "topic": "Copilot Studio",
+      "kind": "rule",
+      "guide": "copilot-studio",
+      "where": "Capacity enforcement",
+      "claim": "Purchased Copilot Studio capacity is enforced monthly and unused credits do not carry over; usage over purchased capacity leads to technical enforcement, including service denial.",
+      "evidence": [
+        [
+          "unused Copilot Credits do not carry"
+        ],
+        [
+          "Technical enforcement (including service denial)"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-credit-prepurchase-plan",
+      "topic": "Copilot Studio",
+      "kind": "price",
+      "guide": "copilot-studio",
+      "where": "Copilot Credit Pre-Purchase Plan (P3)",
+      "claim": "The Copilot Credit Pre-Purchase Plan is a one-year, pay-upfront pool of credits with tiered discounts from 5% at 300,000 credits to 20% at 300,000,000; the guide says the tiered discounts stop applying from 1 January 2027.",
+      "evidence": [
+        [
+          "Copilot Credit Pre-Purchase Plan (P3) Pricing Tiers",
+          "300,000",
+          "5%"
+        ],
+        [
+          "300,000,000",
+          "20%"
+        ],
+        [
+          "Effective January 1, 2027, the tiered discounts shown above will no longer apply"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "agent-prepurchase-plan",
+      "topic": "Copilot Studio",
+      "kind": "price",
+      "guide": "copilot-studio",
+      "where": "Microsoft Agent Pre-Purchase Plan (P3)",
+      "claim": "The Microsoft Agent Pre-Purchase Plan sells Agent Commit Units: one ACU is $1 of usage, equal to 100 Copilot Credits, with discounts of 5%, 10% and 15% at 20,000, 100,000 and 500,000 ACUs.",
+      "evidence": [
+        [
+          "Each ACU is worth $1",
+          "100 Copilot Credits"
+        ],
+        [
+          "20,000",
+          "5%"
+        ],
+        [
+          "500,000",
+          "15%"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-studio-maker-access",
+      "topic": "Copilot Studio",
+      "kind": "rule",
+      "guide": "copilot-studio",
+      "where": "How to Pay for Microsoft Copilot Studio",
+      "claim": "Makers need no paid licence of their own: with pay-as-you-go or a pre-purchase plan they need the Copilot Studio Author role, and with capacity packs a $0 Copilot Studio User License.",
+      "evidence": [
+        [
+          "Copilot Studio Author role is required"
+        ],
+        [
+          "Copilot Studio User License ($0) is required"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-studio-m365-copilot-runtime",
+      "topic": "Copilot Studio",
+      "kind": "entitlement",
+      "guide": "copilot-studio",
+      "where": "Microsoft Copilot Studio Entitlements, footnote",
+      "claim": "Employee-facing runtime use of Copilot Studio agents in Microsoft channels is included in the Microsoft Copilot user licence when the agent runs under a licensed user's authenticated identity.",
+      "evidence": [
+        [
+          "included in the Microsoft Copilot USL when the agent is operating under the authenticated identity"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-studio-harness-credits",
+      "topic": "Copilot Studio",
+      "kind": "rule",
+      "guide": "copilot-studio",
+      "where": "Harness utilization of Copilot Credits",
+      "claim": "The Microsoft Copilot harness consumes Copilot Credits during creation and at runtime; the Customer conversation harness at runtime; the Standard harness by the features and capabilities used.",
+      "evidence": [
+        [
+          "Microsoft Copilot harness consume Copilot Credits",
+          "during creation and runtime execution"
+        ],
+        [
+          "Customer conversation harness consume Copilot Credits",
+          "during runtime execution"
+        ],
+        [
+          "Standard harness consume Copilot Credits based on the",
+          "features and capabilities used"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-studio-maker-llm-credits",
+      "topic": "Copilot Studio",
+      "kind": "rule",
+      "guide": "copilot-studio",
+      "where": "Microsoft Copilot Studio Entitlements, footnote",
+      "claim": "LLM-powered maker experiences (natural-language authoring, evaluation, preview) consume Copilot Credits; manual, non-LLM configuration does not.",
+      "evidence": [
+        [
+          "Manual, non-LLM configuration does not require Copilot Credits"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-studio-voice-credits",
+      "topic": "Copilot Studio",
+      "kind": "rule",
+      "guide": "copilot-studio",
+      "where": "Microsoft Copilot Studio Entitlements, footnote",
+      "claim": "Voice agents consume Copilot Credits by total call length, to the nearest second.",
+      "evidence": [
+        [
+          "Voice agents consume Copilot Credits based on total call length"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-studio-dataverse-default",
+      "topic": "Copilot Studio",
+      "kind": "capacity",
+      "guide": "copilot-studio",
+      "where": "Dataverse default subscription capacity entitlements",
+      "claim": "Copilot Studio's default Dataverse capacity per tenant is 15 GB Database, 20 GB File and 2 GB Log.",
+      "evidence": [
+        [
+          "Dataverse Database 15 GB, Dataverse File 20 GB, Dataverse Log 2 GB"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-studio-flow-requests",
+      "topic": "Copilot Studio",
+      "kind": "entitlement",
+      "guide": "power-platform",
+      "where": "Power Automate licensing overview table, footnote",
+      "claim": "A Copilot Studio capacity subscription includes cloud flow usage of up to 250,000 Power Platform Requests a day at tenant level; cloud flows do not consume Copilot Credits capacity.",
+      "evidence": [
+        [
+          "250,000 Power Platform Requests per day"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-credits-macc",
+      "topic": "Copilot Studio",
+      "kind": "rule",
+      "guide": "copilot-studio",
+      "where": "How to Pay for Microsoft Copilot Studio",
+      "claim": "Pay-as-you-go and pre-purchase Copilot Credits decrement a Microsoft Azure Consumption Commitment (MACC) but are not Azure Prepayment eligible.",
+      "evidence": [
+        [
+          "Consumption Commitment (MACC)"
+        ],
+        [
+          "not Azure Prepayment eligible"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "ai-flex-plan",
+      "topic": "Copilot Studio",
+      "kind": "rule",
+      "guide": "copilot-studio",
+      "where": "AI Flex Plan",
+      "claim": "The AI Flex Plan is a one-year or three-year monetary commitment that can fund Copilot Credits alongside Microsoft Foundry, GitHub AI and Security Copilot, sold through the Microsoft Customer Agreement for Enterprise.",
+      "evidence": [
+        [
+          "AI Flex Plan",
+          "three-year term"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "copilot-studio-pricing-terms",
+      "topic": "Pricing terms",
+      "kind": "rule",
+      "guide": "copilot-studio",
+      "where": "Using This Guide",
+      "claim": "Prices in the Copilot Studio guide are in US dollars and subject to change.",
+      "evidence": [
+        [
+          "All pricing is U.S. dollars (USD) and subject to change"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "dynamics-sales-prices",
+      "topic": "Dynamics 365",
+      "kind": "price",
+      "guide": "dynamics-365",
+      "where": "Dynamics 365 Sales Entitlements",
+      "claim": "Dynamics 365 Sales lists per user/month at $65 Professional, $105 Enterprise and $150 Premium.",
+      "evidence": [
+        [
+          "Dynamics 365 Sales Entitlements",
+          "$65 per user",
+          "$105 per user/month",
+          "$150 per user/month"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "dynamics-customer-service-prices",
+      "topic": "Dynamics 365",
+      "kind": "price",
+      "guide": "dynamics-365",
+      "where": "Dynamics 365 Customer Service Entitlements",
+      "claim": "Dynamics 365 Customer Service lists per user/month at $50 Professional, $105 Enterprise and $195 Premium.",
+      "evidence": [
+        [
+          "Dynamics 365 Customer Service Entitlements",
+          "$50 per user/month",
+          "$105 per user/month",
+          "$195 per user/month"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "dynamics-field-service-prices",
+      "topic": "Dynamics 365",
+      "kind": "price",
+      "guide": "dynamics-365",
+      "where": "Dynamics 365 Field Service Entitlements",
+      "claim": "Dynamics 365 Field Service lists at $105 per user/month, and Field Service Contractor at $50.",
+      "evidence": [
+        [
+          "Dynamics 365 Field Service Entitlements",
+          "$105 per user/month",
+          "$50 per user/month"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "dynamics-finance-prices",
+      "topic": "Dynamics 365",
+      "kind": "price",
+      "guide": "dynamics-365",
+      "where": "Dynamics 365 Finance Entitlements",
+      "claim": "Dynamics 365 Finance lists at $210 per user/month and Finance Premium at $300.",
+      "evidence": [
+        [
+          "Dynamics 365 Finance Entitlements",
+          "$210 per user/month",
+          "$300 per user/month"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "dynamics-supply-chain-prices",
+      "topic": "Dynamics 365",
+      "kind": "price",
+      "guide": "dynamics-365",
+      "where": "Dynamics 365 Supply Chain Management Entitlements",
+      "claim": "Dynamics 365 Supply Chain Management lists at $210 per user/month and Supply Chain Management Premium at $300.",
+      "evidence": [
+        [
+          "Dynamics 365 Supply Chain Management Entitlements",
+          "$210 per user/month",
+          "$300 per user/month"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "dynamics-business-central-prices",
+      "topic": "Dynamics 365",
+      "kind": "price",
+      "guide": "dynamics-365",
+      "where": "Dynamics 365 Business Central Entitlements",
+      "claim": "Dynamics 365 Business Central lists per user/month at $80 Essentials and $110 Premium.",
+      "evidence": [
+        [
+          "Dynamics 365 Business Central Entitlements",
+          "$80 per user/month",
+          "$110 per user/month"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "dynamics-project-hr-commerce-prices",
+      "topic": "Dynamics 365",
+      "kind": "price",
+      "guide": "dynamics-365",
+      "where": "Project Operations, Human Resources and Commerce Entitlements",
+      "claim": "Per user/month list prices: Dynamics 365 Project Operations $135, Human Resources $135, Commerce $210.",
+      "evidence": [
+        [
+          "Dynamics 365 Project Operations Entitlements",
+          "$135 per user/month"
+        ],
+        [
+          "Dynamics 365 Human Resources Entitlements",
+          "$135 per user/month"
+        ],
+        [
+          "Dynamics 365 Commerce Entitlements",
+          "$210 user/month"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "dynamics-contact-center-prices",
+      "topic": "Dynamics 365",
+      "kind": "price",
+      "guide": "dynamics-365",
+      "where": "Dynamics 365 Contact Center Entitlements",
+      "claim": "Dynamics 365 Contact Center lists per user/month at $95 for Digital, $95 for Voice and $110 for the bundle.",
+      "evidence": [
+        [
+          "Dynamics 365 Contact Center Entitlements",
+          "$95 per user/month",
+          "$110 per user/month"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "dynamics-customer-insights-price",
+      "topic": "Dynamics 365",
+      "kind": "price",
+      "guide": "dynamics-365",
+      "where": "Dynamics 365 Customer Insights Entitlements",
+      "claim": "Dynamics 365 Customer Insights lists at $1,700 per tenant/month.",
+      "evidence": [
+        [
+          "Dynamics 365 Customer Insights Entitlements",
+          "$1,700 per tenant/month"
+        ]
+      ],
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "dynamics-business-central-attach",
+      "topic": "Dynamics 365",
+      "kind": "price",
+      "guide": "dynamics-365",
+      "where": "Base and attach licensing",
+      "claim": "As an exception, users whose base licence is Business Central Premium can add Customer Service Enterprise, Field Service or Sales Enterprise at a $20 per user/month attach price.",
+      "evidence": [
+        [
+          "Business Central Premium as their base license",
+          "$20 user/month, billed annually attach price"
+        ]
+      ],
+      "verified": "2026-12-21"
+    }
+  ]
+}

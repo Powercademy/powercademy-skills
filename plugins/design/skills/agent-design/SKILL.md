@@ -102,6 +102,9 @@ writes the YAML; this step sets the principles it should follow.
 ## Step 4: Who pays, and roughly how much
 
 Estimate cost per conversation before building, and decide who carries it.
+For what a licence includes and what credits list at, use the
+`power-platform-licensing` skill — it answers from Microsoft's current
+licensing guides, with the edition.
 
 - **Microsoft 365 Copilot licensed users** in Microsoft 365 channels: standard
   harness agents, and agent flows they trigger through the agent, are covered.

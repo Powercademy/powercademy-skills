@@ -56,7 +56,8 @@ These come up on almost every control. The gotchas file has the detail.
   solution** through the normal ALM path.
 - **Check licensing before building, not after.** A component that calls an
   external service from the browser makes the app premium — confirm the
-  customer is licensed. A hard stop before production.
+  customer is licensed (the design plugin's `power-platform-licensing` skill
+  answers from Microsoft's current guides). A hard stop before production.
 - **The harness is not the real host.** "Works in the harness" is a render
   check, not proof. The real test is on a real form or view — and that check
   is exactly what browser automation is for. Building, packaging and

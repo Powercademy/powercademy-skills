@@ -38,12 +38,18 @@ layer opinions on top.
    plugin (`shared/microsoft-refs.md`), never scattered through skills.
    - Exception: a plugin that needs those mechanics in machine-readable form
      (install commands, version floors, package IDs) may add ONE JSON companion
-     beside it — currently only `plugins/workstation/shared/toolchain-manifest.json`.
+     beside it — currently `plugins/workstation/shared/toolchain-manifest.json`
+     and `plugins/design/shared/licensing-facts.json`.
      The rule is unchanged in spirit: one place per plugin for prose, one for
      data, nothing vendor-specific in SKILL.md bodies.
    - The toolchain manifest is the single source of truth for what gets
      installed and checked. Skills, `scripts/install.js` and the upstream watch
      read it; never duplicate its contents elsewhere.
+   - The licensing facts are the only licensing statements a skill may make
+     without verifying live. Every fact carries evidence checked against
+     Microsoft's licensing guides (`scripts/watch/licensing-watch.js`); they
+     change only through the `update-licensing-facts` repo skill, never by
+     hand-editing a price.
 
 3. **Trademark distance.** Never name anything in a way that implies Microsoft
    sponsorship. No "Copilot" in product or plugin names.
@@ -60,8 +66,9 @@ powercademy-skills/
 │       └── shared/               # refs incl. microsoft-refs.md
 │                                 # (workstation also: toolchain-manifest.json)
 ├── scripts/install.js            # bootstrapper
-├── scripts/watch/                # upstream watch (weekly CI)
+├── scripts/watch/                # upstream watch + licensing watch (weekly CI)
 ├── watch/upstream-snapshot.json  # accepted upstream baseline
+├── watch/licensing-snapshot.json # accepted licensing-guide baseline
 ├── evals/                        # test cases (post-v1)
 ├── CHANGELOG.md
 └── README.md

@@ -71,6 +71,9 @@ jobs:
     if: github.event_name != 'push'
     runs-on: windows-latest
     timeout-minutes: 90
+    permissions:
+      contents: read
+      issues: write
     strategy:
       fail-fast: false
       matrix:
@@ -133,3 +136,11 @@ jobs:
         if: always() && steps.gate.outputs.run == 'true'
         run: |
           { echo "## Agent transcript — ${{ matrix.runtime }} (tail)"; echo '```'; tail -60 agent.md; echo '```'; cat verify.md; } >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+      - name: Tell someone if the agent run failed
+        if: failure() && steps.gate.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Agent test run failed (${{ matrix.runtime }})" --assignee HowdangPowercademy \
+            --body "The setup-workstation agent run failed in ${{ matrix.runtime }}. If the log shows an authentication error, the ${{ matrix.secret }} secret may have expired or hit its spend limit. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

@@ -5,9 +5,52 @@ servers, CLI commands, or file layouts. The skills state methodology; when it
 needs mechanics, it points here. If Microsoft renames something, this file is
 the only thing that changes.
 
-**Verified 2026-07-24; audit hand-off added 2026-11-17.**
+**Verified 2026-07-24; audit hand-off added 2026-11-17; licensing sources added 2026-12-21.**
 
 ---
+
+## Licensing sources (power-platform-licensing)
+
+Verified 2026-12-21. The facts themselves live in `licensing-facts.json`
+beside this file; this section says where they come from and where to verify
+what they don't cover.
+
+**The licensing guides** — Microsoft's stable links, each resolving to the
+current PDF. Microsoft Learn's licensing pages point to these as the complete
+and current terms:
+
+| Guide | Link |
+|---|---|
+| Power Platform Licensing Guide | `https://go.microsoft.com/fwlink/?linkid=2085130` |
+| Copilot Studio Licensing Guide | `https://go.microsoft.com/fwlink/?linkid=2320995` |
+| Dynamics 365 Licensing Guide | `https://go.microsoft.com/fwlink/?LinkId=866544` |
+
+Each guide carries its edition month on the cover and a change-log appendix.
+The guides are not the contract: the Product Terms and the customer's
+agreement govern.
+
+**Microsoft Learn, for what the guides leave out** (search with the Microsoft
+Learn MCP server):
+
+- *Licensing overview for Microsoft Power Platform* and *Power Apps licensing
+  FAQs* / *Power Platform licensing FAQs* (`/power-platform/admin/`) — worked
+  answers, enforcement dates, model-driven apps premium by default.
+- *List of all Premium tier connectors* and *List of all Standard tier
+  connectors* (`/connectors/connector-reference/`) — the tier of each
+  connector. Check per connector, on the day: tiers change.
+- *Requests limits and allocations* (`/power-platform/admin/api-request-limits-allocations`).
+- *Licensing for managed environments* (`/power-platform/admin/managed-environment-licensing`).
+- *Dataverse storage capacity* (`/power-platform/admin/capacity-storage`).
+- *Billing rates and management* for Copilot Credit rates per event (also in
+  the Agent design section below).
+
+**Prices in other currencies** — not in the guides. Microsoft's pricing pages
+per product and market (linked from each guide's *Pricing* section).
+
+**Inspecting a solution for licensing triggers** — the `dataverse` plugin's
+solution and metadata skills, `pac solution unpack`, and the flow definition
+from the `power-automate` plugin show which connectors, tables and component
+types a solution uses.
 
 ## Auditing an existing app — Power CAT
 
