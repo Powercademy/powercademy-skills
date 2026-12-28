@@ -139,6 +139,19 @@ msagent env select <environment-id>     # the user's own environment
 msagent auth who                        # who, and which environment
 ```
 
+**Power Automate connection sign-in** (`power-automate` plugin, verified
+2026-12-28 against 3.2.15). FlowAgent keeps its own sign-in for connections,
+separate from `az login`:
+
+1. **Check** with its `list_accounts` tool; it never opens a browser.
+   `effectiveConnectivityIdentity: null` with `accounts: []` means nothing is
+   saved. `whoami` passing doesn't prove this sign-in.
+2. **Sign in:** tell the user a Microsoft window is about to open and for which
+   account (`nextSignIn`), get their go-ahead, then call `list_connections`.
+   It waits for that window with no time limit and no message, so never call
+   it unannounced.
+3. **Confirm** with `list_accounts` again.
+
 **VS Code.** The Copilot Studio extension signs in from its side-bar panel. The
 Claude Code extension signs in from its panel (Spark icon in the editor
 toolbar). GitHub Copilot is built into VS Code: hover the Copilot icon in the

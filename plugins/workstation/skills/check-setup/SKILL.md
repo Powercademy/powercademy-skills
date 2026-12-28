@@ -1,7 +1,7 @@
 ---
 name: check-setup
 description: >
-  Diagnose and repair an existing Power Platform development toolchain - CLIs, auth profiles, agent runtimes, plugins, MCP wiring - finding what's broken, outdated or misconfigured, repairing it with consent, and ending with a readiness card. Trigger whenever the user says "check my setup", "is my setup ok", "something's broken", "doctor", "my auth is a mess", "which account am I signed in as", "why isn't pac working", "wrong tenant", "is anything out of date", "my plugins aren't loading", or hits any environment, tooling or authentication error while doing Power Platform work. Also trigger when another skill finds a tool that exists but doesn't work. For a fresh machine or adding a workload, setup-workstation runs instead - this skill checks and repairs what's already there. If the task is diagnosing or repairing the local toolchain, trigger. When in doubt, trigger.
+  Diagnose and repair an existing Power Platform development toolchain - CLIs, auth profiles, agent runtimes, plugins, MCP wiring - finding what's broken, outdated or misconfigured, repairing it with consent, and ending with a readiness card. Trigger whenever the user says "check my setup", "is my setup ok", "something's broken", "doctor", "my auth is a mess", "which account am I signed in as", "why isn't pac working", "wrong tenant", "is anything out of date", "my plugins aren't loading", "Power Automate keeps freezing on connections", or hits any environment, tooling or authentication error while doing Power Platform work. Also trigger when another skill finds a tool that exists but doesn't work. For a fresh machine or adding a workload, setup-workstation runs instead - this skill checks and repairs what's already there. If the task is diagnosing or repairing the local toolchain, trigger. When in doubt, trigger.
 ---
 
 # Check setup — diagnose and repair
@@ -76,6 +76,12 @@ This is where real users lose the most time. Surface it unprompted:
   highlighted), the Azure CLI account and, with the Copilot Studio workload, the
   Copilot Studio CLI (`msagent auth who`). Present a **connection card**: user,
   tenant, environment, profile name.
+- **Power Automate connections have their own sign-in.** The Azure sign-in
+  doesn't cover them, and when it's missing the flow tools wait silently on a
+  browser window. With the Power Automate plugin installed, run the check in
+  *Power Automate connection sign-in* in
+  `${PLUGIN_ROOT}/shared/microsoft-refs.md` and put the result on the
+  connection card. Missing → offer to complete it now, while the user is there.
 - **Is it the user's own environment?** `pac env who` must name an environment
   only they build in — never a shared or production one. If the name doesn't
   make that obvious, ask. An agent builds fast; pointed at a shared

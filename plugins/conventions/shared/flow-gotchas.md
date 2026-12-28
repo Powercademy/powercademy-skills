@@ -104,6 +104,10 @@ Seen on a client build: reopening and saving in the new designer rewrote compose
 Seen on a client build: an approval step driven through the flow tooling didn't behave, where the standard approval action did.
 → Use the standard approval action for human review. Test the reject path as well as the approve path — it's the one nobody runs.
 
+**The agent freezes on "listing connections" — no error, no output.**
+The flow tooling signs in to connections separately from the Azure sign-in it uses for flows. With no saved connection sign-in, the call opens a browser window and waits for it indefinitely; the "opening browser" notice goes to a log the agent never sees. "Who am I" checks still pass, because they report on the other sign-in. Trying again doesn't help: the retry queues behind the first call.
+→ Before the first connection call, run the check that never opens a browser (*Connection sign-in* in `microsoft-refs.md`). If no account is saved, tell the user before doing anything else, then sign in with them watching or list the connections through the Azure sign-in. If a call is already stuck, stop it and say why.
+
 **A flow the agent generated has steps the designer can't connect.**
 Connections and connection references are created per user; a generated definition can reference a connection the person running it doesn't own.
 → Check every connection reference resolves to a working connection before the first real run, and attach missing ones by hand rather than letting the run fail midway.
@@ -349,3 +353,4 @@ Append a one-line entry per session that added a gotcha, so patterns across buil
 
 - **2026-07 — Auto-record sweep (client build):** seeded this file. Descriptions truncating at 255 chars, Condition advanced-mode error, and the guest-mailbox blocker were the three that cost the most time.
 - **2026-11 — client workshop (AI-assisted delivery):** agent-built flows and the designer (validation lag on `sort()`, save-rewrites), approvals, and the AI-step patterns from a scheduled customer-report build. `sort()` verified against the workflow expression reference.
+- **2026-12 — agent-built notification flow:** the silent freeze on listing connections. Cause read from the flow tooling's own code (separate sign-in, no time limit on the wait); fallback listing tested in Bash and PowerShell.
