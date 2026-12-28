@@ -3,6 +3,26 @@
 All notable changes to this marketplace are documented here.
 Versioning follows [semver](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- **Licensing facts updated (licensing 0.1.2)** after Microsoft changed two
+  Learn pages: usage-based billing for Copilot Credits, and Copilot Studio
+  standard harness licensing. No prices or rates changed.
+  - Changed `copilot-usage-billed-services`: the list of services billed by
+    usage now also names Copilot Agents with Work IQ, Opal, Clipchamp video
+    creation, Teams consecutive interpretation and Intelligent Call
+    Delegation, Windows 365 Agent, the Sales Development agent, the Service
+    Agent (preview) and Microsoft's contact centre intelligence service.
+  - Added `copilot-studio-m365-spending-opt-in`: managing Copilot Studio
+    spending in the Microsoft 365 admin center is opt-in.
+  - Added `copilot-managed-runtime-build-and-run`: building and running
+    Copilot Managed Runtime apps are governed by separate spending policies.
+  - Added `copilot-cost-management-api`: the API reports credits, not money.
+  - Added `copilot-studio-payg-setting-does-not-block`: the pay-as-you-go
+    users setting grants access but doesn't revoke it.
+
 ## [0.25.1] — 2026-12-28
 
 ### Fixed

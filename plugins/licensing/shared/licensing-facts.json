@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "comment": "Licensing facts for the licensing plugin's skills (power-platform-licensing and copilot-licensing). Every fact is grounded in one of Microsoft's sources below — a licensing guide (PDF) or a Microsoft Learn page — and carries evidence: groups of short tokens (names, numbers and key phrases, never passages) that must appear close together in that source. scripts/watch/licensing-watch.js re-checks all of it against the live sources weekly and before any change is merged. A fact marked `manual` rests on something that can't be checked by text and is re-read by a person when its source changes. The skill may state only what is here or what it has just verified live. Prices are Microsoft's US dollar list prices in the named edition, before any discount or agreement. `coverage` says what is not here yet.",
-  "lastVerified": "2026-12-21",
+  "lastVerified": "2026-12-28",
   "coverage": {
     "power-platform": "Read in full: prices, entitlements stated in prose or numbers, cross-cutting rules, change log. Of the tick-mark tables, only the Microsoft 365, Office 365 and Windows rows of Appendix B are captured (as a fact a person checks); the Dynamics 365 rows and the per-licence capability ticks in the overview tables are not.",
     "copilot-studio": "Read in full: purchasing options and prices, harness rules, entitlement footnotes. Copilot Credit consumption rates are not in this guide; they come from the Copilot Credits Guide and the Learn rates page, both sources here.",
@@ -92,7 +92,7 @@
       "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing",
       "edition": "updated 2026-12-14",
       "lastModified": "2026-12-14",
-      "sha256": "e403cbc84845566d9503c96e59ef5141db41c43bb90e3e4b7cb14bee12126392"
+      "sha256": "22505cfae6f9ea48c4aa473c8c826e84cd95232669dc6735e076eaabdfde0e9a"
     },
     "learn-harness-billing": {
       "type": "learn",
@@ -122,9 +122,9 @@
       "type": "learn",
       "name": "Usage-based billing and cost management for Copilot Credits",
       "url": "https://learn.microsoft.com/en-us/copilot/plan/usage-based-billing-overview-copilot-credits",
-      "edition": "updated 2026-12-10",
-      "lastModified": "2026-12-10",
-      "sha256": "66bce8544b9d10db546144cd4a427ff553474502a1157413481f738b94f4cd03"
+      "edition": "updated 2026-12-22",
+      "lastModified": "2026-12-22",
+      "sha256": "54bd013b42c304737de8013bd2f81ac58ff8c8404117dee429a7140eb17e5835"
     }
   },
   "facts": [
@@ -2252,7 +2252,24 @@
           "Copilot Studio [trial license]"
         ]
       ],
-      "verified": "2026-12-21"
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "copilot-studio-payg-setting-does-not-block",
+      "topic": "Copilot Studio",
+      "kind": "rule",
+      "source": "learn-copilot-studio-licensing",
+      "where": "Get started in Copilot Studio",
+      "claim": "The 'Copilot Studio pay-as-you-go users' setting grants access but doesn't revoke access another licence gives. To stop someone authoring in Copilot Studio, remove them from the configured security group and also remove any Copilot Studio per-user, trial and Microsoft Copilot licences they hold.",
+      "evidence": [
+        [
+          "**Copilot Studio pay-as-you-go users** setting grants access",
+          "doesn't revoke access provided by another license",
+          "remove the user from the configured security group",
+          "per-user, trial, and Microsoft 365 Copilot licenses"
+        ]
+      ],
+      "verified": "2026-12-28"
     },
     {
       "id": "copilot-studio-trial-cannot-publish",
@@ -2267,7 +2284,7 @@
           "you can't publish the agent"
         ]
       ],
-      "verified": "2026-12-21"
+      "verified": "2026-12-28"
     },
     {
       "id": "copilot-licence-holders-not-charged-channels",
@@ -2285,7 +2302,7 @@
           "non-billed credits in consumption reports"
         ]
       ],
-      "verified": "2026-12-21"
+      "verified": "2026-12-28"
     },
     {
       "id": "copilot-studio-messages-became-credits",
@@ -2300,7 +2317,7 @@
           "changed from *messages* to *Copilot Credits*"
         ]
       ],
-      "verified": "2026-12-21"
+      "verified": "2026-12-28"
     },
     {
       "id": "copilot-credits-prepurchase-cccu",
@@ -2316,7 +2333,7 @@
           "Azure portal"
         ]
       ],
-      "verified": "2026-12-21"
+      "verified": "2026-12-28"
     },
     {
       "id": "copilot-licence-builds-copilot-harness",
@@ -2330,7 +2347,7 @@
           "A Microsoft 365 Copilot license lets you use Copilot Studio to build agents"
         ]
       ],
-      "verified": "2026-12-21"
+      "verified": "2026-12-28"
     },
     {
       "id": "harness-billing-start",
@@ -2515,7 +2532,7 @@
           "Cost management dashboard in the Microsoft 365 admin center"
         ]
       ],
-      "verified": "2026-12-21"
+      "verified": "2026-12-28"
     },
     {
       "id": "copilot-usage-billed-services",
@@ -2523,11 +2540,15 @@
       "kind": "rule",
       "source": "learn-copilot-usage-billing",
       "where": "Services managed by usage-based billing",
-      "claim": "Services under usage-based billing in the Microsoft 365 admin center include Cowork, Code and advanced work in SharePoint and OneDrive (each needing a Copilot licence), the Work IQ API, Copilot Managed Runtime, Teams Phone Agent, Autopilot, usage-billed models in Copilot Chat and Office, and Microsoft Copilot Studio.",
+      "claim": "Services under usage-based billing in the Microsoft 365 admin center include Cowork, Code and advanced work in SharePoint and OneDrive (each needing a Copilot licence), the Work IQ API, Copilot Agents with Work IQ, Copilot Managed Runtime, Teams Phone Agent, Autopilot, Opal, usage-billed models in Copilot Chat and Office, Copilot video creation in Clipchamp, consecutive interpretation and Intelligent Call Delegation in Teams, Microsoft Copilot Studio, Windows 365 Agent, the Sales Development agent, the Service Agent in Microsoft 365 (preview) and Microsoft's contact centre intelligence service (the page calls it Customer Center Intelligence). Microsoft says it will add more over time.",
       "evidence": [
         [
           "Services managed by usage-based billing",
           "Cowork (Copilot license required)"
+        ],
+        [
+          "Advanced work in SharePoint (Copilot license required)",
+          "Advanced work in OneDrive (Copilot license required)"
         ],
         [
           "Code (Copilot license required)"
@@ -2536,10 +2557,52 @@
           "Work IQ API for custom apps and agents"
         ],
         [
+          "| Copilot Managed Runtime |"
+        ],
+        [
+          "| Teams Phone Agent |"
+        ],
+        [
+          "| Copilot Agents with Work IQ |"
+        ],
+        [
+          "| Autopilot |"
+        ],
+        [
           "Models with usage-based billing in Copilot Chat and Office"
+        ],
+        [
+          "| Opal |"
+        ],
+        [
+          "Clipchamp: Copilot video creation"
+        ],
+        [
+          "Teams: Consecutive interpretation"
+        ],
+        [
+          "Teams: Intelligent Call Delegation"
+        ],
+        [
+          "| Microsoft Copilot Studio |"
+        ],
+        [
+          "Microsoft Customer Center Intelligence"
+        ],
+        [
+          "| Windows 365 Agent |"
+        ],
+        [
+          "| Sales Development agent |"
+        ],
+        [
+          "Service Agent in Microsoft 365 (preview)"
+        ],
+        [
+          "Microsoft will add more agents and services over time"
         ]
       ],
-      "verified": "2026-12-21"
+      "verified": "2026-12-28"
     },
     {
       "id": "spending-policies-auto-apply",
@@ -2553,7 +2616,57 @@
           "**Auto-apply new services** setting is enabled by default for spending policies"
         ]
       ],
-      "verified": "2026-12-21"
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "copilot-studio-m365-spending-opt-in",
+      "topic": "Copilot Credits",
+      "kind": "rule",
+      "source": "learn-copilot-usage-billing",
+      "where": "Setup and configuration",
+      "claim": "Managing Copilot Studio environment and agent spending in the Microsoft 365 admin center is opt-in. The Power Platform admin center controls keep applying until a Microsoft 365 spending policy covers that environment or agent.",
+      "evidence": [
+        [
+          "Copilot Studio environment and agent policies are opt-in",
+          "existing Power Platform admin center controls continue to apply",
+          "until a Microsoft 365 spending policy covers that scope"
+        ]
+      ],
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "copilot-managed-runtime-build-and-run",
+      "topic": "Copilot Credits",
+      "kind": "rule",
+      "source": "learn-copilot-usage-billing",
+      "where": "Services managed by usage-based billing",
+      "claim": "Building an app hosted on the Copilot Managed Runtime consumes Copilot Credits under the spending policies of the product it is built in. Running apps can have their own spending policies and credit allocations in the Microsoft 365 admin center, through the Copilot Managed Runtime service.",
+      "evidence": [
+        [
+          "Copilot Managed Runtime apps consumes Copilot Credits",
+          "in the product where you create the apps",
+          "For running apps",
+          "separate spending policies and credit allocations"
+        ]
+      ],
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "copilot-cost-management-api",
+      "topic": "Copilot Credits",
+      "kind": "rule",
+      "source": "learn-copilot-usage-billing",
+      "where": "Use Copilot Cost Management API",
+      "claim": "The Microsoft 365 Copilot Cost Management API, through Microsoft Graph, lets administrators manage spending policies and monitor tenant and user credit consumption. It reports credits only, not prices, invoices, currency costs or purchasing forecasts.",
+      "evidence": [
+        [
+          "Copilot Cost Management API",
+          "Microsoft Graph",
+          "tenant and user-level credit consumption",
+          "does not include pricing, invoices, currency costs, or purchasing forecasts"
+        ]
+      ],
+      "verified": "2026-12-28"
     }
   ]
 }

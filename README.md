@@ -159,7 +159,7 @@ built:
   the environment's data policies allow it. Then hands the build to
   Microsoft's Copilot Studio tooling.
 
-### licensing (0.1.1) — what it costs, and who pays
+### licensing (0.1.2) — what it costs, and who pays
 
 Licensing answers that are never from memory. Every statement comes from
 [facts](plugins/licensing/shared/licensing-facts.json) that each carry evidence
