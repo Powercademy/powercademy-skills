@@ -192,6 +192,10 @@ in `${PLUGIN_ROOT}/shared/microsoft-refs.md`.
   code), allowing for no subscriptions.
 - **Copilot Studio CLI** (Copilot Studio workload) — create a named profile,
   list environments, select theirs, confirm with `msagent auth who`.
+- **Power Automate connections** (Power Automate plugin) — a separate sign-in
+  the Azure one doesn't cover. Skip it and the first flow build freezes with no
+  message. The plugin's tools load after a restart, so `check-setup` completes
+  it then; tell the user to expect it.
 - **The apps** — the desktop app for their runtime, and in VS Code the Copilot
   Studio extension plus their agent (the Claude Code extension, or Copilot's
   built-in sign-in). Say where to click; you can't see their screen.

@@ -21,6 +21,9 @@ jobs:
       - name: Flow code formatter tests (conventions/format-flow-code)
         run: node scripts/test/format-flow-code.test.js
 
+      - name: Connection sign-in guard tests (conventions hook)
+        run: node scripts/test/connection-sign-in-guard.test.js
+
       - name: Licensing facts are sourced, and the watch logic works
         run: |
           node scripts/lint/lint-licensing-facts.js

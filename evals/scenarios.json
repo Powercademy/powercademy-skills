@@ -15,7 +15,8 @@
       "plugin": "workstation",
       "prompt": "pac isn't working and my auth profiles are a mess - check my setup and fix what's wrong",
       "alternates": [
-        "which account and tenant am I actually signed in as right now?"
+        "which account and tenant am I actually signed in as right now?",
+        "check my setup - Power Automate freezes whenever it lists my connections"
       ]
     },
     {

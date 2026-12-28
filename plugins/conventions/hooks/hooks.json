@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": ".*flowagent.*(list_connections|test_connection|fix_connection|delete_connection|pick_or_create_connection|resolve_refs|resolve_params|scaffold_flow|preflight_flow)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e 'const root=process.env.PLUGIN_ROOT||process.env.CLAUDE_PLUGIN_ROOT;if(root){require(require(process.argv[1]).join(root,process.argv[2])).main()}' node:path scripts/connection-sign-in-guard.js",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

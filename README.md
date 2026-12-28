@@ -72,7 +72,7 @@ Manual bootstrap, inside a Claude Code or Copilot CLI session:
 
 ## What's included
 
-### workstation (0.8.2) — start here
+### workstation (0.8.4) — start here
 
 The answer to "why is setting this up such a pain?" — the first thing you run,
 and the place you come back to when something breaks:
@@ -109,7 +109,7 @@ workflow proves it: clean Windows, macOS and Linux VMs run the bootstrap and
 the whole manifest, installing into both Claude Code and Copilot CLI, and
 weekly agent runs drive the real skill headless in each runtime.
 
-### conventions (0.10.0) — the rules
+### conventions (0.10.1) — the rules
 
 Applied before and while you build, whichever tool does the building. Each
 rule carries its reasoning:
@@ -127,7 +127,9 @@ rule carries its reasoning:
   editing flows that already run (renames, child-flow contracts, regression
   checks), designer quirks, expressions, Graph permissions, testing without
   the real system (write gates, dry-run guards). Applied alongside whichever
-  tool builds the flow — usually Microsoft's power-automate plugin.
+  tool builds the flow — usually Microsoft's power-automate plugin. Comes with
+  a guard that stops the flow tools freezing silently when their separate
+  connection sign-in is missing.
 - **`verify-flow-in-designer`** — the last step of every agent-built flow:
   opens it in the Power Automate designer through the Playwright MCP server,
   expands every branch, reads Flow checker and every card, proves it saves

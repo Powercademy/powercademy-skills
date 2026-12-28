@@ -1,7 +1,7 @@
 ---
 name: flow-conventions
 description: >
-  Apply Powercademy's Power Automate lessons before building, editing or debugging a cloud flow - whichever tool does the building - so known traps are avoided rather than rediscovered. This skill holds the accumulated flow gotchas log: editing flows that already run (renames, child-flow contracts, blast radius, regression checks), designer quirks (255-character descriptions, nesting), expressions, Parse JSON, HTTP and Microsoft Graph permissions, child flow patterns, environment variables and ALM, testing when a dependency is unavailable (mocks, write gates, dry-run guards) and anti-patterns. Trigger alongside any flow work: "build a flow", "edit this flow", "add a step to my flow", "why did my flow fail", "child flow", "Parse JSON", "flow expression", "Graph call from a flow", "test this flow without the real system". It does not build flows itself - apply it, then carry on with the build tool. Also trigger when the user wants a flow lesson recorded. When in doubt, trigger.
+  Load this BEFORE the first Power Automate tool call, and alongside any other skill that builds, edits or debugs flows - listing connections can freeze with no message when a separate sign-in is missing, and only this skill says how to check first. It also holds Powercademy's flow gotchas log: editing flows that already run (renames, child-flow contracts, regression checks), designer quirks, expressions, Parse JSON, HTTP and Microsoft Graph permissions, child flows, environment variables and ALM, testing without the real system (mocks, write gates) and anti-patterns. Trigger on any flow work: "build a flow", "edit this flow", "add a step to my flow", "list my connections", "the flow is stuck", "why did my flow fail", "child flow", "Parse JSON", "flow expression", "Graph call from a flow", "test this flow without the real system". It does not build flows itself - apply it, then carry on with the build tool. Also trigger when the user wants a flow lesson recorded. When in doubt, trigger.
 ---
 
 # Flow Conventions
@@ -51,6 +51,14 @@ built. The gotchas file has the detail and the reasoning.
   opens it from saving. Finish every agent build with `format-flow-code`
   (no one-line HTML or JSON left in an action) and then
   `verify-flow-in-designer`.
+- **Check the connection sign-in before touching connections — and never wait
+  in silence.** The flow tooling can keep a separate sign-in for connections.
+  When none is saved, the first connection call opens a browser sign-in and
+  waits for it with no time limit and no message, so the build looks frozen.
+  Run the check in *Connection sign-in* in
+  `${PLUGIN_ROOT}/shared/microsoft-refs.md` first; it can't hang. Nothing
+  saved? Say so, then either get the user's go-ahead and tell them to expect
+  the window, or list the connections through the Azure sign-in and carry on.
 - **With an AI step: fetch and filter first, structured output, check there's
   something to say.** The AI decides the words; the flow decides the data and
   the shape.

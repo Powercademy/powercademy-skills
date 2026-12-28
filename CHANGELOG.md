@@ -3,6 +3,27 @@
 All notable changes to this marketplace are documented here.
 Versioning follows [semver](https://semver.org/).
 
+## [0.25.1] — 2026-12-28
+
+### Fixed
+
+- **Flow builds no longer freeze silently on connections.** Microsoft's Power
+  Automate tooling signs in to connections separately from the Azure CLI.
+  With nothing saved, the first connection call opens a browser window and
+  waits with no time limit and no message.
+  - conventions 0.10.1: `flow-conventions` checks that sign-in before the
+    first connection call and tells the user when it's missing, with a
+    read-only way to list connections in the meantime. New entry in the flow
+    gotchas log.
+  - conventions also gains an optional safety net, this repo's first hook: with
+    no sign-in saved, those calls are refused with an explanation instead of
+    waiting. Trigger tests showed why it's needed: asked to build a flow or
+    list connections, Copilot CLI often went to Microsoft's tools without
+    loading `flow-conventions`. On any error the hook steps aside.
+  - workstation 0.8.4: `check-setup` reports the sign-in on the connection
+    card, and `setup-workstation` tells the user to expect it after the
+    restart.
+
 ## [0.25.0] — 2026-12-21
 
 ### Added

@@ -4,7 +4,7 @@ The **only** place in this plugin that names Microsoft plugin commands, MCP
 servers, or file layouts. Skills state methodology; when they need Microsoft
 mechanics, they point here.
 
-**Verified 2026-07-25; tool map added 2026-11-04; command-bar icons verified 2026-11-12. Agent design moved to the design plugin (2026-11-17); designer validation added 2026-12-07.**
+**Verified 2026-07-25; tool map added 2026-11-04; command-bar icons verified 2026-11-12. Agent design moved to the design plugin (2026-11-17); designer validation added 2026-12-07; connection sign-in added 2026-12-28.**
 
 ---
 
@@ -87,6 +87,56 @@ the installed plugins — Microsoft add and rename tools often.
 Microsoft's own Power Pages guidance makes the cost point concretely: each
 Playwright MCP navigation returns a full page snapshot, so batch browser work
 into as few calls as possible when the browser *is* the right tool.
+
+## Connection sign-in (flow-conventions)
+
+Verified 2026-12-28 against the `power-automate` plugin 3.2.15 (its `setup`
+skill and FlowAgent server code). Re-check when the plugin updates.
+
+FlowAgent uses **two sign-ins**: the Azure CLI's for flows, runs and
+environments, and its own for connections. `az login` doesn't fill the second.
+
+| | Tools |
+|---|---|
+| **Check — never opens a browser** | `list_accounts` |
+| Need the connection sign-in | `list_connections`, `test_connection`, `fix_connection`, `delete_connection`, `pick_or_create_connection`, `preflight_flow`; `resolve_refs`, `scaffold_flow` and `resolve_params` when they have to look a connection up |
+| Don't need it | `get_flow`, `validate_flow`, `whoami` |
+
+**Read the check.** `effectiveConnectivityIdentity: null` with `accounts: []`
+means nothing is saved, and the next tool in the second row will open a
+browser and wait. `nextSignIn` names the account it will ask for. A name under
+`preferredAccount` is only a preference, not a sign-in. `whoami` succeeding
+proves the Azure sign-in only.
+
+**Route A — sign in (the lasting fix).** Needs the user at the computer the
+tools run on. Tell them a Microsoft sign-in window is about to open and for
+which account, get their go-ahead, then call `list_connections`. Run
+`list_accounts` again to confirm it saved; later sessions reuse it until it
+expires or is cleared.
+
+**Route B — list connections without it (read-only).** For when the user is
+away or can't sign in. Uses the Azure CLI sign-in; commercial cloud. Check
+`az account show` names the right tenant first. In PowerShell write
+`` `$filter `` instead of `\$filter`:
+
+```bash
+az rest --method get --resource "https://service.powerapps.com/" --url "https://api.powerapps.com/providers/Microsoft.PowerApps/connections" --url-parameters "api-version=2016-11-01" "\$filter=environment eq '<environment-id>'" --query "value[].{id:name,connector:properties.apiId,status:properties.statuses[0].status}" -o json
+```
+
+`id` is the connection name a flow definition needs; use only ones whose
+`status` is `Connected`. Creating or repairing a connection still needs route
+A or the maker portal.
+
+**The guard.** `hooks/hooks.json` runs `scripts/connection-sign-in-guard.js`
+before those tools and refuses the call, with the reason, when nothing is saved
+for the Azure CLI's current tenant. For route A, once the user agrees, run it
+with `--allow-sign-in`: that lets one call through. It can't see an expired
+sign-in, so the check above still matters. No hook support → the skill's own
+check does the job.
+
+**Already stuck?** Stop the call. Retrying, `reconnect` and `switch_account`
+all queue behind the waiting sign-in; finishing the sign-in or restarting the
+agent clears it.
 
 ## Designer validation (verify-flow-in-designer)
 
